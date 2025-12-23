@@ -1,0 +1,101 @@
+@startuml
+skinparam componentStyle uml2
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam backgroundColor white
+skinparam component {
+    BorderColor black
+    BackgroundColor white
+    ArrowColor black
+}
+
+title PermitParser System - Component Diagram
+
+package "Cloud Infrastructure (GCP)" {
+    component "Cloud Storage" <<Storage>> as storage {
+        database "Raw Documents" as rawDocs
+        database "Processed Documents" as processedDocs
+    }
+
+    component "Cloud Functions" <<Compute>> as functions {
+        component "Scraper Triggers" as scraperTriggers
+    }
+
+    component "Cloud Run" <<Compute>> as cloudRun {
+        component "Parser Service API" as parserAPI
+    }
+
+    database "Cloud SQL" <<Database>> as cloudSQL {
+        database "PostgreSQL" as postgres
+    }
+}
+
+package "Core Parser System" {
+    component "Parser Orchestrator" <<Service>> as orchestrator
+
+    component "Plugin System" <<Framework>> as plugins {
+        component "City Plugins" as cityPlugins
+    }
+
+    component "Parser Strategies" <<Strategy>> as strategies {
+        component "PDF Parser" as pdfParser
+        component "HTML Parser" as htmlParser
+    }
+
+    component "Structure Extractor" <<Utility>> as extractor
+}
+
+package "Scraping System" {
+    component "Scraper Manager" <<Service>> as scraperManager
+    component "Document Downloader" <<Service>> as downloader
+    component "Scraping Scheduler" <<Service>> as scheduler
+}
+
+package "Data Access Layer" {
+    component "Document Repository" as docRepo
+    component "Permit Repository" as permitRepo
+    component "Municipality Repository" as muniRepo
+}
+
+package "Monitoring & Admin" {
+    component "Logging System" as logging
+    component "Error Handling" as errorHandling
+    component "Admin Dashboard" as dashboard
+}
+
+' External Actors
+actor "Data Analyst" as analyst
+actor "System Administrator" as admin
+actor "Developer" as developer
+
+' Connections
+analyst --> parserAPI : "consumes data"
+admin --> dashboard : "monitors"
+developer --> plugins : "extends"
+
+' Core System Flows
+scraperTriggers --> scraperManager : "activates"
+scraperManager --> downloader : "requests"
+downloader --> storage : "stores raw docs"
+orchestrator --> strategies : "uses"
+orchestrator --> plugins : "loads"
+orchestrator --> extractor : "utilizes"
+parserAPI --> orchestrator : "delegates requests"
+strategies --> storage : "reads raw docs"
+strategies --> processedDocs : "produces"
+plugins --> muniRepo : "retrieves config"
+orchestrator --> permitRepo : "saves parsed permits"
+docRepo --> storage : "manages"
+
+' Monitoring
+parserAPI --> logging : "records activity"
+orchestrator --> errorHandling : "reports issues"
+dashboard --> cloudSQL : "retrieves metrics"
+
+' Database Connections
+docRepo --> cloudSQL : "persists"
+permitRepo --> cloudSQL : "persists"
+muniRepo --> cloudSQL : "persists"
+
+@enduml

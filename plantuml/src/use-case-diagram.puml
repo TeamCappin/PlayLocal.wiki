@@ -1,0 +1,133 @@
+@startuml
+title PermitParser - Use Case Diagram
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam groupInheritance 2
+
+' Colors
+skinparam actor {
+    BorderColor black
+    BackgroundColor white
+}
+
+skinparam usecase {
+    BorderColor black
+    BackgroundColor white
+}
+
+' Color definitions for actors and their connections
+skinparam actor<<analyst>> {
+    BorderColor #4169E1
+    BackgroundColor #87CEEB
+}
+
+skinparam actor<<admin>> {
+    BorderColor #8B0000
+    BackgroundColor #FFA07A
+}
+
+skinparam actor<<developer>> {
+    BorderColor #2E8B57
+    BackgroundColor #98FB98
+}
+
+' Actors based on the defined personas
+actor "Data Analyst" as analyst <<analyst>>
+actor "System Administrator" as admin <<admin>>
+actor "Developer" as developer <<developer>>
+
+' Main package
+rectangle "PermitParser System" {
+
+  rectangle "Data Access" #E3F2FD {
+    usecase "Access Structured Permit Data" as accessData
+    usecase "Query Historical Permit Data" as queryHistorical
+    usecase "Access Real-time Permit Updates" as realTimeUpdates
+    usecase "Export Permit Data" as exportData
+    usecase "View Data Quality Metrics" as viewQuality
+  }
+
+  rectangle "System Administration" #FFF3E0 {
+    usecase "Monitor System Performance" as monitorPerformance
+    usecase "Configure Parsers" as configParsers
+    usecase "Manage Cloud Resources" as manageCloud
+    usecase "View Error Reports" as viewErrors
+    usecase "Configure Alerting" as configAlerts
+  }
+
+  rectangle "Development" #E8F5E9 {
+    usecase "Add New Municipality Parser" as addParser
+    usecase "Update Existing Parser" as updateParser
+    usecase "Run Parser Tests" as runTests
+    usecase "Deploy Parser Updates" as deployUpdates
+    usecase "Debug Parser Issues" as debugParser
+  }
+
+  rectangle "Document Processing" #FFEBEE {
+    usecase "Scrape Municipality Websites" as scrapeWebsites
+    usecase "Process PDF Documents" as processPDF
+    usecase "Process HTML Documents" as processHTML
+    usecase "Store Parsed Results" as storeResults
+    
+    ' Include relationships
+    scrapeWebsites ..> storeResults : <<include>>
+    processPDF ..> storeResults : <<include>>
+    processHTML ..> storeResults : <<include>>
+  }
+}
+
+' Data Analyst connections
+analyst -[#4169E1]-> accessData
+analyst -[#4169E1]-> queryHistorical
+analyst -[#4169E1]-> realTimeUpdates
+analyst -[#4169E1]-> exportData
+analyst -[#4169E1]-> viewQuality
+
+' System Administrator connections
+admin -[#8B0000]-> monitorPerformance
+admin -[#8B0000]-> configParsers
+admin -[#8B0000]-> manageCloud
+admin -[#8B0000]-> viewErrors
+admin -[#8B0000]-> configAlerts
+
+' Developer connections
+developer -[#2E8B57]-> addParser
+developer -[#2E8B57]-> updateParser
+developer -[#2E8B57]-> runTests
+developer -[#2E8B57]-> deployUpdates
+developer -[#2E8B57]-> debugParser
+
+' Cross-functional connections
+admin -[#8B0000]-> scrapeWebsites : "schedules"
+developer -[#2E8B57]-> viewErrors : "investigates"
+
+@enduml
+admin -[#8B0000]-> manageUserData
+
+' Include relationships (colored in blue)
+manageProfile ..> managePlanner : include
+manageProfile ..> manageCalendar : include
+managePlanner ..> createTasks : include
+managePlanner ..> viewTasks : include
+managePlanner ..> deleteTask : include
+manageCalendar ..> viewEvents : include
+manageCalendar ..> createEvent : include
+manageCalendar ..> deleteEvent : include
+manageCalendar ..> viewClassSchedule : include
+manageCalendar ..> importExternalCalendar : include
+
+viewCampusMap ..> searchPOIs : include
+viewCampusMap ..> checkWeather : include
+viewCampusMap ..> viewBuildingDetails : include
+viewCampusMap ..> viewFloorplan : include
+
+getOptimizedNavigation ..> viewTasks : include
+
+' Extend relationships (colored in brown)
+findIndoorRoute ..[#8B4513]> getNavigation : extends
+findOutdoorRoute ..[#8B4513]> getNavigation : extends
+findAccessibleRoute ..[#8B4513]> getNavigation : extends
+getOptimizedNavigation ..[#8B4513]> getNavigation : extends
+
+@enduml

@@ -1,0 +1,224 @@
+@startuml
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam groupInheritance 2
+
+title PermitParser - Entity Relationship Diagram (2025-10-13)
+
+' --- Core Enums (Based on Domain Models) ---
+enum DocumentType {
+    PDF
+    HTML
+    DOCX
+}
+
+enum TargetType {
+    STATIC_WEBPAGE
+    DYNAMIC_WEBPAGE
+    API
+    RSS_FEED
+}
+
+enum ContentType {
+    TEXT
+    TABLE
+    IMAGE
+}
+
+enum Status {
+    PENDING
+    PROCESSING
+    COMPLETE
+    FAILED
+}
+
+enum NodeType {
+    SECTION
+    SUBSECTION
+    PARAGRAPH
+    TABLE
+    IMAGE
+}
+
+enum ImageType {
+    TABLE
+    TEXT
+    PLAN
+    STOCK
+}
+
+' --- Core Entities (BigQuery Tables) ---
+entity "SourceDocument" as SourceDocument <<BQ_Meta>> {
+    * id: UUID
+    --
+    sourceUrl: VARCHAR
+    gcsPath: VARCHAR
+    publishedAt: DATE
+    scrapedAt: TIMESTAMP
+    contentHash: VARCHAR
+    municipality: VARCHAR
+}
+
+entity "MunicipalCase" as MunicipalCase <<BQ_Struct>> {
+    * id: UUID
+    --
+    documentId: INT
+    caseNumber: VARCHAR
+    lastUpdate: DATE
+    projectSummary: TEXT
+    municipality: VARCHAR
+}
+
+entity "Address" as Address <<BQ_Struct>> {
+    * id: UUID
+    --
+    municipalCaseId: INT
+    address: VARCHAR
+    district: VARCHAR
+    latitude: FLOAT
+    longitude: FLOAT
+}
+
+entity "Permit" as Permit <<BQ_Struct>> {
+    * id: UUID
+    --
+    municipalCaseId: INT
+    permitNumber: VARCHAR
+    issuanceDate: DATE
+}
+
+entity "Stakeholder" as Stakeholder <<BQ_Struct>> {
+    * id: UUID
+    --
+    municipalCaseId: INT
+    individualName: VARCHAR
+    organizationName: VARCHAR
+    projectRole: VARCHAR
+}
+
+entity "StructureRoot" as StructureRoot <<BQ_Meta>> {
+    * documentId: INT
+    --
+    municipalCaseId: INT
+    rootNodeId: VARCHAR
+    workUnitCount: INTEGER
+    completedWorkUnits: INTEGER
+    municipality: VARCHAR
+}
+
+entity "StructureNode" as StructureNode <<BQ_Meta>> {
+    * id: UUID
+    --
+    parentId: VARCHAR
+    title: VARCHAR
+    nodeType: ENUM
+}
+
+entity "WorkUnit" as WorkUnit <<BQ_Meta>> {
+    * id: UUID
+    --
+    documentId: INT
+    municipalCaseId: INT
+    structureNodeId: INT
+    contentType: ENUM
+    rawContentGcsUri: VARCHAR
+    parsedObjectGcsUri: VARCHAR
+    processingStatus: ENUM
+    municipality: VARCHAR
+}
+
+' --- Project and Stakeholder Entities (Core Business Objects) ---
+' --- Municipality and Scraping Entities ---
+entity "Municipality" as Municipality <<BQ_Meta>> {
+    * id: UUID
+    --
+    name: VARCHAR
+    region: VARCHAR
+    timezone: VARCHAR
+}
+
+entity "ScrapingConfig" as ScrapingConfig <<BQ_Meta>> {
+    * id: UUID
+    --
+    frequency: VARCHAR
+    maxDocumentsPerRun: INTEGER
+    rateLimitMs: INTEGER
+    userAgent: VARCHAR
+}
+
+entity "ScrapingTarget" as ScrapingTarget <<BQ_Meta>> {
+    * id: UUID
+    --
+    targetType: ENUM
+    url: VARCHAR
+    municipality: VARCHAR
+    lastScraped: TIMESTAMP
+    isActive: BOOLEAN
+}
+
+' --- GCS-Stored Objects (Abstract) ---
+entity "ParsedObject" as ParsedObject {
+    * gcsUri: VARCHAR
+    --
+    objectType: VARCHAR
+}
+
+entity "ParsedText" as ParsedText {
+    * gcsUri: VARCHAR
+    --
+    text: TEXT
+    formatting: JSONB
+}
+
+entity "ParsedTable" as ParsedTable {
+    * gcsUri: VARCHAR
+    --
+    headers: VARCHAR[]
+    data: JSONB
+}
+
+entity "ParsedImage" as ParsedImage {
+    * gcsUri: VARCHAR
+    --
+    imageUrl: VARCHAR
+    caption: VARCHAR
+    imageType: ENUM
+}
+
+' --- Core Relationships ---
+' MunicipalCase-Centric Model (replacing old Project-centric model)
+SourceDocument ||--o{ MunicipalCase : "refers to"
+MunicipalCase ||--o{ Address : "has"
+MunicipalCase ||--o{ Permit : "has"
+MunicipalCase ||--o{ Stakeholder : "has"
+
+Municipality ||--o{ MunicipalCase : "hosts"
+Municipality ||--o{ SourceDocument : "publishes"
+
+' Document Processing Flow
+SourceDocument ||--|| StructureRoot : "decomposes to"
+StructureRoot ||--|| StructureNode : "has root"
+StructureNode ||--o{ StructureNode : "contains children"
+StructureNode ||--o{ WorkUnit : "generates"
+WorkUnit ||--o| ParsedObject : "produces"
+
+' Municipality and Scraping
+Municipality ||--|| ScrapingConfig : "has"
+Municipality ||--o{ ScrapingTarget : "owns"
+ScrapingTarget ||--o{ SourceDocument : "discovers"
+
+' Parsed Object Inheritance (GCS Storage)
+ParsedText --|> ParsedObject : extends
+ParsedTable --|> ParsedObject : extends
+ParsedImage --|> ParsedObject : extends
+
+' --- Enum Relationships ---
+SourceDocument .. DocumentType : "uses"
+ScrapingTarget .. TargetType : "uses"
+WorkUnit .. ContentType : "classifies as"
+WorkUnit .. Status : "tracks"
+StructureNode .. NodeType : "categorized as"
+ParsedImage .. ImageType : "typed as"
+
+@enduml
