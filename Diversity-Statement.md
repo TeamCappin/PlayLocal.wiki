@@ -1,8 +1,6 @@
 # PlayLocal — Diversity & Inclusion Statement 
 
 **Last updated:** 2025-12-22
-**Repo location:** GitHub Wiki → `Diversity & Inclusion Statement`
-**Authors:** Team PlayLocal (full list at bottom)
 
 > **Purpose:** PlayLocal exists to help people connect through sports. That only works if the platform is **safe, accessible, and welcoming** for users across different identities, backgrounds, languages, abilities, and skill levels.
 
