@@ -3,7 +3,7 @@
 **Last updated:** 2025-12-22  
 ---
 
-## 1) Executive summary (what could go wrong + how we prevent it)
+## 1) Executive summary
 
 PlayLocal is a location-based platform for organizing local pickup sports and events. Because it involves **real-world meetups**, **location features**, **email notifications**, and **user-generated content (UGC)**, our highest-risk legal/ethical areas are:
 
