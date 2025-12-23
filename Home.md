@@ -3,4 +3,4 @@
 
 **Legal & Ethical**
 - [Diversity Statement](Diversity-Statement) — Equity and diversity approach
-- [Legal & Ethics](Compliance-Framework) — Legal and ethics
+- [Legal & Ethical Issues](legal-&-ethical-issues) — How we handle privacy, safety, and compliance
