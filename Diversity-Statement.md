@@ -193,11 +193,8 @@ Because we avoid collecting sensitive identity fields inside the product, we wil
 
 * **User experience signals** (drop-off after joining first game, repeat participation, churn after negative experiences)
 * **Safety signals** (report volume, repeat offenders, time-to-action on reports)
-* **Inclusion signals** (optional post-game “fairness & inclusion” micro-survey results)
 
-### Optional anonymous DEI feedback
 
-We will maintain an **anonymous feedback form** (outside the app) so users can report inclusion barriers without tying feedback to their identity or account.
 
 ### Governance
 
