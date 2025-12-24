@@ -321,23 +321,6 @@ These items are intentionally deferred and will be documented later:
 
 ---
 
-## Authors (Team PlayLocal)
-
-Minh Huynh (@vibqetowi)  
-Omar Elmasaoudi (@Omare04)  
-Asif Ali Khan (@AsifAliKhan2001)  
-Melissa Rahman (@mE3lissa)  
-Younes Bouhaba (@Younesbhb)  
-Alexander El Ghaoui (@Ghawi25)  
-David Onwionoko (@d-realblank)  
-Steven Zrihen (@elshito)  
-Youssef Yacoub (@Pharo-14)  
-Hudson Lu (@HudsonLu)  
-Allaye Dicko (@allaye4)  
-Adib Akkari (@adssib)
-
----
-
 ## References (paste-friendly)
 
 ```text

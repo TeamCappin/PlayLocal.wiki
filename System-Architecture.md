@@ -1,134 +1,102 @@
-### **System Architecture: PermitParser Ingestion Pipeline**
-**Last Updated:** 2025-11-23
+### **System Architecture: PlayLocal Backend Services**
+**Last Updated:** 2025-12-23
 
 Quick Links:
-- [Project Requirements](./Requirements)
+- [Project Requirements](./Project-Requirements)
 - [Infrastructure and Tools](./Infrastructure-and-Tools)
-- [Scraper Architecture](./Scraper-Backend-Documentation)
-- [Performance Plan](./Performance-Plan)
-- [Stakeholder's Montreal Parsing Pipeline (for reference)](./Montreal-Parsing-Pipeline-From-Stakeholder)
-
-
+- [API Documentation](./API-Documentation)
 
 ## 1. Architectural Patterns
 
-The system employs a **Hybrid Orchestration-Choreography Model** (Saga Pattern) to address conflicting requirements between sequential transactional processing and massively parallel parsing.
+The system employs a **Polyglot Persistence** model to leverage the optimal data storage technology for each distinct feature set. Core transactional features are isolated from scalable, real-time social features to ensure system integrity and performance.
 
-*   **Google Cloud Tasks (Orchestration):** Manages transactional, sequential steps (initial decomposition and final aggregation) to guarantee reliability and prevent race conditions.
-*   **Google Cloud Pub/Sub (Choreography):** Manages stateless, parallel parsing stage to achieve maximum performance and scalability.
+*   **Relational Database (PostgreSQL):** Manages core business logic requiring strict ACID compliance, such as user identity, game state, and the reputation system.
+*   **Graph Database (Neo4j/Neptune):** Manages the social graph to provide efficient, low-latency traversal of complex user relationships (friends, mutuals).
+*   **Document/Key-Value Store (MongoDB/DynamoDB):** Manages high-volume, low-latency data streams like the in-game chat.
 
 ### Core Patterns Used
-*   **Saga Pattern:** The end-to-end workflow is a distributed transaction managed by Cloud Tasks (orchestration) and Pub/Sub (choreography).
-*   **Fan-Out/Fan-In Pattern:** Work is fanned out in parallel via Pub/Sub and safely fanned back in sequentially via Cloud Tasks queue for aggregation.
-*   **Strategy Pattern:** Used for scrapers, decomposition strategies, and parsers to allow for extensible, pluggable logic.
-*   **Adjacency List Pattern:** Used to model the hierarchical `StructureNode` tree in BigQuery, enabling SQL-based hierarchical queries.
+*   **Polyglot Persistence:** Using multiple database technologies for different services.
+*   **Service-Oriented Architecture (SOA):** Decomposing the application into distinct services (e.g., User Service, Game Service, Chat Service) based on business capabilities.
+*   **API Gateway:** A single entry point for all client requests, routing traffic to the appropriate backend service.
+*   **Asynchronous Processing:** Using message queues (e.g., RabbitMQ, SQS) for non-critical tasks like sending notifications to improve responsiveness and resilience.
 
+## 2. System Design
 
+### 2.1. Component Architecture
+![Component Diagram](./diagrams/img/component-diagram.png)
 
-## 2. Stakeholder's Current Architecture
+The backend is composed of modular services communicating via a central API Gateway. Each service is responsible for its own domain and manages its own database schema.
+- **User & Game Service:** The monolithic core managing profiles, game creation/discovery, and attendance. Uses the relational DB.
+- **Reputation Service:** Handles the logic for calculating and updating Reliability and Organizer Quality Scores. Uses the relational DB with strict transaction scopes.
+- **Social Graph Service:** Manages friend connections and calculates mutuals. Uses the graph DB.
+- **Chat Service:** Manages real-time messaging for games. Uses the document DB.
 
-The stakeholder provided their existing architecture and data model, which informed our architectural decisions.
+### 2.2. Data Architecture
+The data model is split across multiple databases to align with the polyglot persistence strategy.
 
-### 2.1. Stakeholder's Data Model
-![Stakeholder ERD](./plantuml/img/stakeholder-erd.png)
+**Core Relational Model (SQL):**
+Handles all transactional data related to users, games, and reliability.
 
-The stakeholder's entity model centers on **MunicipalCase** as the primary business entity, with relationships to:
-- **SourceDocument:** The raw documents scraped from municipal sources
-- **Address:** Physical locations associated with each case
-- **Permit:** Construction permits issued for the case
-- **Stakeholder:** Individuals and organizations involved in the case
+![Core Relational Model ERD](./plantuml/img/erd.png)
 
-### 2.2 Stakeholder's Legacy Pipeline
-[For Reference Only](Montreal-Parsing-Pipeline-From-Stakeholder)
+**Social Graph Model (Graph):**
+Models users as nodes and friendships as edges for efficient social queries.
 
+![Social Graph Model ERD](./plantuml/img/erd_001.png)
 
+**Chat Document Model (NoSQL):**
+Stores chat messages in collections partitioned by game ID for fast retrieval.
 
-## 3. System Design
+![Chat Document Model](./plantuml/img/erd_002.png)
 
-### 3.1. Component Architecture
-![Component Diagram](./plantuml/img/component-diagram.png)
+**Moderation & Reporting Model (PostgreSQL):**
+A relational model for tracking user reports, linked to the core DB via foreign keys.
 
-Modular components integrate with the stakeholder's existing infrastructure (see [Infrastructure-and-Tools](./Infrastructure-and-Tools)).
+![Reporting System Model ERD](./plantuml/img/erd_003.png)
 
-### 3.2. Data Architecture
-![Our ERD](./plantuml/img/erd.png)
+## 3. Core Transactional Flows
 
-**Stakeholder's Core Business Entities (BQ_Struct):**
-- **MunicipalCase:** Central entity (not Project).
-- **Address, Permit, Stakeholder:** Related to MunicipalCase.
+This section describes the most critical transactional workflow: the post-game reliability score update.
 
-**Processing Infrastructure (BQ_Meta):**
-- **SourceDocument:** Raw scraped documents with GCS paths.
-- **StructureRoot:** Processing state with `workUnitCount` and `completedWorkUnits` counters.
-- **StructureNode:** Hierarchical document structure using Adjacency List pattern (`parentId` links).
-- **WorkUnit:** Individual processing units with `rawContentGcsUri` and `parsedObjectGcsUri`.
+### 3.1. Game Completion & Reliability Score Update Flow
 
-**GCS-Stored Objects:**
-- **ParsedObject:** Abstract - `ParsedText`, `ParsedTable`, `ParsedImage` stored in GCS.
+#### Stage 1: Game Completion Trigger
+*   A time-based scheduler (e.g., Cron job) identifies games whose `event_time` has recently passed.
+*   The system changes the game's `status` from `Scheduled` to `Pending_Attendance_Confirmation`.
+*   A task is enqueued to notify the game organizer to confirm the attendance roster.
 
+#### Stage 2: Organizer Attendance Confirmation
+*   The organizer submits the final attendance list via the API (e.g., `POST /api/v1/games/{id}/attendance`).
+*   The payload contains a list of `user_id`s and their `attended` status (e.g., `true` or `false`).
+*   The API gateway routes this request to the Reputation Service.
 
+#### Stage 3: Atomic Reliability Score Update
+*   The Reputation Service initiates a database transaction.
+*   It iterates through the submitted list. For each user marked as a no-show (`attended: false`), it calculates the score penalty.
+*   It performs an atomic `UPDATE` on the `user_profiles` table for all no-shows within the single transaction.
+*   The `game_participants` table is updated with the final attendance status for all players.
+*   The transaction is committed. If any part fails, the entire operation is rolled back, ensuring no partial updates.
 
-## 4. Processing Pipeline Architecture
-
-### 4.1 Scraping Pipeline 
-The scraping pipeline is designed to be modular via the Strategy Pattern. Details can be found in [Scraper Backend Documentation](Scraper-Backend-Documentation).
-
-### 4.2. Hybrid Parsing Pipeline
-![Processing Domain Architecture](./plantuml/img/domain-model-parsing.png)
-
-#### Stage 1: Orchestrated Decomposition (Transactional Fan-Out)
-*   **CloudStorageTrigger** (Cloud Function) detects document uploads and enqueues tasks.
-*   Cloud Tasks delivers **DocumentProcessingTask** to **DecompositionService** (Cloud Run).
-*   DecompositionService orchestrates:
-    - Delegates to **IHierarchicalChunker** for structure recognition.
-    - Delegates to **IMunicipalCaseProcessor** for construction content filtering.
-*   Creates records in BigQuery (BQ_Meta): `StructureRoot`, `StructureNode`, `WorkUnit`.
-*   Stores raw content chunks in GCS.
-*   Publishes N **WorkUnitCreatedEvent** messages to Pub/Sub (fan-out).
-
-#### Stage 2: Choreographed Parallel Parsing
-*   Pub/Sub auto-triggers dynamically scaling **ParserService** instances (Cloud Run).
-*   Each instance:
-    - Reads **WorkUnit** from BQ_Meta.
-    - Fetches raw content from GCS.
-    - Parses using **LangchainParser**.
-    - Creates **ParsedObject** in GCS.
-    - Updates **WorkUnit** in BQ_Meta.
-    - Inserts parsed entities into BQ_Struct.
-    - Enqueues **CompletionTrackerTask** in Cloud Tasks.
-
-#### Stage 3: Orchestrated Sequential Aggregation (Transactional Fan-In)
-*   **completion-tracker-queue** with `max_concurrent_dispatches: 1` ensures sequential processing.
-*   **CompletionTrackerService** (Cloud Run):
-    - Performs atomic read-modify-write on **StructureRoot**.
-    - Increments `completedWorkUnits` counter.
-    - When `completedWorkUnits == workUnitCount`, publishes **DocumentCompleteEvent**.
-*   **CloudWorkflowTrigger** receives DocumentCompleteEvent and executes dbt transformation.
-
-### 4.3. Sequence Diagram
-![Sequence Diagram](./plantuml/img/sequence-diagram-parsing.png)
+### 3.2. Sequence Diagram
+![Sequence Diagram: Reliability Score Update](./diagrams/img/sequence-diagram-reliability-update.png)
 
 **Detailed Flow:**
-1.  **Trigger:** Scrapy uploads document to GCS; CloudStorageTrigger detects upload.
-2.  **Decomposition:** Service creates hierarchical sections, inserts metadata, and fans out events.
-3.  **Parallel Parsing:** N parallel instances parse content, update DB, and enqueue completion tasks.
-4.  **Sequential Aggregation:** Service atomically updates counter.
-5.  **Automation:** Cloud Workflow triggers dbt transformation upon completion.
+1.  **Scheduler:** Triggers the Game Service to update a game's status.
+2.  **Notification Service:** (TODO) Sends a prompt to the organizer.
+3.  **Organizer Client:** Submits the final attendance roster to the API Gateway.
+4.  **API Gateway:** Routes the request to the Reputation Service.
+5.  **Reputation Service:** Opens a transaction with the PostgreSQL database.
+6.  **DB Transaction:** Atomically updates `user_profiles` and `game_participants` tables.
+7.  **Commit/Rollback:** The transaction is either committed on success or rolled back on failure.
+8.  **Reputation Service:** Returns a success/failure response to the client.
 
-### 4.4. End-to-End Automation
-![End-to-End Automation Sequence](./plantuml/img/end-to-end-automation-sequence.png)
-
-
-
-## 5. Design Rationale
-
-Decisions map to requirements in [Requirements](./Requirements):
+## 4. Design Rationale
 
 | Decision | Linked Requirement | Justification |
-| : | : | : |
-| **Hybrid Orchestration-Choreography** | [`REQ-N-001`](Project-Requirements#req-n-001-integrity-isolation) (Integrity & Isolation) | Using Cloud Tasks for sequential aggregation prevents race conditions. |
-| **Fan-Out/Fan-In Pattern** | [`REQ-N-001`](Project-Requirements#req-n-001-integrity-isolation) (Integrity & Isolation) | Ensures parallel processing while preventing data corruption during write steps. |
-| **Adjacency List** | [`REQ-F-003`](Project-Requirements#req-f-003-data-integrity) (Data Integrity) | Enables SQL-based traversal of hierarchical document trees. |
-| **Serverless Compute** | [`REQ-N-002`](Project-Requirements#req-n-002-observability) (Observability) | Minimizes operational overhead; enables explicit progress tracking via counters. |
-| **Granular Retry Logic** | [`REQ-N-003`](Project-Requirements#req-n-003-resilience) (Resilience) | Allows retrying specific WorkUnits without re-processing entire documents. |
-| **Legacy Integration** | [`REQ-C-002`](Project-Requirements#req-c-002-legacy-scraping), [`REQ-C-005`](Project-Requirements#req-c-005-legacy-frontend) | Retains Scrapy and Next.js as per stakeholder constraints. |
+| :--- | :--- | :--- |
+| **Relational Core (PostgreSQL)** | `REQ-F-001` (Reliability Score) | Ensures transactional integrity (ACID) for the critical reputation system, preventing data corruption. |
+| **Polyglot Persistence** | `REQ-N-001` (Scalability) | Allows using specialized, highly-scalable databases (Graph, Document) for features that would otherwise bottleneck a relational system. |
+| **Dedicated Social Graph DB** | `REQ-F-005` (Social Features) | Provides high-performance traversal for complex social queries (e.g., mutual friends) that are inefficient in SQL. |
+| **Dedicated Chat Service/DB**| `REQ-F-008` (In-Game Chat) | Isolates high-volume, low-latency chat writes to prevent performance degradation of the core transactional database. |
+| **Service-Oriented Architecture**| `REQ-N-002` (Maintainability) | Decouples components, allowing teams to develop, deploy, and scale services independently. |
+| **Asynchronous Notifications** | `REQ-N-003` (Responsiveness) | Offloads slow operations (e.g., sending emails) from the main request/response cycle, improving user experience. |

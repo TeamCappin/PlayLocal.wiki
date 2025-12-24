@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Hardcode the script directory
-script_dir="/Users/notAdmin/Dev/Capstone/PermitParser.wiki/plantuml"
+script_dir="/Users/notAdmin/Dev/Capstone/PlayLocal.wiki/plantuml"
 src_dir="$script_dir/src"
 
 # Check if source directory exists
