@@ -68,6 +68,13 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 | [How-To Diagram](How-To-Diagram.md) |  OK |
 | [Diversity Statement](Diversity-Statement.md) |  OK |
 | [Legal & Ethical Compliance](Legal-Ethical.md) |  OK |
+| [Acceptance-Tests](Acceptance-Tests.md) | Needs Update |
+| [QA-Test-Results](QA-Test-Results.md) | Needs Update |
+| [Release-&-Demo-Plan](Release-&-Demo-Plan.md) | OK |
+| [Risks-(Top-5)---Mitigation---Links](Risks-(Top-5)---Mitigation---Links.md) | OK |
+| [Deployment-Plan-(PlayLocal)](Deployment-Plan-(PlayLocal).md) | Needs Update |
+| [User-Consent-EULA](User-Consent-EULA.md) | OK |
+| [Missing-Knowledge-and-Learning](Missing-Knowledge-and-Learning.md) | Needs Update |
 
 ---
 
