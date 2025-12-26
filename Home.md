@@ -72,7 +72,7 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 | [QA-Test-Results](https://github.com/TeamCappin/PlayLocal/wiki/QA-Test-Results) | Needs Update |
 | [Release-&-Demo-Plan](https://github.com/TeamCappin/PlayLocal/wiki/Release-&-Demo-Plan) | OK |
 | [Risks-(Top-5)---Mitigation---Links](https://github.com/TeamCappin/PlayLocal/wiki/Risks-(Top-5)---Mitigation---Links) | OK |
-| [Deployment-Plan-(PlayLocal)](https://github.com/TeamCappin/PlayLocal/wiki/Deployment-Plan-(PlayLocal)) | Needs Update |
+| [Deployment-Plan-(PlayLocal)](https://github.com/TeamCappin/PlayLocal/wiki/Deployment-Plan-(PlayLocal)) | OK |
 | [User-Consent-EULA](https://github.com/TeamCappin/PlayLocal/wiki/User-Consent-EULA) | OK |
 | [Missing-Knowledge-and-Learning](https://github.com/TeamCappin/PlayLocal/wiki/Missing-Knowledge-and-Learning) | Needs Update |
 
