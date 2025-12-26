@@ -1,14 +1,10 @@
 # Release & Demo Plan (Video + Tagging + Release Notes)
 
-This document explains how we:
-1) prepare a stable version to demo,
-2) record a demo video,
-3) tag a version in GitHub,
-4) publish release notes.
+This document explains how we prepare a stable version for demoing, record a demo video, tag a release in GitHub, and publish the corresponding release notes.
 
 ---
 
-## Some definitions
+## Common terms
 - **Tag**: a label on a specific commit (example: `v1.0.0`). It “freezes” a version.
 - **GitHub Release**: a page in GitHub that references a tag + includes release notes + demo links.
 - **Milestone**: a GitHub grouping of issues for an entire release.
