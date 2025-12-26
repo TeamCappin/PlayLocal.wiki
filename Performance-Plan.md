@@ -1,69 +1,85 @@
-### **Performance Plan**
+# Performance Plan
 
-This document defines the performance goals, strategies, and metrics required to satisfy the system's non-functional requirements.
+This document defines performance goals and monitoring strategies for the PlayLocal platform to ensure responsiveness, scalability, and reliability.
 
-## **1. Performance Requirements**
+## 1. Performance Targets
 
-Derived from [Project Requirements](./Project-Requirements).
+### Response Time
+- **API:** p99 < 200ms (standard), < 500ms (search-heavy)
+- **Pages:** Critical pages load < 2s
+- **Search:** Full search < 500ms, autocomplete < 100ms
 
-| Requirement ID | Description | Performance Target |
-| :--- | :--- | :--- |
-| [**REQ-N-001**](Project-Requirements#req-n-001-integrity-isolation) | **Integrity & Isolation** | Aggregation must strictly enforce serial writes to prevent race conditions (0% corruption rate). |
-| [**REQ-N-002**](Project-Requirements#req-n-002-observability) | **Observability** | System must provide real-time visibility into processing status (e.g., "Processing 50 of 100 chunks"). |
-| [**REQ-N-003**](Project-Requirements#req-n-003-resilience) | **Resilience** | System must support granular retries for individual failed chunks without re-processing the entire document. |
-| [**REQ-N-004**](Project-Requirements#req-n-004-error-handling) | **Error Handling** | Failed units must be routed to a Dead Letter Queue (DLQ) with the original error code preserved. |
+### Throughput & Scale
+- **Concurrent Users:** 1000+
+- **Peak Load:** Scales horizontally to meet traffic spikes
+- **Uploads/Downloads:** Throttled and monitored to prevent degradation
 
-## **2. Architectural Strategy**
+## 2. Availability & Reliability
 
-To satisfy the requirements of **Resilience** ([`REQ-N-003`](Project-Requirements#req-n-003-resilience)) and **Integrity & Isolation** ([`REQ-N-001`](Project-Requirements#req-n-001-integrity-isolation)), the system implements a **Hybrid Orchestration-Choreography** model.
+- **Uptime Target:** 99%
+- **RTO:** ≤ 30 minutes
+- **RPO:** ≤ 5 minutes
+- **Maintenance:** Planned and communicated
+- **Resilience:** Redundancy, backups supported by cloud infrastructure
 
-### **2.1. Concurrency Model: Fan-Out/Fan-In**
-*   **Strategy:** The pipeline decouples the resource-intensive parsing from the transaction-sensitive aggregation.
-*   **Fan-Out (Parallelism):** The `DecompositionService` splits a document into $N$ independent `WorkUnits`. These are published to Pub/Sub, allowing $N$ `ParserService` instances to process them in parallel.
-    *   *Target Concurrency:* TBD (Based on load testing).
-*   **Fan-In (Serialization):** The `CompletionTrackerService` utilizes a Cloud Tasks queue with `max_concurrent_dispatches: 1`. This ensures that status updates and final aggregation are strictly sequential, eliminating race conditions ([`REQ-N-001`](Project-Requirements#req-n-001-integrity-isolation)).
+## 3. Resource Utilization
 
-### **2.2. Bottleneck Management**
+- **CPU:** < 70% normal, < 85% peak
+- **Memory:** < 60% sustained usage
+- **Database:** Indexed queries, monitored slow queries
+- **Storage:** Alerts at 70% (warning), 90% (critical)
+- **Cost:** Resource usage tracked to avoid waste
 
-| Bottleneck | Component | Mitigation Strategy |
-| :--- | :--- | :--- |
-| **LLM Latency** | `LangchainParser` | **Horizontal Scaling:** Cloud Run scales instances to match Pub/Sub queue depth. Latency is absorbed by parallelism. |
-| **Write Contention** | `BigQuery` | **Micro-Batching:** Metadata updates are handled per-unit, but final commits use atomic increments on the `StructureRoot` entity. |
-| **Cold Starts** | `Cloud Run` | **Min Instances:** TBD (Configured based on weekly schedule). |
+## 4. User Experience Metrics
 
-## **3. Resource Sizing & Limits**
+- **Core Web Vitals:**
+  - LCP < 2.5s
+  - FID < 100ms
+  - CLS < 0.1
+- **TTI:** < 3.5s
+- **Error Rate:** < 1%
+- **Engagement Signals:** Bounce rate and session drop-offs monitored
 
-### **3.1. Compute Allocation (Cloud Run)**
-*   **ParserService:**
-    *   **CPU:** TBD.
-    *   **Memory:** TBD.
-    *   **Concurrency:** TBD.
-*   **DecompositionService:**
-    *   **CPU:** TBD.
-    *   **Memory:** TBD.
-    *   **Concurrency:** TBD.
+## 5. Caching & Data Access
 
-### **3.2. Queue Configuration (Cloud Tasks)**
-*   **Queue Name:** `completion-tracker-queue`
-*   **Rate Limits:**
-    *   `max_dispatches_per_second`: TBD.
-    *   `max_concurrent_dispatches`: 1 (**CRITICAL:** Enforces serial aggregation).
+- **Caching Layers:** HTTP cache, application cache (e.g., Redis), optional CDN
+- **Cache Hit Rate:** > 80%
+- **Invalidation:** TTL-based and event-driven
+- **Database:** Connection pooling, indexing, and query optimization
 
-## **4. Metrics & Monitoring**
+## 6. Search Performance
 
-### **4.1. Key Performance Indicators (KPIs)**
+- **Latency:** < 500ms for queries
+- **Index Updates:** Near real-time or frequent batch updates
+- **Filters & Facets:** Responsive under load
+- **Accuracy:** Search relevance monitored via user interaction
 
-| Metric | Target | Query Source |
-| :--- | :--- | :--- |
-| **Throughput (Historical)** | TBD | `count(WorkUnit) where status='PARSED' per hour` |
-| **Throughput (Weekly)** | TBD | `max(timestamp) - min(timestamp)` per run |
-| **Error Rate** | TBD | `count(dlq_messages) / count(total_messages)` |
-| **Cost Efficiency** | TBD | Billing export (Cloud Run + LLM API costs) |
+## 7. Monitoring & Testing
 
-### **4.2. Scaling Triggers**
-*   **Scale Out:** Not required for weekly incremental runs due to low volume. 
-*   **Scale In:** Pub/Sub `num_undelivered_messages` == 0 $\rightarrow$ Scale to 0.
+- **Monitoring:** APM, logs, metrics, uptime checks
+- **Alerts:** Latency, error rates, and availability
+- **Testing:** Load and stress testing before major releases
+- **CI/CD:** Basic performance regression checks
+- **Optimization:** Profiling used to identify bottlenecks
 
-## **5. Future Optimization**
-*   **Caching:** Implement content hashing on `WorkUnits`. If a document is re-uploaded with identical chunks, bypass parsing ([`REQ-N-003`](Project-Requirements#req-n-003-resilience)).
-*   **OCR Offloading:** Move OCR from `LangchainParser` to Google Cloud Document AI if CPU costs on Cloud Run exceed projections.
+## 8. Third-Party Performance
+
+- **Dependencies:** External API latency monitored
+- **Failure Handling:** Timeouts, retries, graceful degradation
+- **Critical Services:** Auth, payments, notifications tracked separately
+
+## Performance Summary
+
+| Metric | Target |
+|------|------|
+| API Response (p99) | < 200ms |
+| Page Load | < 2s |
+| Uptime | 99.9% |
+| Concurrent Users | 10,000+ |
+| Cache Hit Rate | > 80% |
+| Error Rate | < 0.1% |
+| Search Latency | < 500ms |
+| PostgreSQL Query Time (p99) | < 50ms |
+| NoSQL DB Operation Time (p99) | < 100ms |
+| Key-Value Store Latency (p99) | < 10ms |
+
