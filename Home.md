@@ -91,7 +91,7 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 
 ---
 
-## ℹHow to Contribute
+## How to Contribute
 
 - Follow our [Code Standards](Code-Standards.md)
 - Reference [How To Diagram](How-To-Diagram.md) for visual documentation
