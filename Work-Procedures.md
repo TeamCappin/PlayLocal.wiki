@@ -2,7 +2,7 @@
 
 ## Quick Start for Developers
 
-1.  **Check your Assignments:** [https://github.com/orgs/MuneraCappin/projects/2/views/1](https://github.com/orgs/MuneraCappin/projects/2/views/1)
+1.  **Check your Assignments:** [here](https://github.com/TeamCappin/PlayLocal/issues?q=is%3Aissue%20state%3Aopen%20assignee%3A%40me)
     *   *Note:* You do not assign yourself. Team Leads assign User Stories.
 2.  **Create a Branch:**
     *   Go to your assigned Issue (User Story).
