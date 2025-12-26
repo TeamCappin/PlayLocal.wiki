@@ -2,7 +2,7 @@
 
 This document explains **where PlayLocal runs** and **how we publish updates**.
 
-## Some definitions
+## Common terms
 
 - **Environment**: a “place” where the app runs (your laptop, a team server, a demo server, etc.).
 - **Deploy (publish)**: put the latest version of the app into an environment so people can use it.
