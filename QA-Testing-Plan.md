@@ -1,152 +1,226 @@
-# Testing Plan and Continuous Integration
+# QA Testing Plan
+
+This wiki page defines PlayLocal’s testing methodology, tools, and CI/CD quality gates for both backend and frontend, including unit, integration, and end-to-end (E2E) testing. It also defines how we use **CodeCov** and **SonarCloud/SonarQube** to enforce coverage and code quality standards through **GitHub Actions** workflows.
+
+---
 
 ## Testing Methodology & User Story Flow
 
-*Labels can stack each other
+### Labels (can stack)
+1. **User story**  
+   Issues that represent functional stories.
 
-- **1. User story – Marks issues that represent a functional story.**
-<img width="704" height="68" alt="image" src="https://github.com/user-attachments/assets/f427fcbd-37c5-42fc-bf52-55e131ca7a31" />
+2. **Acceptance test**  
+   Links acceptance criteria to concrete test cases.
 
-- **2. Acceptance test – Links acceptance criteria to concrete test cases.**
+3. **QA Review**  
+   Indicates the user story is ready for QA and actively under testing. QA creates tasks under the user story for required test work (unit/integration/E2E) and tracks technical debt.
 
-- **3. QA Review – Indicates the user story is ready for QA and is actively under testing. The QA tester will create a task under the US for unit testing and address technical debt.**
-<img width="694" height="174" alt="image" src="https://github.com/user-attachments/assets/ff257ab0-b64b-4912-a6b7-959ca0e5f8bb" />
+4. **Done**  
+   User story completed and validated, with automated tests covering it (unit + required E2E where applicable).
 
-- **4. Done – User story completed and validated, with unit tests covering it.**
-<img width="685" height="51" alt="image" src="https://github.com/user-attachments/assets/cb328b48-ca2a-418e-92a7-a4a1279b3a90" />
+---
 
+## Our Approach
 
-## **Stakeholder's Current Approach**:
-- **No TDD**: Stakeholder does not use Test-Driven Development
-- **Unit Tests**: pytest for unit testing
-- **Integration Tests**: Currently manual
-- **Team Decision**: We can decide on additional testing methods
+We follow a pragmatic testing strategy focused on:
+- **High-value unit tests** for business logic and services
+- **Targeted integration tests** for API + DB boundaries
+- **Traceable E2E tests** written **per feature / per user story**
+- Consistent test naming + traceability back to user stories and acceptance criteria
 
-## **Our Approach**:
-- Follow stakeholder's pytest-based unit testing
-- Add automated integration tests (improvement over their manual tests)
-- Use pytest fixtures for test data
-- Focus on practical test coverage over strict TDD
+---
 
-## Testing Strategy
+# Testing Strategy
+
+## Backend Testing (Spring Boot)
 
 ### Unit Testing
+**Scope**
+- Service layer logic
+- Validators, mappers, utility functions
+- Business rules and domain constraints
 
-- **Scope**: Individual parser functions, data transformation logic
-- **Language**: Python
-- **Coverage Target**: Minimum 80% code coverage
-- **Test Cases Include**:
-  - Data extraction accuracy for known permit formats
-  - Error handling for malformed input data
-  - Data transformation and standardization logic
-  - Mocking dependencies and Assertions
+**Tools**
+- **JUnit 5**
+- **Mockito**
+
+**Coverage**
+- **JaCoCo** coverage generation with **XML reports** (for CI + CodeCov + Sonar)
+- Coverage target: **Minimum 80%** for production code
+
+**Test Cases Include**
+- Correctness for core workflows
+- Edge cases and failure handling
+- Authorization/permission checks (where applicable)
+- Input validation and domain rules
+
+---
 
 ### Integration Testing
+**Scope**
+- Controller → Service → Repository flows
+- Database integration and persistence
+- API schema correctness and serialization behavior
 
-- **Scope**: End-to-end parser workflows, API endpoints
-- **Test Environment**: Isolated test instances with sample data
-- **Key Areas**:
-  - Parser interaction with municipality websites
-  - Database integration and data persistence
-  - API response accuracy and schema compliance
+**Tools**
+- Spring Boot Test (`@SpringBootTest`)
+- Optional: Testcontainers or isolated test DB
 
-### System Testing
+**Key Areas**
+- API response accuracy and status codes
+- Transaction behavior and rollback
+- Data persistence and retrieval correctness
 
-- **Scope**: Full system workflows across multiple municipalities
-- **Test Data**: Curated sample permits from each target municipality
-- **Performance Testing**: Response times and resource usage under load
-- **Data Quality Validation**: Accuracy of extracted vs. expected data
+---
 
-## Continuous Integration Strategy
+## Frontend Testing (Next.js)
 
-### GitHub Actions Pipeline
+### Unit / Component Testing
+**Scope**
+- Components (UI + state)
+- Hooks and utilities
+- Form and validation logic
 
-**Automated Workflows (Integration with CodeCov and SonarCloud)**:
+**Tools**
+- **Jest**
+- Recommended companion (if used): React Testing Library
 
-1. **Code Quality Checks (SonarCloud)**
-   - Linting and code formatting validation
-   - Security vulnerability scanning
-   - Code Duplication
-   - Cyclomatic Complexity
-   - Technical Debt & Issues (maintainability issues and code smells)
-   - Documentation completeness checks
+**Test Cases Include**
+- Rendering states (loading/empty/error/success)
+- User interactions (click, input, navigation)
+- Conditional rendering and validation rules
 
-2. **Automated Testing (CodeCov)**
-   - Unit test execution with coverage reporting
-   - Integration test suite execution
-   - Regression testing for existing parsers
+---
 
-3. **Build and Deployment**
-   - Docker image building and testing
-   - Deployment to staging environment
-   - Automated smoke tests post-deployment
+## End-to-End (E2E) Testing (Selenium)
 
-### Code Review Process
+### Principle: E2E tests are written **per feature / per user story**
+For each user story that changes real user flows, we add:
+- A **happy-path** Selenium test validating the end-to-end flow
+- Optional **high-risk edge cases** only (avoid fragile UI micro-tests)
 
-**Pull Request Requirements**:
+### Traceability Requirements
+Each E2E test must reference:
+- **User Story ID** (e.g., `US-7`)
+- The acceptance criteria it validates
 
-- All tests must pass before merge
+### Organization Convention
+- `e2e/US-7-create-game.spec`
+- `e2e/US-9-join-leave-game.spec`
+
+### Artifacts on Failure (CI)
+- Screenshots
+- Browser logs (if captured)
+- Backend logs (if relevant)
+
+---
+
+# Continuous Integration Strategy
+
+## GitHub Actions Pipeline
+
+All automated workflows run through GitHub Actions and integrate with **CodeCov** (coverage visibility) and **SonarCloud/SonarQube** (code quality + technical debt tracking).
+
+### Automated Workflows (Integration with CodeCov and SonarCloud)
+
+#### Code Quality Checks (SonarCloud / SonarQube)
+Sonar is used to continuously assess code quality and maintainability:
+- Linting and code formatting validation (where configured)
+- Security vulnerability scanning / common security hotspots
+- Code duplication detection
+- Cyclomatic complexity tracking
+- Technical debt & issues (maintainability issues and code smells)
+- Documentation completeness checks (where enforced)
+
+#### Automated Testing (CodeCov)
+CodeCov is used to visualize and enforce coverage trends:
+- Unit test execution with coverage reporting
+  - Backend: **JaCoCo XML**
+  - Frontend: **Jest coverage**
+- Integration test suite execution (as applicable)
+- Regression testing for existing features/parsers/modules
+
+### Build and Deployment
+- Docker image building and testing
+- Deployment to staging environment
+- Automated smoke tests post-deployment (where applicable)
+
+---
+
+# Code Review Process
+
+## Pull Request Requirements
+- All tests must pass before merge (backend + frontend + required E2E)
 - Minimum one peer code review required
-- Stakeholder review required for major architectural changes
 - Documentation updates must accompany feature changes
+- Major architectural changes require additional review discussion in PR (no external stakeholder dependency)
 
-**Review Criteria**:
-
+## Review Criteria
 - Code follows established naming conventions
 - Test coverage meets minimum thresholds
 - Changes include appropriate error handling
 - Performance impact is documented and acceptable
 
-### Branch Protection Rules
+---
 
+# Branch Protection Rules
 - Direct pushes to `main` branch prohibited
-- Pull requests require passing CI checks
+- Pull requests require passing CI checks (tests + quality gates)
 - Squash merging preferred to maintain clean history
 - Automatic deletion of feature branches after merge
 
-## Testing Tools and Frameworks
+---
 
-**Placeholder**: Specific tools will be selected based on programming language choice
+# Testing Tools and Frameworks
 
-### Potential Tool Stack Options
+## Backend (Spring Boot)
+- Unit Tests: **JUnit 5**
+- Mocking: **Mockito**
+- Coverage: **JaCoCo (XML reports)**
 
-**Python Selected**:
+## Frontend (Next.js)
+- Unit/Component Tests: **Jest**
+- Coverage: Jest coverage reports (consumed by CodeCov + optionally Sonar)
 
-- **Unit Testing**: pytest
-- **Coverage**: pytest-cov
-- **Integration**: pytest with fixtures
-- **Web Testing**: Selenium or Playwright
-- **API Testing**: httpx or requests-mock
+## E2E
+- UI Automation: **Selenium**
 
-## Quality Assurance Metrics
+## CI / Quality Platforms
+- CI Orchestration: **GitHub Actions**
+- Coverage Reporting: **CodeCov**
+- Code Quality & Technical Debt: **SonarCloud / SonarQube**
 
-### Key Performance Indicators
+---
 
-- **Test Coverage**: Minimum 80% for production code
-- **Build Success Rate**: Target 95% successful CI builds
-- **Deployment Frequency**: Weekly releases to staging
-- **Mean Time to Recovery**: Maximum 4 hours for critical issues
+# Quality Assurance Metrics
 
-### Data Quality Metrics
+## Key Performance Indicators
+- **Test Coverage:** Minimum **80%** for production code
+- **Build Success Rate:** Target **95%** successful CI builds
+- **Deployment Frequency:** Weekly releases to staging
+- **Mean Time to Recovery:** Maximum **4 hours** for critical issues
 
-- **Parser Accuracy**: Minimum 95% for structured data fields
-- **Error Rate**: Maximum 2% failed parsing attempts
-- **Data Completeness**: Track percentage of successfully extracted fields
-- **Consistency**: Cross-validation of data across different sources
+## Data Quality Metrics
+- **Parser Accuracy:** Minimum **95%** for structured data fields
+- **Error Rate:** Maximum **2%** failed parsing attempts
+- **Data Completeness:** Track percentage of successfully extracted fields
+- **Consistency:** Cross-validation of data across different sources
 
-## Test Data Management
+---
 
-### Sample Data Strategy
+# Test Data Management
 
-- **Real Data Samples**: Anonymized permits for testing accuracy
-- **Synthetic Data**: Generated test cases for edge conditions
-- **Version Control**: Test data stored in separate repository
-- **Privacy Compliance**: All test data sanitized and anonymized
+## Sample Data Strategy
+- **Real Data Samples:** Anonymized permits for testing accuracy
+- **Synthetic Data:** Generated test cases for edge conditions
+- **Version Control:** Test data stored in separate repository
+- **Privacy Compliance:** All test data sanitized and anonymized
 
-### Test Environment Management
+## Test Environment Management
+- **Staging Environment:** Mirror of production for integration testing
+- **Development Environment:** Local Docker setup for unit testing
+- **CI Environment:** Automated testing in isolated containers
+- **Data Refresh:** Weekly updates of test datasets
 
-- **Staging Environment**: Mirror of production for integration testing
-- **Development Environment**: Local Docker setup for unit testing
-- **CI Environment**: Automated testing in isolated containers
-- **Data Refresh**: Weekly updates of test datasets
-
+---
