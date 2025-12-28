@@ -75,6 +75,8 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 | [Deployment-Plan-(PlayLocal)](https://github.com/TeamCappin/PlayLocal/wiki/Deployment-Plan-(PlayLocal)) | OK |
 | [User-Consent-EULA](https://github.com/TeamCappin/PlayLocal/wiki/User-Consent-EULA) | OK |
 | [Missing-Knowledge-and-Learning](https://github.com/TeamCappin/PlayLocal/wiki/Missing-Knowledge-and-Learning) | Needs Update |
+| [MVP Scope Lock](https://github.com/TeamCappin/PlayLocal/wiki/MVP-Scope-Lock) | To be Reviewed |
+
 
 ---
 
