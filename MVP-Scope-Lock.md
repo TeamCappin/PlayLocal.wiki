@@ -7,7 +7,7 @@ This document formally defines the scope of the PlayLocal Minimum Viable Product
 
 The MVP is designed to validate PlayLocal’s **core reliability loop**:
 
-> Create a game → RSVP → Play → Organizer confirms attendance → Game Ends → Reliability score updates
+> Create a game → RSVP → Play → Organizer confirms attendance → Reliability score updates
 
 ---
 
