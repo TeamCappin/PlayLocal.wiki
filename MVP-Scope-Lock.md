@@ -56,7 +56,6 @@ The following features **must be implemented and demonstrated** for the project 
 ### 1.6 Non-Functional Requirements (MVP Level)
 - Basic security practices (authentication, access control)
 - Privacy protections:
-  - Game locations hidden until RSVP
   - No public friend lists
 - Logging sufficient for debugging and demos
 - Deployment suitable for demo (local + staging)
@@ -70,7 +69,7 @@ The following features are **explicitly excluded** from the MVP and will **not**
 ### 2.1 Social & Communication Features
 - Friend system
 - Direct messaging or group chat
-- Photo uploads or shared albums
+- Shared albums
 - Comments or public discussion threads
 
 ### 2.2 Advanced Trust & Reputation
