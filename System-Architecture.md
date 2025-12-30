@@ -1,5 +1,4 @@
 
-<img width="1424" height="816" alt="Screenshot 2025-12-29 at 7 46 12 PM" src="https://github.com/user-attachments/assets/e4155864-0f4a-4834-bcdd-c86f925e3ca8" />
 ### **System Architecture: PlayLocal Backend Services**
 **Last Updated:** 2025-12-23
 
