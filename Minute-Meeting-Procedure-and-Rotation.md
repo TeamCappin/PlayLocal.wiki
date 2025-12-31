@@ -27,14 +27,16 @@ Purpose: One dedicated Note taker each week to record concise meeting notes and 
 
 ## Template
 
-- "Date"
-- Attendance: 
-- Absent: 
-- Note taker: 
-- Notes:
- bullet points
+`
+<Date>
+Atendance: <people’s names>
+Absent: <people’s names>
+Note taker: <rotate person>
+Notes: <bullet points>
+Action items: <bullet points on what you will do, ideally linked to issues>
+`
 
-- Action items:
-bullet points on what you will do, ideally linked to issues
+
+
 
 ---
