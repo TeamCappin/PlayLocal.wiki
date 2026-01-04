@@ -1,4 +1,3 @@
-# Recommended Technology Stack & Libraries
 
 ## 1. Backend (Spring Boot)
 
