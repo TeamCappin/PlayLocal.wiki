@@ -9,6 +9,7 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 - **[Project Requirements](https://github.com/TeamCappin/PlayLocal/wiki/Project-Requirements)** — What we're building and why
 - **[System Architecture](https://github.com/TeamCappin/PlayLocal/wiki/System-Architecture)** — Technical design and system overview
 - **[Infrastructure & Tools](https://github.com/TeamCappin/PlayLocal/wiki/Infrastructure-and-Tools)** — Deployment and development stack
+- **[Recommended Technology Stack and Libraries](https://github.com/TeamCappin/PlayLocal/wiki/Recommended-Technology-Stack-and-Libraries)**
 
 ### Planning & Strategy
 - **[Personas](https://github.com/TeamCappin/PlayLocal/wiki/Personas)** — User profiles and target audience
