@@ -58,6 +58,15 @@ A relational model for tracking user reports, linked to the core DB via foreign 
 **ERD for database relations**
 <img width="1424" height="816" src="https://github.com/user-attachments/assets/e4155864-0f4a-4834-bcdd-c86f925e3ca8" />
 
+
+
+
+**Database**
+- [PlayLocal Database ERD — Documentation](PlayLocal-Database-ERD-%E2%80%94-Documentation) — Full ERD breakdown by domain, with table relationships and schema notes.
+
+
+
+
 ## 3. Core Transactional Flows
 
 This section describes the most critical transactional workflow: the post-game reliability score update.
