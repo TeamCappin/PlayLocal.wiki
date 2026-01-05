@@ -2,8 +2,10 @@
 
 1) Core User & Authentication
 
-<img width="900" alt="Untitled diagram-2026-01-05-061443"
-     src="https://github.com/user-attachments/assets/65d5a140-0d21-43cb-afad-56527aed6f54" />
+<a href="https://github.com/user-attachments/assets/65d5a140-0d21-43cb-afad-56527aed6f54">
+  <img width="900" alt="Untitled diagram-2026-01-05-061443"
+       src="https://github.com/user-attachments/assets/65d5a140-0d21-43cb-afad-56527aed6f54" />
+</a>
 
 
 2) Privacy & Visibility
