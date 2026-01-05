@@ -9,51 +9,107 @@
 
 
 2) Privacy & Visibility
-<img width="5986" height="3421" alt="Untitled diagram-2026-01-05-061521" src="https://github.com/user-attachments/assets/3622a4c5-603d-4010-b4ea-3b73e5a33bcb" />
+
+<a href="https://github.com/user-attachments/assets/3622a4c5-603d-4010-b4ea-3b73e5a33bcb">
+  <img width="900" alt="Untitled diagram-2026-01-05-061521"
+       src="https://github.com/user-attachments/assets/3622a4c5-603d-4010-b4ea-3b73e5a33bcb" />
+</a>
+
 
 3) Sports, Positions, Skills, Availability
-<img width="4664" height="6311" alt="Untitled diagram-2026-01-05-061538" src="https://github.com/user-attachments/assets/688daa22-a581-4345-a47c-de359c37a7ca" />
+
+<a href="https://github.com/user-attachments/assets/688daa22-a581-4345-a47c-de359c37a7ca">
+  <img width="900" alt="Untitled diagram-2026-01-05-061538"
+       src="https://github.com/user-attachments/assets/688daa22-a581-4345-a47c-de359c37a7ca" />
+</a>
+
 
 4) Custom Fields (User + Sport)
-<img width="5345" height="6013" alt="Untitled diagram-2026-01-05-061605" src="https://github.com/user-attachments/assets/43080463-c829-4e50-ad0c-c1c95c36a007" />
+
+<a href="https://github.com/user-attachments/assets/43080463-c829-4e50-ad0c-c1c95c36a007">
+  <img width="900" alt="Untitled diagram-2026-01-05-061605"
+       src="https://github.com/user-attachments/assets/43080463-c829-4e50-ad0c-c1c95c36a007" />
+</a>
+
 
 5) Social (Friendship + Blocking)
-<img width="3146" height="3023" alt="Untitled diagram-2026-01-05-061631" src="https://github.com/user-attachments/assets/692fa083-a27f-412d-b0e2-97a40d7ee57c" />
+
+<a href="https://github.com/user-attachments/assets/692fa083-a27f-412d-b0e2-97a40d7ee57c">
+  <img width="900" alt="Untitled diagram-2026-01-05-061631"
+       src="https://github.com/user-attachments/assets/692fa083-a27f-412d-b0e2-97a40d7ee57c" />
+</a>
+
 
 6) Locations + Game Templates + Games + Tags
-<img width="7778" height="11786" alt="Untitled diagram-2026-01-05-061657" src="https://github.com/user-attachments/assets/695cff37-8247-45db-b6d3-6b6cff0ec307" />
+
+<a href="https://github.com/user-attachments/assets/695cff37-8247-45db-b6d3-6b6cff0ec307">
+  <img width="900" alt="Untitled diagram-2026-01-05-061657"
+       src="https://github.com/user-attachments/assets/695cff37-8247-45db-b6d3-6b6cff0ec307" />
+</a>
+
 
 7) Participation, Teams, Check-in, Invites
-<img width="6924" height="7108" alt="Untitled diagram-2026-01-05-061725" src="https://github.com/user-attachments/assets/3f901a6e-4f9e-41dc-b513-20011b19f174" />
+
+<a href="https://github.com/user-attachments/assets/3f901a6e-4f9e-41dc-b513-20011b19f174">
+  <img width="900" alt="Untitled diagram-2026-01-05-061725"
+       src="https://github.com/user-attachments/assets/3f901a6e-4f9e-41dc-b513-20011b19f174" />
+</a>
+
 
 8) Team Balancing
-<img width="3591" height="4920" alt="Untitled diagram-2026-01-05-061756" src="https://github.com/user-attachments/assets/31725430-fac7-4eee-b2c9-0cb04f97a65e" />
+
+<a href="https://github.com/user-attachments/assets/31725430-fac7-4eee-b2c9-0cb04f97a65e">
+  <img width="900" alt="Untitled diagram-2026-01-05-061756"
+       src="https://github.com/user-attachments/assets/31725430-fac7-4eee-b2c9-0cb04f97a65e" />
+</a>
 
 
 9) Chat + Announcements
-<img width="3817" height="4721" alt="Untitled diagram-2026-01-05-061823" src="https://github.com/user-attachments/assets/dee0c4af-2a86-4b9e-bef7-09d4af1e35e0" />
+
+<a href="https://github.com/user-attachments/assets/dee0c4af-2a86-4b9e-bef7-09d4af1e35e0">
+  <img width="900" alt="Untitled diagram-2026-01-05-061823"
+       src="https://github.com/user-attachments/assets/dee0c4af-2a86-4b9e-bef7-09d4af1e35e0" />
+</a>
 
 
 10) Match Records + Recaps
-<img width="4474" height="7313" alt="Untitled diagram-2026-01-05-061845" src="https://github.com/user-attachments/assets/f0994aef-f8e4-412f-b9db-b193c0f2467c" />
+
+<a href="https://github.com/user-attachments/assets/f0994aef-f8e4-412f-b9db-b193c0f2467c">
+  <img width="900" alt="Untitled diagram-2026-01-05-061845"
+       src="https://github.com/user-attachments/assets/f0994aef-f8e4-412f-b9db-b193c0f2467c" />
+</a>
 
 
 11) Media + Share Links
-<img width="8366" height="6907" alt="Untitled diagram-2026-01-05-061906" src="https://github.com/user-attachments/assets/2dac31fa-37c3-4684-9979-cc32614dae9d" />
+
+<a href="https://github.com/user-attachments/assets/2dac31fa-37c3-4684-9979-cc32614dae9d">
+  <img width="900" alt="Untitled diagram-2026-01-05-061906"
+       src="https://github.com/user-attachments/assets/2dac31fa-37c3-4684-9979-cc32614dae9d" />
+</a>
 
 
 12) Ratings, Reports, Audit Logs
-<img width="10658" height="4615" alt="Untitled diagram-2026-01-05-061939" src="https://github.com/user-attachments/assets/c9a32323-effb-48cf-866f-81b40b955f9f" />
+
+<a href="https://github.com/user-attachments/assets/c9a32323-effb-48cf-866f-81b40b955f9f">
+  <img width="900" alt="Untitled diagram-2026-01-05-061939"
+       src="https://github.com/user-attachments/assets/c9a32323-effb-48cf-866f-81b40b955f9f" />
+</a>
 
 
 13) Notifications + Weather + Analytics
-<img width="4798" height="3222" alt="Untitled diagram-2026-01-05-062001" src="https://github.com/user-attachments/assets/74b8ae5f-7b51-4af1-a604-c191bb51a608" />
+
+<a href="https://github.com/user-attachments/assets/74b8ae5f-7b51-4af1-a604-c191bb51a608">
+  <img width="900" alt="Untitled diagram-2026-01-05-062001"
+       src="https://github.com/user-attachments/assets/74b8ae5f-7b51-4af1-a604-c191bb51a608" />
+</a>
+
 
 14) Organizer Quality + Verification
-<img width="3708" height="2626" alt="Untitled diagram-2026-01-05-062021" src="https://github.com/user-attachments/assets/ce6ef994-6259-4949-8bfe-af765c554b4d" />
 
-
-
+<a href="https://github.com/user-attachments/assets/ce6ef994-6259-4949-8bfe-af765c554b4d">
+  <img width="900" alt="Untitled diagram-2026-01-05-062021"
+       src="https://github.com/user-attachments/assets/ce6ef994-6259-4949-8bfe-af765c554b4d" />
+</a>
 
 
 
