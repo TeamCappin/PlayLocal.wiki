@@ -1,5 +1,10 @@
 # PlayLocal Database ERD — Documentation
 
+
+![Untitled diagram-2026-01-05-060821](https://github.com/user-attachments/assets/fe3dc8a0-5106-4990-8b18-c0334f39712a)
+
+
+
 ## Overview
 This Entity-Relationship Diagram (ERD) represents the **PlayLocal** database schema, a location-based platform for organizing pickup sports and events. PlayLocal helps users discover and organize local pickup games, build connections with fellow sports enthusiasts, and maintain a reliable sports community through accountability features.
 
