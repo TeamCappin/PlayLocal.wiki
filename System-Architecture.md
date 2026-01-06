@@ -4,8 +4,8 @@
 
 Quick Links:
 - [Project Requirements](./Project-Requirements)
-- [Infrastructure and Tools](./Infrastructure-and-Tools)
-- [API Documentation](./API-Documentation)
+- [Class Diagrams](https://github.com/TeamCappin/PlayLocal/wiki/Class-Diagrams--And-Sequence-Diagrams--And--State-Machines-For-User-Stories)
+- [Full ERD](PlayLocal-Database-ERD-%E2%80%94-Documentation)
 
 ## 1. Architectural Patterns
 
