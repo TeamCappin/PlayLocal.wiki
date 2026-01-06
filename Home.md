@@ -20,7 +20,7 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 - **[Security](https://github.com/TeamCappin/PlayLocal/wiki/Security-Plan)**
 - **[Performance](https://github.com/TeamCappin/PlayLocal/wiki/Performance-Plan)**
 - **[Deployment Plan](https://github.com/TeamCappin/PlayLocal/wiki/Deployment-Plan)**
-- **[Release-&-Demo-Plan](https://github.com/TeamCappin/PlayLocal/wiki/Release-&-Demo-Plan)
+- **[Release-&-Demo-Plan](https://github.com/TeamCappin/PlayLocal/wiki/Release-&-Demo-Plan)**
 - **[Missing knowledge and Independent Learning](https://github.com/TeamCappin/PlayLocal/wiki/Missing-Knowledge-and-Learning)**
 
 ---
