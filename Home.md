@@ -50,34 +50,15 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 | [Deployment-Plan-(PlayLocal)](https://github.com/TeamCappin/PlayLocal/wiki/Deployment-Plan-(PlayLocal)) | OK |
 | [User-Consent-EULA](https://github.com/TeamCappin/PlayLocal/wiki/User-Consent-EULA) | OK |
 | [Missing-Knowledge-and-Learning](https://github.com/TeamCappin/PlayLocal/wiki/Missing-Knowledge-and-Learning) | TBD |
+| [Project Requirements](https://github.com/TeamCappin/PlayLocal/wiki/Project-Requirements) | TBD |
 
 
 ---
 
 ## Getting Started
-
-**New to the project?** Start here:
 1. Read the [Project Requirements](https://github.com/TeamCappin/PlayLocal/wiki/Project-Requirements) to understand what we're building
 2. Review [System Architecture](https://github.com/TeamCappin/PlayLocal/wiki/System-Architecture) for the technical overview
 3. Check [Code Standards](https://github.com/TeamCappin/PlayLocal/wiki/Code-Standards) before contributing code
 4. Familiarize yourself with [Work Procedures](https://github.com/TeamCappin/PlayLocal/wiki/Work-Procedures)
-
-**Have a question?** Check the [Missing Knowledge & Learning](https://github.com/TeamCappin/PlayLocal/wiki/Missing-Knowledge-and-Learning) page or reach out to the team.
-
----
-
-## Important Links
-
-- **[Budget Overview](https://github.com/TeamCappin/PlayLocal/wiki/Budget)**
-- **[Security & Compliance](https://github.com/TeamCappin/PlayLocal/wiki/Security-Plan)**
-- **[Risk Management](https://github.com/TeamCappin/PlayLocal/wiki/Risks-(Top-5)---Mitigation---Links)**
-
----
-
-## How to Contribute
-
-- Follow our [Code Standards](https://github.com/TeamCappin/PlayLocal/wiki/Code-Standards)
-- Reference [How To Diagram](https://github.com/TeamCappin/PlayLocal/wiki/How-To-Diagram) for visual documentation
-- Update this home page when adding new documents
 
 ---
