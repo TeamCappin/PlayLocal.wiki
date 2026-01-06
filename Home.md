@@ -20,6 +20,7 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 - **[Security](https://github.com/TeamCappin/PlayLocal/wiki/Security-Plan)**
 - **[Performance](https://github.com/TeamCappin/PlayLocal/wiki/Performance-Plan)**
 - **[Deployment Plan](https://github.com/TeamCappin/PlayLocal/wiki/Deployment-Plan)**
+- **[Release-&-Demo-Plan](https://github.com/TeamCappin/PlayLocal/wiki/Release-&-Demo-Plan)
 - **[Missing knowledge and Independent Learning](https://github.com/TeamCappin/PlayLocal/wiki/Missing-Knowledge-and-Learning)**
 
 ---
@@ -28,21 +29,18 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 
 | Page | Status |
 |------|--------|
-| [Code Standards](https://github.com/TeamCappin/PlayLocal/wiki/Code-Standards) |  Needs Update |
+| [Code Standards](https://github.com/TeamCappin/PlayLocal/wiki/Code-Standards) |  OK |
 | [Infrastructure and Tools](https://github.com/TeamCappin/PlayLocal/wiki/Infrastructure-and-Tools) |  TBD |
 | [System Architecture](https://github.com/TeamCappin/PlayLocal/wiki/System-Architecture) |  Needs Update |
-| [Deployment Plan](https://github.com/TeamCappin/PlayLocal/wiki/Deployment-Plan) |  Needs Update |
-| [Security Plan](https://github.com/TeamCappin/PlayLocal/wiki/Security-Plan) |  Needs Update |
-| [Performance Plan](https://github.com/TeamCappin/PlayLocal/wiki/Performance-Plan) |  Needs Update |
+| [Deployment Plan](https://github.com/TeamCappin/PlayLocal/wiki/Deployment-Plan) |  OK |
+| [Security Plan](https://github.com/TeamCappin/PlayLocal/wiki/Security-Plan) |  OK |
+| [Performance Plan](https://github.com/TeamCappin/PlayLocal/wiki/Performance-Plan) |  OK |
 | [Data Management Plan](https://github.com/TeamCappin/PlayLocal/wiki/Data-Management-Plan) |  Needs Update |
-| [Project Requirements](https://github.com/TeamCappin/PlayLocal/wiki/Project-Requirements) |  Needs Update |
 | [Personas](https://github.com/TeamCappin/PlayLocal/wiki/Personas) |  TBD |
 | [Economic Impact](https://github.com/TeamCappin/PlayLocal/wiki/Economic-Impact) |  TBD |
 | [Budget](https://github.com/TeamCappin/PlayLocal/wiki/Budget) |  TBD |
-| [QA Testing Plan](https://github.com/TeamCappin/PlayLocal/wiki/QA-Testing-Plan) |  Needs Update |
-| [Risks and Mitigation](https://github.com/TeamCappin/PlayLocal/wiki/Risks-and-Mitigation) |  Needs Update |
-| [Work Procedures](https://github.com/TeamCappin/PlayLocal/wiki/Work-Procedures) |  OK |
-| [How-To Diagram](https://github.com/TeamCappin/PlayLocal/wiki/How-To-Diagram) |  OK |
+| [QA Testing Plan](https://github.com/TeamCappin/PlayLocal/wiki/QA-Testing-Plan) |  OK |
+| [Risks and Mitigation](https://github.com/TeamCappin/PlayLocal/wiki/Risks-(Top-5)---Mitigation---Links) |  OK |
 | [Diversity Statement](https://github.com/TeamCappin/PlayLocal/wiki/Diversity-Statement) |  OK |
 | [Legal & Ethical Compliance](https://github.com/TeamCappin/PlayLocal/wiki/Legal-Ethical) |  OK |
 | [Acceptance-Tests](https://github.com/TeamCappin/PlayLocal/wiki/Acceptance-Tests) | Needs Update |
@@ -52,7 +50,6 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 | [Deployment-Plan-(PlayLocal)](https://github.com/TeamCappin/PlayLocal/wiki/Deployment-Plan-(PlayLocal)) | OK |
 | [User-Consent-EULA](https://github.com/TeamCappin/PlayLocal/wiki/User-Consent-EULA) | OK |
 | [Missing-Knowledge-and-Learning](https://github.com/TeamCappin/PlayLocal/wiki/Missing-Knowledge-and-Learning) | TBD |
-| [MVP Scope Lock](https://github.com/TeamCappin/PlayLocal/wiki/MVP-Scope-Lock) | To be Reviewed |
 
 
 ---
