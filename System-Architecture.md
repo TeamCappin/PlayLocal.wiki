@@ -3,9 +3,9 @@
 **Last Updated:** 2025-12-23
 
 Quick Links:
-- [Project Requirements](./Project-Requirements)
-- [Class Diagrams](https://github.com/TeamCappin/PlayLocal/wiki/Class-Diagrams--And-Sequence-Diagrams--And--State-Machines-For-User-Stories)
 - [Full ERD](PlayLocal-Database-ERD-%E2%80%94-Documentation)
+- [Class Diagrams](https://github.com/TeamCappin/PlayLocal/wiki/Class-Diagrams--And-Sequence-Diagrams--And--State-Machines-For-User-Stories)
+
 
 ## 1. Architectural Patterns
 
