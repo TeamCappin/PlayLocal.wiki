@@ -3,6 +3,7 @@
 **Last Updated:** 2025-12-23
 
 Quick Links:
+- [Coding Standards]https://github.com/TeamCappin/PlayLocal/wiki/Code-Standards
 - [Full ERD](PlayLocal-Database-ERD-%E2%80%94-Documentation)
 - [Class Diagrams](https://github.com/TeamCappin/PlayLocal/wiki/Class-Diagrams--And-Sequence-Diagrams--And--State-Machines-For-User-Stories)
 
