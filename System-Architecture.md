@@ -5,7 +5,7 @@
 Quick Links:
 - [Coding Standards](https://github.com/TeamCappin/PlayLocal/wiki/Code-Standards)
 - [Full ERD](PlayLocal-Database-ERD-%E2%80%94-Documentation)
-- [Class Diagrams](https://github.com/TeamCappin/PlayLocal/wiki/Class-Diagrams--And-Sequence-Diagrams--And--State-Machines-For-User-Stories)
+- [Class Diagrams (very useful for this iteration)](https://github.com/TeamCappin/PlayLocal/wiki/Class-Diagrams--And-Sequence-Diagrams--And--State-Machines-For-User-Stories)
 
 
 ## 1. Architectural Patterns
