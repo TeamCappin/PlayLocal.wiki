@@ -8,12 +8,20 @@ Repo: https://github.com/TeamCappin/PlayLocal
 
 ### US 1.1 — Register / Login / Logout
 - Issue: [#14](https://github.com/TeamCappin/PlayLocal/issues/14)
-- Demo video: [US-1.1.webm](https://github.com/TeamCappin/PlayLocal/blob/dev/Admin/PR-Demos/US-1.1.webm)
+- Demo video: 
+
+https://github.com/user-attachments/assets/890adf4b-dbe2-4262-948d-849339ca720e
+
 
 
 ### US 1.2 — Player Profile (Intensity + Reliability Score)
 - Issue: [#15](https://github.com/TeamCappin/PlayLocal/issues/15)
-- Demo video: _(add later)_
+- Demo video: 
+
+https://github.com/user-attachments/assets/f15544f9-f3f9-48d5-bb90-b489c33ec2e1
+
+
+
 
 ### US 1.3 — Privacy Defaults (Profile Visibility + Location Reveal)
 - Issue: [#16](https://github.com/TeamCappin/PlayLocal/issues/16)
