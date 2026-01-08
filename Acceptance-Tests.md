@@ -8,7 +8,8 @@ Repo: https://github.com/TeamCappin/PlayLocal
 
 ### US 1.1 — Register / Login / Logout
 - Issue: [#14](https://github.com/TeamCappin/PlayLocal/issues/14)
-- Demo video: _(add later)_
+- Demo video: [US-1.1.webm](https://github.com/TeamCappin/PlayLocal/blob/dev/Admin/PR-Demos/US-1.1.webm)
+
 
 ### US 1.2 — Player Profile (Intensity + Reliability Score)
 - Issue: [#15](https://github.com/TeamCappin/PlayLocal/issues/15)
