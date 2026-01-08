@@ -7,19 +7,19 @@ Repo: https://github.com/TeamCappin/PlayLocal
 ## Epic 1 — Foundational Systems: Profile, Safety, and Identity
 
 ### US 1.1 — Register / Login / Logout
-- Issue: https://github.com/TeamCappin/PlayLocal/issues/14
+- Issue: [#14](https://github.com/TeamCappin/PlayLocal/issues/14)
 - Demo video: _(add later)_
 
 ### US 1.2 — Player Profile (Intensity + Reliability Score)
-- Issue: https://github.com/TeamCappin/PlayLocal/issues/15
+- Issue: [#15](https://github.com/TeamCappin/PlayLocal/issues/15)
 - Demo video: _(add later)_
 
 ### US 1.3 — Privacy Defaults (Profile Visibility + Location Reveal)
-- Issue: https://github.com/TeamCappin/PlayLocal/issues/16
+- Issue: [#16](https://github.com/TeamCappin/PlayLocal/issues/16)
 - Demo video: _(add later)_
 
 ### US 1.4 — Report Issue (From Game + User)
-- Issue: https://github.com/TeamCappin/PlayLocal/issues/17
+- Issue: [#17](https://github.com/TeamCappin/PlayLocal/issues/17)
 - Demo video: _(add later)_
 
 ### US 1.5 — Admin Moderation Queue
@@ -31,19 +31,19 @@ Repo: https://github.com/TeamCappin/PlayLocal
 ## Epic 2 — Core Loop: Game Lifecycle & Reliability Engine
 
 ### US 2.1 — Create Game (Essential Fields + Validation)
-- Issue: https://github.com/TeamCappin/PlayLocal/issues/7
+- Issue: [#7](https://github.com/TeamCappin/PlayLocal/issues/7)
 - Demo video: _(add later)_
 
 ### US 2.2 — Game Lifecycle States
-- Issue: https://github.com/TeamCappin/PlayLocal/issues/10
+- Issue: [#10](https://github.com/TeamCappin/PlayLocal/issues/10)
 - Demo video: _(add later)_
 
 ### US 2.3 — Discover Games (List + Filters + Sorting)
-- Issue: https://github.com/TeamCappin/PlayLocal/issues/6
+- Issue: [#6](https://github.com/TeamCappin/PlayLocal/issues/6)
 - Demo video: _(add later)_
 
 ### US 2.4 — Game Details Page (Roster + Share Link)
-- Issue: https://github.com/TeamCappin/PlayLocal/issues/9
+- Issue: [#9](https://github.com/TeamCappin/PlayLocal/issues/9)
 - Demo video: _(add later)_
 
 ### US 2.5 — Join / Leave + Waitlist (Concurrency-Safe)
@@ -51,11 +51,11 @@ Repo: https://github.com/TeamCappin/PlayLocal
 - Demo video: _(add later)_
 
 ### US 2.6 — Organizer Confirms Attendance (Post-Game)
-- Issue: https://github.com/TeamCappin/PlayLocal/issues/11
+- Issue: [#11](https://github.com/TeamCappin/PlayLocal/issues/11)
 - Demo video: _(add later)_
 
 ### US 2.7 — Reliability Score Updates + History
-- Issue: https://github.com/TeamCappin/PlayLocal/issues/12
+- Issue: [#12](https://github.com/TeamCappin/PlayLocal/issues/12)
 - Demo video: _(add later)_
 
 ### US 2.8 — In-App Notifications (Bell/Inbox)
