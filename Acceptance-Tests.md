@@ -29,7 +29,13 @@ https://github.com/user-attachments/assets/f15544f9-f3f9-48d5-bb90-b489c33ec2e1
 
 ### US 1.4 — Report Issue (From Game + User)
 - Issue: [#17](https://github.com/TeamCappin/PlayLocal/issues/17)
-- Demo video:  https://github.com/user-attachments/assets/6cbf8197-54a0-47c5-9868-dee9d828446d
+- Demo video:  
+
+
+https://github.com/user-attachments/assets/a08a479f-7ee0-4311-9c0f-bede6af4ca0e
+
+
+
 
 
 ### US 1.5 — Admin Moderation Queue
