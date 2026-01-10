@@ -29,7 +29,8 @@ https://github.com/user-attachments/assets/f15544f9-f3f9-48d5-bb90-b489c33ec2e1
 
 ### US 1.4 — Report Issue (From Game + User)
 - Issue: [#17](https://github.com/TeamCappin/PlayLocal/issues/17)
-- Demo video: _(add later)_
+- Demo video:  https://github.com/user-attachments/assets/6cbf8197-54a0-47c5-9868-dee9d828446d
+
 
 ### US 1.5 — Admin Moderation Queue
 - Issue: TBD
