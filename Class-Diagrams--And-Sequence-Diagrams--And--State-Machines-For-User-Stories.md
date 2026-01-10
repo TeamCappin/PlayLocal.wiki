@@ -2,7 +2,8 @@
 2.1 Domain: Auth & Identity
 Covers: US 1.1, US 1.2, US 1.3, Growth A, Legal Stories.
 
-<img width="663" height="434" alt="Screenshot 2026-01-06 at 3 54 18 AM" src="https://github.com/user-attachments/assets/d08a3432-563c-44ba-96f9-3412d1ab3aad" />
+<img width="892" height="592" alt="Screenshot 2026-01-09 at 11 27 32 PM" src="https://github.com/user-attachments/assets/68ed1639-f772-4b90-bab0-02b7ad92dba0" />
+
 
 
 2.2 Domain: Games & Participation (Core)
