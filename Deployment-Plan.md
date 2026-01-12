@@ -167,3 +167,38 @@ Production config (env vars/secrets) will be stored in the hosting platform / Gi
 - The repo will include a **`.env.example`** file that lists all required environment variables (no real secrets).
 - Each developer creates their own **`.env` / `.env.local`** locally by copying `.env.example` and filling in values.
 - `.env` / `.env.local` must be in `.gitignore` (never committed).
+
+## 5) Deployment Infrastructure (Hosting Overview)
+
+PlayLocal is deployed using managed cloud services for each major component.
+
+### Frontend
+- Hosted on **Netlify**
+- Built with **Next.js**
+- Served over HTTPS
+- Connects to the backend via `NEXT_PUBLIC_API_URL`
+- Deployments are triggered using a **Netlify deploy hook**
+- Automatic deploys on push are disabled to keep releases controlled
+
+### Backend
+- Hosted on **Render** as a web service
+- Built with **Spring Boot**
+- Exposes a REST API used by the frontend
+- Handles authentication, business logic, and data access
+- Deployments are triggered using a **Render deploy hook** from GitHub Actions
+- Not auto-deployed on every commit; only released intentionally
+
+### Database
+- Hosted on **Neon**
+- **PostgreSQL** (managed)
+- Separate databases are used for Dev / Staging / Production
+- Connection string is stored as an environment variable (secret)
+- Schema changes are managed using **Flyway migrations**
+- Migrations run automatically when the backend starts
+
+### CI / CD
+- Managed using **GitHub Actions**
+- Builds and tests run in CI
+- Deployment workflows trigger frontend (Netlify) and backend (Render) deploy hooks
+- Release deployments are controlled via branch merges and/or tags
+
