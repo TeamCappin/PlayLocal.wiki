@@ -70,7 +70,13 @@ https://github.com/user-attachments/assets/f83c9e62-84c8-4849-8cb3-c9ebf35a08c8
 
 ### US 2.5 — Join / Leave + Waitlist (Concurrency-Safe)
 - Issue: TBD
-- Demo video: _(add later)_
+- Demo video: 
+
+https://github.com/user-attachments/assets/19df89cb-8b5c-49ef-8713-fec4434e6694
+
+
+
+
 
 ### US 2.6 — Organizer Confirms Attendance (Post-Game)
 - Issue: [#11](https://github.com/TeamCappin/PlayLocal/issues/11)
