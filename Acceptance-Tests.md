@@ -52,7 +52,13 @@ https://github.com/user-attachments/assets/a08a479f-7ee0-4311-9c0f-bede6af4ca0e
 
 ### US 2.2 — Game Lifecycle States
 - Issue: [#10](https://github.com/TeamCappin/PlayLocal/issues/10)
-- Demo video: _(add later)_
+- Demo video: 
+
+
+https://github.com/user-attachments/assets/f83c9e62-84c8-4849-8cb3-c9ebf35a08c8
+
+
+
 
 ### US 2.3 — Discover Games (List + Filters + Sorting)
 - Issue: [#6](https://github.com/TeamCappin/PlayLocal/issues/6)
