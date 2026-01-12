@@ -202,3 +202,11 @@ PlayLocal is deployed using managed cloud services for each major component.
 - Deployment workflows trigger frontend (Netlify) and backend (Render) deploy hooks
 - Release deployments are controlled via branch merges and/or tags
 
+### Free-Tier Limits Overview
+
+| Service  | Free Tier Capacity & Behavior | Hibernate / Wake-up | Notes |
+|----------|------------------------------|-------------------|-------|
+| **Netlify** (Frontend) | 125k requests/month, 100GB bandwidth | Yes, serverless functions can cold-start | Deploys via hook only |
+| **Render** (Backend) | 0.5 CPU, 512MB RAM; auto-scales to 2 CPUs | Web services **sleep after 15 min idle**, wakes on request (~5–10 sec) | Small dev deploys fine; controlled scaling recommended |
+| **Neon** (PostgreSQL) | 1 vCPU burst, 512MB RAM, 10GB storage | Always on | Connection pooling recommended; migrations applied at startup |
+| **GitHub Actions** (CI/CD) | 2000 minutes/month | N/A | Limited concurrency; used for controlled builds & deploys |
