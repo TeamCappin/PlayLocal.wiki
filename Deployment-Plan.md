@@ -204,9 +204,9 @@ PlayLocal is deployed using managed cloud services for each major component.
 
 ### Free-Tier Limits Overview
 
-| Service  | Free Tier Capacity & Behavior | Hibernate / Wake-up | Notes |
-|----------|------------------------------|-------------------|-------|
-| **Netlify** (Frontend) | 125k requests/month, 100GB bandwidth | Yes, serverless functions can cold-start | Deploys via hook only |
-| **Render** (Backend) | 0.5 CPU, 512MB RAM; auto-scales to 2 CPUs | Web services **sleep after 15 min idle**, wakes on request (~5–10 sec) | Small dev deploys fine; controlled scaling recommended |
-| **Neon** (PostgreSQL) | 1 vCPU burst, 512MB RAM, 10GB storage | Always on | Connection pooling recommended; migrations applied at startup |
-| **GitHub Actions** (CI/CD) | 2000 minutes/month | N/A | Limited concurrency; used for controlled builds & deploys |
+| Service | Free Plan Specs & Limits | Sleep / Wake Behavior | Notes |
+|---------|-------------------------|---------------------|-------|
+| **Netlify (Frontend)** | 300 build minutes/month, 1 concurrent build, 1 team member, 1GB bandwidth for functions | Sites don’t “sleep”, but serverless functions have cold starts | Frequent deploys consume build minutes quickly |
+| **Render (Backend - Web Service)** | 512 MB RAM, 0.5 vCPU baseline (scales to 2 vCPU if burst), 750 hours/month | Services **sleep after 15 min idle**; wake-up can take ~5–10s | Fine for ~100 users, but first request after idle is slower |
+| **Neon (Database - PostgreSQL, Serverless)** | 0.5 vCPU minimum (scales to 2), ~20k row writes/hour, 10k row reads/day | Auto-sleeps when idle, wakes on first query | Supports schema migrations, enums, etc. automatically |
+
