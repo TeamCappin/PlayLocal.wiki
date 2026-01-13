@@ -92,6 +92,34 @@ https://github.com/user-attachments/assets/19df89cb-8b5c-49ef-8713-fec4434e6694
 
 ---
 
+## Epic 3 — Social Graph: Friends, Mutuals, and Endorsements
+
+### US 3.1 — Friending System
+- Issue: [#129](https://github.com/TeamCappin/PlayLocal/issues/129)
+- Demo video: _(add later)_
+
+### US 3.2 — Active Connections & Mutuals
+- Issue: [#130](https://github.com/TeamCappin/PlayLocal/issues/130)
+- Demo video: _(add later)_
+
+### US 3.3 — Organizer Endorsements ("Organizer’s Pick")
+- Issue: [#128](https://github.com/TeamCappin/PlayLocal/issues/128)
+- Demo video: _(add later)_
+
+---
+
+## Epic 4 — Trust & Community Controls: Reputation Gates + Community Tags
+
+### US 4.1 — Reputation-Gated Games
+- Issue: [#131](https://github.com/TeamCappin/PlayLocal/issues/131)
+- Demo video: _(add later)_
+
+### US 4.2 — Community-Specific Game Filters
+- Issue: [#132](https://github.com/TeamCappin/PlayLocal/issues/132)
+- Demo video: _(add later)_
+
+---
+
 ## Epic 5 — Communication & Engagement Features
 
 ### US 5.1 — Integrated Group Chat (Per-Game Room)
@@ -100,4 +128,14 @@ https://github.com/user-attachments/assets/19df89cb-8b5c-49ef-8713-fec4434e6694
 
 ### US 5.2 — Shared Photo Album (Per-Game)
 - Issue: TBD
+- Demo video: _(add later)_
+
+## Epic 6 — Organizer Reputation & Onboarding
+
+### US 6.1 — Organizer Quality Score (OQS)
+- Issue: [#133](https://github.com/TeamCappin/PlayLocal/issues/133)
+- Demo video: _(add later)_
+
+### US 6.2 — New Organizer Onboarding
+- Issue: [#134](https://github.com/TeamCappin/PlayLocal/issues/134)
 - Demo video: _(add later)_
