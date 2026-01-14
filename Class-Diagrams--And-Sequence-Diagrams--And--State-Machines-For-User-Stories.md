@@ -75,6 +75,34 @@ US 2.3: Discover Games (Geospatial)
 <img width="626" height="313" alt="Screenshot 2026-01-06 at 4 00 09 AM" src="https://github.com/user-attachments/assets/54017db2-c7df-48ba-a5e9-a261e6bcc6f0" />
 
 
+
+US 2.4: Game Details Page
+
+<img width="560" height="650" alt="Screenshot 2026-01-13 at 10 57 51 PM" src="https://github.com/user-attachments/assets/ce5b16e1-7eaa-4368-9200-68a6bf5b08ad" />
+
+
+<img width="567" height="658" alt="Screenshot 2026-01-13 at 10 58 03 PM" src="https://github.com/user-attachments/assets/755e087e-7af3-45c2-8d4f-dc215770ebe0" />
+
+
+
+3. Share Game Link
+<img width="542" height="665" alt="Screenshot 2026-01-13 at 10 58 36 PM" src="https://github.com/user-attachments/assets/303b06c8-1de7-407e-b15a-ccc64ae75323" />
+
+
+4. Cancel Game (Organizer Only)
+<img width="617" height="785" alt="Screenshot 2026-01-13 at 10 59 27 PM" src="https://github.com/user-attachments/assets/50a9d87a-1e0c-4a15-a35b-4c256dd07591" />
+
+<img width="641" height="653" alt="Screenshot 2026-01-13 at 10 59 43 PM" src="https://github.com/user-attachments/assets/bd3f385b-31ee-4682-a43e-be55b43dffba" />
+
+
+<img width="566" height="775" alt="Screenshot 2026-01-13 at 11 00 04 PM" src="https://github.com/user-attachments/assets/4f4f05ee-2961-44eb-b0f1-8068aeec38b8" />
+
+
+
+
+
+
+
 US 2.5: Join Game (Concurrency Safe)
 
 <img width="602" height="573" alt="Screenshot 2026-01-06 at 4 00 53 AM" src="https://github.com/user-attachments/assets/c1ff0615-a446-470b-b0fd-82d2588ce1ca" />
