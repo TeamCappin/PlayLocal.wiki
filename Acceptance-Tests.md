@@ -124,7 +124,11 @@ https://github.com/user-attachments/assets/19df89cb-8b5c-49ef-8713-fec4434e6694
 
 ### US 5.1 — Integrated Group Chat (Per-Game Room)
 - Issue: TBD
-- Demo video: _(add later)_
+- Demo video:
+
+https://github.com/user-attachments/assets/3484091b-d388-4ae9-84aa-78bea30ea21f
+
+ _(add later)_
 
 ### US 5.2 — Shared Photo Album (Per-Game)
 - Issue: TBD
