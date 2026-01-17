@@ -36,32 +36,6 @@ The backend is composed of modular services communicating via a central API Gate
 ### 2.2. Data Architecture
 The data model is split across multiple databases to align with the polyglot persistence strategy.
 
-**Core Relational Model (SQL):**
-Handles all transactional data related to users, games, and reliability.
-
-![Core Relational Model ERD](./plantuml/img/erd.png)
-
-**Social Graph Model (Graph):**
-Models users as nodes and friendships as edges for efficient social queries.
-
-![Social Graph Model ERD](./plantuml/img/erd_001.png)
-
-**Chat Document Model (NoSQL):**
-Stores chat messages in collections partitioned by game ID for fast retrieval.
-
-![Chat Document Model](./plantuml/img/erd_002.png)
-
-**Moderation & Reporting Model (PostgreSQL):**
-A relational model for tracking user reports, linked to the core DB via foreign keys.
-
-![Reporting System Model ERD](./plantuml/img/erd_003.png)
-
-**ERD for database relations**
-<img width="1424" height="816" src="https://github.com/user-attachments/assets/e4155864-0f4a-4834-bcdd-c86f925e3ca8" />
-
-
-
-
 **Database**
 - [PlayLocal Database ERD — Documentation](PlayLocal-Database-ERD-%E2%80%94-Documentation) — Full ERD breakdown by domain, with table relationships and schema notes.
 
