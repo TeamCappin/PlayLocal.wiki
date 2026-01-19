@@ -20,6 +20,12 @@ Covers: Epic 3, Epic 5, Epic 6.
 
 <img width="693" height="646" alt="Screenshot 2026-01-06 at 3 55 28 AM" src="https://github.com/user-attachments/assets/5158ffb8-ec5c-4959-8220-7c60435bc999" />
 
+2.4 Domain: Organizer Endorsments
+Covers: US 3.3
+
+<img width="888" height="889" alt="sequenceDiagramUS3-3" src="https://github.com/user-attachments/assets/e319c765-7825-422c-99f9-dddc490d3aa4" />
+
+
 
 3. State Machines
 3.1 Game Lifecycle State Machine
@@ -121,7 +127,7 @@ US 3.1: Friend Request Flow
 US 3.3: Organizer Endorsements
 
 
-<img width="8192" height="7673" alt="sequenceDiagramUS3-3" src="https://github.com/user-attachments/assets/d2cc8fa1-7cd9-41dc-88eb-72ee13a3be37" />
+<img width="720" height="750" alt="sequenceDiagramUS3-3" src="https://github.com/user-attachments/assets/d2cc8fa1-7cd9-41dc-88eb-72ee13a3be37" />
 
 
 
