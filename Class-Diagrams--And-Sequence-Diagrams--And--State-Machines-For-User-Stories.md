@@ -121,7 +121,8 @@ US 3.1: Friend Request Flow
 US 3.3: Organizer Endorsements
 
 
-<img width="586" height="275" alt="Screenshot 2026-01-06 at 4 01 37 AM" src="https://github.com/user-attachments/assets/678c4b0e-f832-45c6-a89f-163fc465b146" />
+<img width="8192" height="7673" alt="sequenceDiagramUS3-3" src="https://github.com/user-attachments/assets/d2cc8fa1-7cd9-41dc-88eb-72ee13a3be37" />
+
 
 
 
