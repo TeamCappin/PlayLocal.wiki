@@ -84,7 +84,11 @@ https://github.com/user-attachments/assets/19df89cb-8b5c-49ef-8713-fec4434e6694
 
 ### US 2.7 — Reliability Score Updates + History
 - Issue: [#12](https://github.com/TeamCappin/PlayLocal/issues/12)
-- Demo video: _(add later)_
+- Demo video: 
+
+https://github.com/user-attachments/assets/3d56b8dd-2865-4cee-be87-c70b6700c55a
+
+
 
 ### US 2.8 — In-App Notifications (Bell/Inbox)
 - Issue: TBD
