@@ -102,7 +102,9 @@ https://github.com/user-attachments/assets/3d56b8dd-2865-4cee-be87-c70b6700c55a
 
 ### US 3.1 — Friending System
 - Issue: [#129](https://github.com/TeamCappin/PlayLocal/issues/129)
-- Demo video: (https://github.com/user-attachments/assets/834e750c-7697-4f19-8bd9-4a318364e7ff)
+- Demo video: 
+
+https://github.com/user-attachments/assets/834e750c-7697-4f19-8bd9-4a318364e7ff
 
 ### US 3.2 — Active Connections & Mutuals
 - Issue: [#130](https://github.com/TeamCappin/PlayLocal/issues/130)
