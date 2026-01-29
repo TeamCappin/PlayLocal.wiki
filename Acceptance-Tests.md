@@ -128,7 +128,9 @@ https://github.com/user-attachments/assets/834e750c-7697-4f19-8bd9-4a318364e7ff
 ### US 4.2 — Community-Specific Game Filters
 - Issue: [#132](https://github.com/TeamCappin/PlayLocal/issues/132)
 - Demo video: 
+
 https://github.com/user-attachments/assets/f9acdad8-b44a-4ae4-a500-21a99788d28f
+
 ---
 
 ## Epic 5 — Communication & Engagement Features
