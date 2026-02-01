@@ -37,21 +37,17 @@ https://github.com/user-attachments/assets/a08a479f-7ee0-4311-9c0f-bede6af4ca0e
 
 
 
-### US 1.5 — Admin Moderation Queue
-- Issue: TBD
-- Demo video: _(add later)_
-
 ---
 
 ## Epic 2 — Core Loop: Game Lifecycle & Reliability Engine
 
-### US 2.1 — Create Game (Essential Fields + Validation)
+### US 2.1 — Discover games (list + filters + sorting)
 - Issue: [#7](https://github.com/TeamCappin/PlayLocal/issues/7)
 - Demo video: _(add later)_
 
 
 
-### US 2.2 — Game Lifecycle States
+### US 2.2 — Create game (essential fields + validation)
 - Issue: [#10](https://github.com/TeamCappin/PlayLocal/issues/10)
 - Demo video: 
 
@@ -59,19 +55,19 @@ https://github.com/user-attachments/assets/f83c9e62-84c8-4849-8cb3-c9ebf35a08c8
 
 
 
-### US 2.3 — Discover Games (List + Filters + Sorting)
+### US 2.3 — Join/leave game with capacity + waitlist (concurrency-safe)
 - Issue: [#6](https://github.com/TeamCappin/PlayLocal/issues/6)
 - Demo video: _(add later)_
 
 
 
-### US 2.4 — Game Details Page (Roster + Share Link)
+### US 2.4 — Game details page (roster + share link + role-based visibility)
 - Issue: [#9](https://github.com/TeamCappin/PlayLocal/issues/9)
 - Demo video: _(add later)_
 
 
 
-### US 2.5 — Join / Leave + Waitlist (Concurrency-Safe)
+### US 2.5 — Game lifecycle states (Scheduled → Completed/Cancelled → Archived)
 - Issue: TBD
 - Demo video: 
 
@@ -79,7 +75,7 @@ https://github.com/user-attachments/assets/19df89cb-8b5c-49ef-8713-fec4434e6694
 
 
 
-### US 2.6 — Organizer Confirms Attendance (Post-Game)
+### US 2.6 — Post-game attendance confirmation (organizer workflow)
 - Issue: [#11](https://github.com/TeamCappin/PlayLocal/issues/11)
 - Demo video:
 
@@ -96,7 +92,7 @@ https://github.com/user-attachments/assets/3d56b8dd-2865-4cee-be87-c70b6700c55a
 
 
 ### US 2.8 — In-App Notifications (Bell/Inbox)
-- Issue: TBD
+- Issue: [#13](https://github.com/TeamCappin/PlayLocal/issues/13)
 - Demo video: _(add later)_
 
 ---
@@ -144,7 +140,7 @@ https://github.com/user-attachments/assets/3484091b-d388-4ae9-84aa-78bea30ea21f
  _(add later)_
 
 ### US 5.2 — Shared Photo Album (Per-Game)
-- Issue: TBD
+- Issue: [#68](https://github.com/TeamCappin/PlayLocal/issues/68)
 - Demo video: _(add later)_
 
 ## Epic 6 — Organizer Reputation & Onboarding
