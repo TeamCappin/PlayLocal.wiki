@@ -57,8 +57,10 @@ https://github.com/user-attachments/assets/f83c9e62-84c8-4849-8cb3-c9ebf35a08c8
 
 ### US 2.3 — Join/leave game with capacity + waitlist (concurrency-safe)
 - Issue: [#6](https://github.com/TeamCappin/PlayLocal/issues/6)
-- Demo video: _(add later)_
+- Demo video: 
 
+
+https://github.com/user-attachments/assets/f79ba74c-1e63-482a-8bdf-0d85ec15679a
 
 
 ### US 2.4 — Game details page (roster + share link + role-based visibility)
