@@ -147,7 +147,11 @@ https://github.com/user-attachments/assets/3484091b-d388-4ae9-84aa-78bea30ea21f
 
 ### US 6.1 — Organizer Quality Score (OQS)
 - Issue: [#133](https://github.com/TeamCappin/PlayLocal/issues/133)
-- Demo video: _(add later)_
+- Demo video: 
+
+https://github.com/user-attachments/assets/650fb6b4-0562-413e-a877-9632bf027692
+
+
 
 ### US 6.2 — New Organizer Onboarding
 - Issue: [#134](https://github.com/TeamCappin/PlayLocal/issues/134)
