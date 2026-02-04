@@ -134,7 +134,7 @@ https://github.com/user-attachments/assets/f9acdad8-b44a-4ae4-a500-21a99788d28f
 ## Epic 5 — Communication & Engagement Features
 
 ### US 5.1 — Integrated Group Chat (Per-Game Room)
-- Issue: TBD
+- Issue: [#68](https://github.com/TeamCappin/PlayLocal/issues/68)
 - Demo video:
 
 https://github.com/user-attachments/assets/3484091b-d388-4ae9-84aa-78bea30ea21f
@@ -142,8 +142,11 @@ https://github.com/user-attachments/assets/3484091b-d388-4ae9-84aa-78bea30ea21f
  _(add later)_
 
 ### US 5.2 — Shared Photo Album (Per-Game)
-- Issue: [#68](https://github.com/TeamCappin/PlayLocal/issues/68)
-- Demo video: _(add later)_
+- Issue: [#69](https://github.com/TeamCappin/PlayLocal/issues/69)
+- Demo video: 
+
+https://github.com/user-attachments/assets/c41a4304-0dba-4fd1-ae21-32c7ab0abe8a
+
 
 ## Epic 6 — Organizer Reputation & Onboarding
 
