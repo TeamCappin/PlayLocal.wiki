@@ -70,10 +70,17 @@ https://github.com/user-attachments/assets/f79ba74c-1e63-482a-8bdf-0d85ec15679a
 
 
 ### US 2.5 — Game lifecycle states (Scheduled → Completed/Cancelled → Archived)
-- Issue: TBD
-- Demo video: 
+- Issue: [#10](https://github.com/TeamCappin/PlayLocal/issues/10)
+- Demo videos: 
 
-https://github.com/user-attachments/assets/19df89cb-8b5c-49ef-8713-fec4434e6694
+https://github.com/user-attachments/assets/5047e737-e21e-4bb1-abb9-60f9fd4c5c72
+
+
+https://github.com/user-attachments/assets/b993692b-f206-411f-b94c-377fc1d6faf4
+
+
+
+
 
 
 
