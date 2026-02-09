@@ -137,6 +137,14 @@ https://github.com/user-attachments/assets/834e750c-7697-4f19-8bd9-4a318364e7ff
 
 https://github.com/user-attachments/assets/f9acdad8-b44a-4ae4-a500-21a99788d28f
 
+
+
+### US 4.3 — EDIT/DELETE Game 
+Detailed video showing the 1st 4 points from the US requirements
+https://drive.google.com/file/d/1d_6f0dUVkamoEI1ReK5gbOr4KoFSa-Km/view?usp=drive_link
+
+Detailed Video showing the remaining points from the US requirements
+https://drive.google.com/file/d/1Mq4SIA8dEzCoaJdJIG97www1qx4DPun3/view?usp=drive_link
 ---
 
 ## Epic 5 — Communication & Engagement Features
