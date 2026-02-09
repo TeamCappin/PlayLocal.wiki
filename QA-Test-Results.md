@@ -15,13 +15,12 @@
 
 ## 2.2 Test Code Coverage
 
-Code coverage is monitored through **Codecov**: https://app.codecov.io/github/munera-intelligence/PermitParser/tree/226-ut-iteration4-qa?displayType=list
-
+Code coverage is monitored through **Codecov**: https://app.codecov.io/gh/TeamCappin/PlayLocal
 ---
 
 
 ## 2.3 SonarQube Report
-https://sonarcloud.io/summary/new_code?id=munera-intelligence_permitparser&branch=dev
+https://sonarcloud.io/summary/new_code?id=TeamCappin_PlayLocal
 
 ### 🛡️ Security Vulnerabilities
 
