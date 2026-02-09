@@ -43,7 +43,7 @@ https://github.com/user-attachments/assets/a08a479f-7ee0-4311-9c0f-bede6af4ca0e
 
 ### US 2.1 — Discover games (list + filters + sorting)
 - Issue: [#7](https://github.com/TeamCappin/PlayLocal/issues/7)
-- Demo video: _(add later)_
+- Demo video:
 
 https://github.com/user-attachments/assets/88c4f1fe-d925-4943-9368-4a01a4926b32
 
@@ -62,8 +62,6 @@ https://github.com/user-attachments/assets/f83c9e62-84c8-4849-8cb3-c9ebf35a08c8
 - Issue: [#6](https://github.com/TeamCappin/PlayLocal/issues/6)
 - Demo video: 
 
-
-https://github.com/user-attachments/assets/f79ba74c-1e63-482a-8bdf-0d85ec15679a
 
 
 ### US 2.4 — Game details page (roster + share link + role-based visibility)
