@@ -1,7 +1,6 @@
-
 ## 1. Backend (Spring Boot)
 
-The backend requires support for multiple database types, transaction management, and asynchronous messaging.
+The backend requires support for multiple database types, transaction management, asynchronous messaging, and media storage for album photos.
 
 ### A. Data Access Layers (Polyglot Persistence)
 
@@ -10,6 +9,7 @@ The backend requires support for multiple database types, transaction management
 | **Relational** | ACID compliance, User/Game data | **Spring Data JPA (Hibernate)** | Standard for Spring Boot. Provides repository abstraction and transaction management (`@Transactional`) required for the *Reputation Service*. |
 | **Graph** | Social Graph (Friends, Mutuals) | **Spring Data Neo4j** | Support for Neo4j. Allows mapping nodes/relationships to Java objects, essential for the *Social Graph Service*. |
 | **Document** | Chat Messages (High volume) | **Spring Data MongoDB** | Efficient for storing chat logs. Flexible schema allows for evolving message formats in the *Chat Service*. |
+| **Object Storage** | Album photos / media assets (binary files) | **AWS SDK v2 (S3 Client)** *(S3-compatible)* | **Do not store images in the DB.** Store photos in object storage and only persist metadata (URL/key, owner, gameId, timestamps) in PostgreSQL. Supports **presigned PUT/GET URLs** for secure direct uploads, scales well, and works with **MinIO locally** + **Cloudflare R2 in deployment**. |
 | **Migrations** | Schema Versioning | **Flyway** | Allows the Relational DB (PostgreSQL) to manage schema changes (tables, foreign keys) reliably across environments. |
 
 ### B. Service Communication & Architecture
@@ -61,10 +61,20 @@ The frontend needs to handle complex state (social graph data), real-time update
 
 To support the "Polyglot Persistence" locally without installing 3 different databases on every developer's machine:
 
-*   **Docker Compose:** Create a `docker-compose.yml` at the root to spin up:
-    *   PostgreSQL (Port 5432)
-    *   Neo4j (Port 7474/7687)
-    *   MongoDB (Port 27017)
-    *   RabbitMQ (Port 5672/15672)
+- **Docker Compose:** Create a `docker-compose.yml` at the root to spin up:
+  - PostgreSQL (Port 5432)
+  - Neo4j (Port 7474/7687)
+  - MongoDB (Port 27017)
+  - RabbitMQ (Port 5672/15672)
+  - **MinIO (S3-compatible object storage) (Port 9000/9001)** — **for local album photo storage**
 
 This ensures everyone (`mvn spring-boot:run`) connects to the same infrastructure configuration.
+
+### Deployment Note (Album Photos)
+
+- **Cloudflare R2** is used in deployment as the production object storage backend for album photos (S3-compatible).
+- The backend uses the **same S3 client interface** across environments:
+  - **Local:** MinIO
+  - **Prod:** Cloudflare R2
+- This minimizes environment-specific code and keeps the upload flow consistent (backend issues presigned URLs → frontend uploads directly → backend stores metadata).
+
