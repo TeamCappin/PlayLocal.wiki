@@ -12,6 +12,7 @@
 # Release 2
 
 ## 2.1 Unit Testing
+<img width="1213" height="681" alt="image" src="https://github.com/user-attachments/assets/cbd34f00-b2a7-4fd9-881d-de64d858c2ce" />
 
 ## 2.2 Test Code Coverage
 
@@ -21,15 +22,7 @@ Code coverage is monitored through **Codecov**: https://app.codecov.io/gh/TeamCa
 
 ## 2.3 SonarQube Report
 https://sonarcloud.io/summary/new_code?id=TeamCappin_PlayLocal
-
-### 🛡️ Security Vulnerabilities
-
-
-### 🔁 Code Duplication
-
-### 📊 Code Complexity
-
-### 🛠️ Issues Report
+<img width="1094" height="674" alt="image" src="https://github.com/user-attachments/assets/d2af2c1d-ae12-4c7f-967f-92cdbb46db27" />
 
 
 
