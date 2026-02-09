@@ -45,6 +45,9 @@ https://github.com/user-attachments/assets/a08a479f-7ee0-4311-9c0f-bede6af4ca0e
 - Issue: [#7](https://github.com/TeamCappin/PlayLocal/issues/7)
 - Demo video: _(add later)_
 
+https://github.com/user-attachments/assets/88c4f1fe-d925-4943-9368-4a01a4926b32
+
+
 
 
 ### US 2.2 — Create game (essential fields + validation)
