@@ -117,7 +117,10 @@ https://github.com/user-attachments/assets/834e750c-7697-4f19-8bd9-4a318364e7ff
 
 ### US 3.2 — Active Connections & Mutuals
 - Issue: [#130](https://github.com/TeamCappin/PlayLocal/issues/130)
-- Demo video: _(add later)_
+- Demo video: 
+
+https://github.com/user-attachments/assets/6e884d62-b380-4a0c-93a7-79ef0ab1e7e6
+
 
 ### US 3.3 — Organizer Endorsements ("Organizer’s Pick")
 - Issue: [#128](https://github.com/TeamCappin/PlayLocal/issues/128)
