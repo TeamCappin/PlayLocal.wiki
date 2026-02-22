@@ -3,6 +3,61 @@
 # User Stories Index (Wiki)
 
 Repo: https://github.com/TeamCappin/PlayLocal
+---
+
+## Table of Contents
+- [Epic 1 — Foundational Systems: Profile, Safety, and Identity](#epic-1--foundational-systems-profile-safety-and-identity)
+  - [US 1.1 — Register / Login / Logout](#us-11--register--login--logout)
+  - [US 1.2 — Player Profile (Intensity + Reliability Score)](#us-12--player-profile-intensity--reliability-score)
+  - [US 1.3 — Privacy Defaults (Profile Visibility + Location Reveal)](#us-13--privacy-defaults-profile-visibility--location-reveal)
+  - [US 1.4 — Report Issue (From Game + User)](#us-14--report-issue-from-game--user)
+- [Epic 2 — Core Loop: Game Lifecycle & Reliability Engine](#epic-2--core-loop-game-lifecycle--reliability-engine)
+  - [US 2.1 — Discover games (list + filters + sorting)](#us-21--discover-games-list--filters--sorting)
+  - [US 2.2 — Create game (essential fields + validation)](#us-22--create-game-essential-fields--validation)
+  - [US 2.3 — Join/leave game with capacity + waitlist (concurrency-safe)](#us-23--joinleave-game-with-capacity--waitlist-concurrency-safe)
+  - [US 2.4 — Game details page (roster + share link + role-based visibility)](#us-24--game-details-page-roster--share-link--role-based-visibility)
+  - [US 2.5 — Game lifecycle states (Scheduled → Completed/Cancelled → Archived)](#us-25--game-lifecycle-states-scheduled--completedcancelled--archived)
+  - [US 2.6 — Post-game attendance confirmation (organizer workflow)](#us-26--post-game-attendance-confirmation-organizer-workflow)
+  - [US 2.7 — Reliability Score Updates + History](#us-27--reliability-score-updates--history)
+  - [US 2.8 — In-App Notifications (Bell/Inbox)](#us-28--in-app-notifications-bellinbox)
+- [Epic 3 — Social Graph: Friends, Mutuals, and Endorsements](#epic-3--social-graph-friends-mutuals-and-endorsements)
+  - [US 3.1 — Friending System](#us-31--friending-system)
+  - [US 3.2 — Active Connections & Mutuals](#us-32--active-connections--mutuals)
+  - [US 3.3 — Organizer Endorsements ("Organizer’s Pick")](#us-33--organizer-endorsements-organizers-pick)
+- [Epic 4 — Trust & Community Controls: Reputation Gates + Community Tags](#epic-4--trust--community-controls-reputation-gates--community-tags)
+  - [US 4.1 — Reputation-Gated Games](#us-41--reputation-gated-games)
+  - [US 4.2 — Community-Specific Game Filters](#us-42--community-specific-game-filters)
+  - [US 4.3 — EDIT/DELETE Game](#us-43--editdelete-game)
+- [Epic 5 — Communication & Engagement Features](#epic-5--communication--engagement-features)
+  - [US 5.1 — Integrated Group Chat (Per-Game Room)](#us-51--integrated-group-chat-per-game-room)
+  - [US 5.2 — Shared Photo Album (Per-Game)](#us-52--shared-photo-album-per-game)
+- [Epic 6 — Organizer Reputation & Onboarding](#epic-6--organizer-reputation--onboarding)
+  - [US 6.1 — Organizer Quality Score (OQS)](#us-61--organizer-quality-score-oqs)
+  - [US 6.2 — New Organizer Onboarding](#us-62--new-organizer-onboarding)
+- [Epic 7 — Game Experience Enhancements: Maps, Insights & Personalization](#epic-7--game-experience-enhancements-maps-insights--personalization)
+  - [US 7.1 — Google Maps: Map-Based Discover View](#us-71--google-maps-map-based-discover-view)
+  - [US 7.3 — Weather: Forecast for Upcoming Games](#us-73--weather-forecast-for-upcoming-games)
+  - [US 7.4 — Calendar: Enhanced Calendar + Upcoming Panel + Conflict Detection](#us-74--calendar-enhanced-calendar--upcoming-panel--conflict-detection)
+  - [US 7.5 — Match History with Filters + Sort](#us-75--match-history-with-filters--sort)
+  - [US 7.6 — Stats & Analytics: Dashboard + Metrics](#us-76--stats--analytics-dashboard--metrics)
+  - [US 7.7 — Post-Game Feedback + Player Ratings (Feeds Stats & Analytics)](#us-77--post-game-feedback--player-ratings-feeds-stats--analytics)
+  - [US 7.8 — Settings Hub (Overall Settings Page + Basic Functionalities)](#us-78--settings-hub-overall-settings-page--basic-functionalities)
+  - [US 7.9 — Forgot Password (Request Reset Email) & Auth Improvements](#us-79--forgot-password-request-reset-email--auth-improvements)
+  - [US 7.11 — Change Password (While Logged In)](#us-711--change-password-while-logged-in)
+  - [US 7.12 — Privacy/Visibility Toggles + Enforcement Across App](#us-712--privacyvisibility-toggles--enforcement-across-app)
+  - [US 7.13 — Profile Icon (Avatar) Upload/Change](#us-713--profile-icon-avatar-uploadchange)
+  - [US 7.15 — Action Feedback & Confirmation Messages](#us-715--action-feedback--confirmation-messages)
+- [Epic 8 — AI Assistant & Virtual Coordinator (Information + Safe Action Automation)](#epic-8--ai-assistant--virtual-coordinator-information--safe-action-automation)
+  - [US 8.0 — User Guide Documentation Pages](#us-80--user-guide-documentation-pages)
+  - [US 8.1 — Assistant Chat UI + Basic AI Integration](#us-81--assistant-chat-ui--basic-ai-integration)
+  - [US 8.2 — AI Assistant Knowledge Grounding + User-Aware Answers](#us-82--ai-assistant-knowledge-grounding--user-aware-answers)
+- [Epic 9 — Mobile Web Responsiveness & App-Like Experience](#epic-9--mobile-web-responsiveness--app-like-experience)
+  - [US 9.1 — Mobile UI Mockups for Core Pages](#us-91--mobile-ui-mockups-for-core-pages)
+  - [US 9.2 — Frontend Mobile Responsive Implementation](#us-92--frontend-mobile-responsive-implementation)
+- [Epic 10 — Admin Dashboard: Moderation, Monitoring & Platform Management](#epic-10--admin-dashboard-moderation-monitoring--platform-management)
+  - [US 10.1 — Admin Access Control (Auth + RBAC)](#us-101--admin-access-control-auth--rbac)
+  - [US 10.2 — Reports Inbox + Resolution Workflow](#us-102--reports-inbox--resolution-workflow)
+  - [US 10.3 — Admin Management Tools (Users + Games)](#us-103--admin-management-tools-users--games)
 
 ---
 
@@ -179,4 +234,109 @@ https://github.com/user-attachments/assets/650fb6b4-0562-413e-a877-9632bf027692
 
 ### US 6.2 — New Organizer Onboarding
 - Issue: [#134](https://github.com/TeamCappin/PlayLocal/issues/134)
+- Demo video: _(add later)_
+
+
+## Release 2 — Extension (Epics 7–10)
+
+Repo: https://github.com/TeamCappin/PlayLocal
+
+---
+
+## Epic 7 — Game Experience Enhancements: Maps, Insights & Personalization
+- Epic Issue: [#150](https://github.com/TeamCappin/PlayLocal/issues/150)
+
+### US 7.1 — Google Maps: Map-Based Discover View
+- Issue: [#154](https://github.com/TeamCappin/PlayLocal/issues/154)
+- Demo video: _(add later)_
+
+### US 7.3 — Weather: Forecast for Upcoming Games
+- Issue: [#156](https://github.com/TeamCappin/PlayLocal/issues/156)
+- Demo video: _(add later)_
+
+### US 7.4 — Calendar: Enhanced Calendar + Upcoming Panel + Conflict Detection
+- Issue: [#157](https://github.com/TeamCappin/PlayLocal/issues/157)
+- Demo video: _(add later)_
+
+### US 7.5 — Match History with Filters + Sort
+- Issue: [#158](https://github.com/TeamCappin/PlayLocal/issues/158)
+- Demo video: _(add later)_
+
+### US 7.6 — Stats & Analytics: Dashboard + Metrics
+- Issue: [#159](https://github.com/TeamCappin/PlayLocal/issues/159)
+- Demo video: _(add later)_
+
+### US 7.7 — Post-Game Feedback + Player Ratings (Feeds Stats & Analytics)
+- Issue: [#160](https://github.com/TeamCappin/PlayLocal/issues/160)
+- Demo video: _(add later)_
+
+### US 7.8 — Settings Hub (Overall Settings Page + Basic Functionalities)
+- Issue: [#181](https://github.com/TeamCappin/PlayLocal/issues/181)
+- Demo video: _(add later)_
+
+### US 7.9 — Forgot Password (Request Reset Email) & Auth Improvements
+- Issue: [#182](https://github.com/TeamCappin/PlayLocal/issues/182)
+- Demo video: _(add later)_
+
+### US 7.11 — Change Password (While Logged In)
+- Issue: [#184](https://github.com/TeamCappin/PlayLocal/issues/184)
+- Demo video: _(add later)_
+
+### US 7.12 — Privacy/Visibility Toggles + Enforcement Across App
+- Issue: [#185](https://github.com/TeamCappin/PlayLocal/issues/185)
+- Demo video: _(add later)_
+
+### US 7.13 — Profile Icon (Avatar) Upload/Change
+- Issue: [#186](https://github.com/TeamCappin/PlayLocal/issues/186)
+- Demo video: _(add later)_
+
+### US 7.15 — Action Feedback & Confirmation Messages
+- Issue: [#198](https://github.com/TeamCappin/PlayLocal/issues/198)
+- Demo video: _(add later)_
+
+---
+
+## Epic 8 — AI Assistant & Virtual Coordinator (Information + Safe Action Automation)
+- Epic Issue: [#151](https://github.com/TeamCappin/PlayLocal/issues/151)
+
+### US 8.0 — User Guide Documentation Pages
+- Issue: [#209](https://github.com/TeamCappin/PlayLocal/issues/209)
+- Demo video: _(add later)_
+
+### US 8.1 — Assistant Chat UI + Basic AI Integration
+- Issue: [#210](https://github.com/TeamCappin/PlayLocal/issues/210)
+- Demo video: _(add later)_
+
+### US 8.2 — AI Assistant Knowledge Grounding + User-Aware Answers
+- Issue: [#211](https://github.com/TeamCappin/PlayLocal/issues/211)
+- Demo video: _(add later)_
+
+---
+
+## Epic 9 — Mobile Web Responsiveness & App-Like Experience
+- Epic Issue: [#152](https://github.com/TeamCappin/PlayLocal/issues/152)
+
+### US 9.1 — Mobile UI Mockups for Core Pages
+- Issue: [#207](https://github.com/TeamCappin/PlayLocal/issues/207)
+- Demo video: _(add later)_
+
+### US 9.2 — Frontend Mobile Responsive Implementation
+- Issue: [#208](https://github.com/TeamCappin/PlayLocal/issues/208)
+- Demo video: _(add later)_
+
+---
+
+## Epic 10 — Admin Dashboard: Moderation, Monitoring & Platform Management
+- Epic Issue: [#153](https://github.com/TeamCappin/PlayLocal/issues/153)
+
+### US 10.1 — Admin Access Control (Auth + RBAC)
+- Issue: [#212](https://github.com/TeamCappin/PlayLocal/issues/212)
+- Demo video: _(add later)_
+
+### US 10.2 — Reports Inbox + Resolution Workflow
+- Issue: [#213](https://github.com/TeamCappin/PlayLocal/issues/213)
+- Demo video: _(add later)_
+
+### US 10.3 — Admin Management Tools (Users + Games)
+- Issue: [#214](https://github.com/TeamCappin/PlayLocal/issues/214)
 - Demo video: _(add later)_
