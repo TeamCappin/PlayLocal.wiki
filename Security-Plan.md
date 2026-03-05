@@ -1,72 +1,79 @@
-
-
 # Security Plan
 
-This document defines the security approach for the PlayLocal project, covering identity management, data protection, infrastructure security, API security, logging, and third-party risk.
+This document defines the security approach for the PlayLocal project, aligned with the current codebase. It covers identity management, data protection, infrastructure security, API security, logging, and third-party risk.
+
+---
 
 ## 1. Identity & Access Management
 
 ### Authentication
 
-* **Method:** OAuth2 with JWT (access + refresh tokens)
-* **Identity Providers:** Email/password, Google OAuth
-* **Password Policy:** Minimum 8 characters, hashed with bcrypt/argon2
-* **MFA:** Optional (TOTP/email) for admins and organizers
-* **Sessions:** Short-lived access tokens, refresh tokens with rotation
+- **Method:** Stateless JWT (single access token). No OAuth2; no refresh tokens.
+- **Identity providers:** Email/password only (no Google or other social login).
+- **Password policy:** Minimum 8 characters (enforced via `@Size(min = 8)` on `AuthDto.RegisterRequest`); hashed with **BCrypt** (Spring Security `BCryptPasswordEncoder`).
+- **MFA:** Not implemented.
+- **Sessions:** Stateless. One JWT per login/register; client sends `Authorization: Bearer <token>`. Logout is client-side only (client discards the token); no server-side revocation or token blacklist.
 
 ### Authorization
 
-* **Model:** Role-Based Access Control (RBAC)
-* **Roles:** Admin, Organizer, User, Moderator
-* **Enforcement:** Backend middleware on APIs
-* **Scope:** All protected endpoints require authentication and role checks
+- **Model:** Role-Based Access Control (RBAC) plus resource-level checks.
+- **Roles (database):** `user`, `moderator`, `admin`. “Organizer” is not a role—it denotes the creator of a game (`Game.createdBy`); organizer-only actions (e.g. cancel game, confirm attendance) are enforced in service layer by comparing the authenticated user to the game’s creator.
+- **Enforcement:** Spring Security `SecurityFilterChain` for endpoint-level auth; `@PreAuthorize("hasAnyRole('MODERATOR', 'ADMIN')")` on moderator/admin endpoints (e.g. report handling); service-layer checks for organizer-only operations.
+- **Scope:** Protected endpoints require authentication; public routes include `/api/v1/auth/register`, `/api/v1/auth/login`, `/api/v1/auth/logout`, `/api/v1/health`, `GET /api/v1/games/**` (discovery), and `GET /api/v1/games/*/roster`. All other `/api/v1/**` and `/ws/**` are subject to security config.
 
 ### Token Management
 
-* **Signing:** JWT signed with asymmetric keys (RS256)
-* **Expiry:** Access tokens (~15 min), refresh tokens (~7 days)
-* **Storage:** Secure HTTP-only cookies
-* **Revocation:** On logout, password change, or role updates
+- **Signing:** JWT signed with **HMAC-SHA256** (symmetric key from `jwt.secret`). Not RS256.
+- **Expiry:** Configurable via `JWT_EXPIRATION` (ms); default 24 hours (86400000 ms).
+- **Storage:** Client stores the token in **localStorage** (key `playlocal_token`). Not HTTP-only cookies.
+- **Revocation:** None server-side. On “logout,” client clears the token; password change or role updates do not invalidate existing JWTs until they expire.
+
+---
 
 ## 2. Data Protection
 
 ### Encryption
 
-* **At Rest:** Database and file storage encryption (cloud-managed)
-* **In Transit:** HTTPS enforced with TLS 1.2+
-* **Sensitive Data:** Minimal storage, encrypted fields where applicable
+- **At rest:** Relies on database and file-storage encryption as provided by the hosting/cloud provider (e.g. managed Postgres, S3).
+- **In transit:** HTTPS enforced in production; TLS configuration is deployment-specific.
+- **Sensitive data:** Passwords are not stored; only BCrypt hashes are persisted. No application-level field encryption for other sensitive data in the current codebase.
 
 ### Key Management
 
-* **Storage:** Cloud KMS
-* **Rotation:** Automated rotation for encryption and signing keys
-* **Access:** Restricted to required services only
+- **JWT secret:** Provided via `JWT_SECRET` (env); must be at least 32 bytes in production. Stored in environment/config, not in code.
+- **Database and S3:** Credentials and keys via environment variables; rotation and access control are deployment/infrastructure concerns.
+
+---
 
 ## 3. Logging & Monitoring
 
-* **Logged Events:** Authentication attempts, authorization failures, critical data changes, system errors
-* **Retention:** Time-limited, compliance-aware retention
-* **Monitoring:** Centralized logs with alerts for suspicious behavior
-* **Incident Response:** Defined escalation and investigation process
+- **Logged events:** Application and security logging levels are set in `application.yml` / `application-prod.yml` (e.g. `com.backend.playlocal`, `org.springframework.security`). No dedicated audit log for auth or data-change events in the current implementation.
+- **Retention:** Handled by the logging/monitoring stack (not defined in code).
+- **Monitoring:** Production exposes `/actuator/health` only; no broader actuator exposure in prod.
+- **Incident response:** To be defined at operational level; not implemented in application code.
+
+---
 
 ## 4. Infrastructure Security
 
-* **Cloud Platform:** Google Cloud Platform (GCP)
-* **IAM:** Least-privilege service accounts
-* **Network:** Firewalls, private services, DDoS protection
-* **Containers:** Image scanning, secrets via environment/KMS
-* **Hosts:** Regular patching and vulnerability scanning
+- **Platform:** Backend is run on a generic host (e.g. Render); production DB and secrets are env-driven. No GCP-specific code in the repo; S3-compatible storage (e.g. AWS S3) is used for uploads.
+- **Network:** CORS is explicitly configured in `CorsConfig` (allowed origins include localhost and Netlify frontends; credentials and `Authorization` header allowed). Firewalls and DDoS protection are deployment/infrastructure responsibilities.
+- **Secrets:** Database URL, JWT secret, and S3 credentials come from environment variables, not from code.
+
+---
 
 ## 5. API Security
 
-* **Auth:** OAuth2/JWT required for protected endpoints
-* **Validation:** Server-side input validation
-* **Protection:** SQL injection, XSS, CSRF mitigations
-* **Rate Limiting:** Per-IP/user throttling
-* **Responses:** No sensitive data or verbose errors exposed
+- **Auth:** JWT required for protected endpoints. Token is read from `Authorization: Bearer <token>` by `JwtAuthenticationFilter`.
+- **Validation:** Server-side input validation via Jakarta Bean Validation (`@Valid`, `@NotBlank`, `@Email`, `@Size`, `@Min`, `@Max`) on DTOs (e.g. `AuthDto`, `GameDto`, `UserDto`).
+- **Protection:** CSRF disabled (stateless API); SQL via JPA/Hibernate (parameterized); XSS/CSRF mitigations are frontend and deployment concerns.
+- **Rate limiting:** **Report** rate limit is implemented (per-hour cap in `ReportService`, config via `rate-limit.report`). **Login** and **general** limits are defined in `RateLimitConfig` and `application.yml` but are not yet enforced in filters or auth flow.
+- **Responses:** Exceptions are centralized in `GlobalExceptionHandler`; auth failures return 401; rate limit (e.g. report) returns 429. Sensitive details should not be exposed in error payloads (review handler and logging).
+
+---
 
 ## 6. Third-Party & Dependency Security
 
-* **Dependencies:** Automated vulnerability scanning and version pinning
-* **Third-Party Services:** Security review before integration
-* **Vulnerability Management:** Prioritized patching for critical/high issues
+- **Dependencies:** Managed by Maven (backend) and npm (frontend). No automated vulnerability scanning or version-pinning strategy is visible in the repo; recommended to add dependency checks and pin critical versions.
+- **Third-party services:** Backend integrates with Postgres, S3-compatible storage, and (in dev) MinIO. Security review and least-privilege IAM for these services are recommended at deployment.
+- **Vulnerability management:** No in-repo process; prioritized patching for critical/high issues should be part of operational procedures.
