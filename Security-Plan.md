@@ -40,7 +40,26 @@ This document defines the security approach for the PlayLocal project, aligned w
 
 ### Key Management
 
-- **JWT secret:** Provided via `JWT_SECRET` (env); must be at least 32 bytes in production. Stored in environment/config, not in code.
+- **JWT secret:** Provided via `JWT_SECRET` (env); must be at least 32 characters in production. Stored in environment/config, not in code.
+
+  #### Production Startup Safeguard (US-FB-4)
+
+  `JwtSecretValidator` (`@Profile("prod")`) runs at startup via `@PostConstruct` and **rejects** startup with an `IllegalStateException` if `JWT_SECRET` is:
+
+  - null or blank, **or**
+  - equal to a known default placeholder value.
+
+  Known forbidden defaults (matched exactly):
+  - `your-256-bit-secret-key-change-in-production-minimum-32-chars` (from `application.yml`)
+  - `development-secret-key-change-in-production-min-32-chars` (from `docker-compose.yml`)
+
+  This validator is **only active under the `prod` profile**; local and Docker dev environments are unaffected and may use the built-in placeholder. See `application-prod.yml` for the production binding (`${JWT_SECRET}`, no fallback).
+
+  To generate a suitable secret:
+  ```sh
+  openssl rand -base64 48
+  ```
+
 - **Database and S3:** Credentials and keys via environment variables; rotation and access control are deployment/infrastructure concerns.
 
 ---
