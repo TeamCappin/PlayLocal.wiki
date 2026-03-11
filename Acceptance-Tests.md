@@ -284,7 +284,11 @@ Repo: https://github.com/TeamCappin/PlayLocal
 
 ### US 7.12 — Privacy/Visibility Toggles + Enforcement Across App
 - Issue: [#185](https://github.com/TeamCappin/PlayLocal/issues/185)
-- Demo video: _(add later)_
+- Demo video: 
+
+https://github.com/user-attachments/assets/77507316-47d7-45b4-998a-cddb7234b369
+
+
 
 ### US 7.13 — Profile Icon (Avatar) Upload/Change
 - Issue: [#186](https://github.com/TeamCappin/PlayLocal/issues/186)
