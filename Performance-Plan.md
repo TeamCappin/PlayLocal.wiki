@@ -146,5 +146,49 @@ Rate limits are configured in `playlocal/backend/src/main/resources/application.
 | CDN                         | Not yet implemented | Still optional future work                                       |
 
 ### 9.6 Performance Validation Artifact
+Lightweight artifact location:
 
-#279 will add the lightweight validation artifact under `testing/performance/` and the wiki should link to it once committed.
+- `performance/api_timing_check.sh`
+- `performance/README.md`
+
+This artifact validates:
+
+- `POST /api/v1/auth/login` (authentication timing)
+- `GET /api/v1/games?lat=...&lon=...&radiusKm=...` (geospatial discovery timing)
+- `POST /api/v1/games/{id}/join` (join path timing, backed by `findByIdWithLock` / pessimistic lock)
+
+Run command:
+
+```bash
+./performance/api_timing_check.sh
+```
+
+Live execution evidence (local Docker stack, 5 iterations):
+
+| Endpoint | Samples | Avg (ms) | P95 (ms) | Min (ms) | Max (ms) | Target | Result |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `POST /auth/login` | 5 | 107.31 | 266.07 | 64.16 | 266.07 | <= 200 | WARN |
+| `GET /games` | 5 | 42.03 | 110.19 | 23.15 | 110.19 | <= 500 | PASS |
+| `POST /games/{id}/join` | 5 | 14.54 | 30.43 | 8.72 | 30.43 | <= 200 | PASS |
+
+Observed join outcomes during the run:
+
+- First iteration: successful join (`CONFIRMED`)
+- Later iterations: idempotent "Already joined this game" responses for the same user/game pair
+
+### 9.7 Reviewer Verification Steps (Acceptance Tests)
+
+1. Open this performance document and confirm targets are tied to concrete implementation points in sections 9.1, 9.2, 9.3, and 9.4.
+
+2. Verify the performance artifact exists at `performance/api_timing_check.sh` and `performance/README.md`.
+
+3. Confirm section 9.6 explains what the artifact validates for login latency (`POST /api/v1/auth/login`), geospatial discovery latency (`GET /api/v1/games` with coordinates), and join-path latency (`POST /api/v1/games/{id}/join`).
+
+4. Run the artifact using:
+
+```bash
+./performance/api_timing_check.sh
+```
+
+5. Confirm the script output includes endpoint timing metrics (avg and p95) and join outcomes, demonstrating measurable and repeatable validation.
+
