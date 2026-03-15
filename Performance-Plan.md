@@ -180,7 +180,7 @@ Observed join outcomes during the run:
 
 1. Open this performance document and confirm targets are tied to concrete implementation points in sections 9.1, 9.2, 9.3, and 9.4.
 
-2. Verify the performance artifact exists at `performance/api_timing_check.sh` and `performance/README.md`.
+2. Verify the performance artifact exists at [performance/api_timing_check.sh](../performance/api_timing_check.sh) and [performance/README.md](../performance/README.md).
 
 3. Confirm section 9.6 explains what the artifact validates for login latency (`POST /api/v1/auth/login`), geospatial discovery latency (`GET /api/v1/games` with coordinates), and join-path latency (`POST /api/v1/games/{id}/join`).
 
