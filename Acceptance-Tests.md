@@ -248,7 +248,8 @@ Repo: https://github.com/TeamCappin/PlayLocal
 
 ### US 7.1 — Google Maps: Map-Based Discover View
 - Issue: [#154](https://github.com/TeamCappin/PlayLocal/issues/154)
-- Demo video: _(add later)_
+- Demo video:
+https://github.com/user-attachments/assets/7f65b485-d511-410a-ad91-124fd71aaf06
 
 ### US 7.3 — Weather: Forecast for Upcoming Games
 - Issue: [#156](https://github.com/TeamCappin/PlayLocal/issues/156)
