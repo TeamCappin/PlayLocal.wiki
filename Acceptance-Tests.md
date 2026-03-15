@@ -249,6 +249,7 @@ Repo: https://github.com/TeamCappin/PlayLocal
 ### US 7.1 — Google Maps: Map-Based Discover View
 - Issue: [#154](https://github.com/TeamCappin/PlayLocal/issues/154)
 - Demo video:
+
 https://github.com/user-attachments/assets/7f65b485-d511-410a-ad91-124fd71aaf06
 
 ### US 7.3 — Weather: Forecast for Upcoming Games
@@ -265,7 +266,9 @@ https://github.com/user-attachments/assets/7f65b485-d511-410a-ad91-124fd71aaf06
 
 ### US 7.6 — Stats & Analytics: Dashboard + Metrics
 - Issue: [#159](https://github.com/TeamCappin/PlayLocal/issues/159)
-- Demo video: _(add later)_
+- Demo video:
+
+https://github.com/user-attachments/assets/54adda17-b086-4040-995e-79043a8577eb
 
 ### US 7.7 — Post-Game Feedback + Player Ratings (Feeds Stats & Analytics)
 - Issue: [#160](https://github.com/TeamCappin/PlayLocal/issues/160)
