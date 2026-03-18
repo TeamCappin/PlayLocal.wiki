@@ -96,3 +96,20 @@ This document defines the security approach for the PlayLocal project, aligned w
 - **Dependencies:** Managed by Maven (backend) and npm (frontend). No automated vulnerability scanning or version-pinning strategy is visible in the repo; recommended to add dependency checks and pin critical versions.
 - **Third-party services:** Backend integrates with Postgres, S3-compatible storage, and (in dev) MinIO. Security review and least-privilege IAM for these services are recommended at deployment.
 - **Vulnerability management:** No in-repo process; prioritized patching for critical/high issues should be part of operational procedures.
+
+
+## 7. Authentication Security Enhancements (Release 3)
+
+- To strengthen account security and address current gaps in credential management, the following authentication enhancements will be implemented in the current iteration:
+
+- **Password Recovery (Email-Based):**
+Introduce a secure reset flow using short-lived, single-use tokens. Tokens will be randomly generated, stored as hashes, and validated before allowing password updates. Responses will be generic to prevent account enumeration, and requests will be rate-limited.
+
+- **Password Change (Authenticated Users):**
+Add a protected endpoint requiring the current password before allowing updates. New passwords must meet policy requirements and will be hashed using BCrypt. Optional improvements include session invalidation and notification emails.
+
+- **Multi-Factor Authentication (TOTP):**
+Implement Time-Based One-Time Password (TOTP) MFA using authenticator apps. Users will enable MFA via QR code setup and verify with a 6-digit code. Login flow will be extended to require MFA verification before issuing JWTs when enabled.
+
+- **API & Security Adjustments:**
+New endpoints will be added for password reset, password change, and MFA. Rate limiting will be applied to sensitive endpoints (login, reset, MFA verification). Input validation will follow existing Bean Validation standards.
