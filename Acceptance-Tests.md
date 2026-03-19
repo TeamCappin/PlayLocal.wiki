@@ -280,11 +280,20 @@ https://github.com/user-attachments/assets/54adda17-b086-4040-995e-79043a8577eb
 
 ### US 7.9 — Forgot Password (Request Reset Email) & Auth Improvements
 - Issue: [#182](https://github.com/TeamCappin/PlayLocal/issues/182)
-- Demo video: _(add later)_
+
+- Demo video: 
+https://github.com/user-attachments/assets/787b1be9-01ba-42ce-95bc-2ce3d8ab6e56
+
 
 ### US 7.11 — Change Password (While Logged In)
 - Issue: [#184](https://github.com/TeamCappin/PlayLocal/issues/184)
-- Demo video: _(add later)_
+- Demo video: 
+
+https://github.com/user-attachments/assets/5b3ee089-67e6-42f1-8010-a9052ccbc133
+
+
+
+
 
 ### US 7.12 — Privacy/Visibility Toggles + Enforcement Across App
 - Issue: [#185](https://github.com/TeamCappin/PlayLocal/issues/185)
