@@ -282,6 +282,7 @@ https://github.com/user-attachments/assets/54adda17-b086-4040-995e-79043a8577eb
 - Issue: [#182](https://github.com/TeamCappin/PlayLocal/issues/182)
 
 - Demo video: 
+
 https://github.com/user-attachments/assets/787b1be9-01ba-42ce-95bc-2ce3d8ab6e56
 
 
