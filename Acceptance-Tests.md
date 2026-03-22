@@ -415,7 +415,9 @@ https://github.com/user-attachments/assets/77507316-47d7-45b4-998a-cddb7234b369
 
 ### US 11.8 — Add CI Lint Workflow for Backend and Frontend
 - Issue: [#246](https://github.com/TeamCappin/PlayLocal/issues/246)
-- Demo video: _(add later)_
+- Demo video: 
+<img width="1685" height="690" alt="image" src="https://github.com/user-attachments/assets/ca76d3a7-4e15-4e60-b05a-f86a0607f7ea" />
+Lint file: https://github.com/TeamCappin/PlayLocal/blob/dev/.github/workflows/lint.yml
 
 ### US 11.9 — Align SonarCloud and Codecov Checks with Core PR Branches
 - Issue: [#247](https://github.com/TeamCappin/PlayLocal/issues/247)
