@@ -10,92 +10,117 @@ skinparam component {
     ArrowColor black
 }
 
-title PermitParser System - Component Diagram
+title PlayLocal - Runtime Component Diagram
 
-package "Cloud Infrastructure (GCP)" {
-    component "Cloud Storage" <<Storage>> as storage {
-        database "Raw Documents" as rawDocs
-        database "Processed Documents" as processedDocs
-    }
+actor "Player" as player
 
-    component "Cloud Functions" <<Compute>> as functions {
-        component "Scraper Triggers" as scraperTriggers
-    }
-
-    component "Cloud Run" <<Compute>> as cloudRun {
-        component "Parser Service API" as parserAPI
-    }
-
-    database "Cloud SQL" <<Database>> as cloudSQL {
-        database "PostgreSQL" as postgres
-    }
+package "Client" {
+    component "Web App\n(Next.js)" as frontend
 }
 
-package "Core Parser System" {
-    component "Parser Orchestrator" <<Service>> as orchestrator
-
-    component "Plugin System" <<Framework>> as plugins {
-        component "City Plugins" as cityPlugins
-    }
-
-    component "Parser Strategies" <<Strategy>> as strategies {
-        component "PDF Parser" as pdfParser
-        component "HTML Parser" as htmlParser
-    }
-
-    component "Structure Extractor" <<Utility>> as extractor
+package "Backend API (Spring Boot)" {
+    component "Auth Module" as auth
+    component "User Profile Module" as userProfile
+    component "Game Coordination Module" as game
+    component "Reliability & Reputation Module" as reliability
+    component "Safety & Moderation Module" as safety
+    component "Notification Module" as notification
+    component "Media Module" as media
+    component "Chat Module" as chat
 }
 
-package "Scraping System" {
-    component "Scraper Manager" <<Service>> as scraperManager
-    component "Document Downloader" <<Service>> as downloader
-    component "Scraping Scheduler" <<Service>> as scheduler
+package "Data & Integrations" {
+    database "PostgreSQL" as postgres
+    database "Object Storage\n(MinIO local / R2 prod)" as objectStorage
+    component "External APIs\n(Maps/Email)" as externalApis
 }
 
-package "Data Access Layer" {
-    component "Document Repository" as docRepo
-    component "Permit Repository" as permitRepo
-    component "Municipality Repository" as muniRepo
+cloud "Future Scope" {
+    component "Graph Store\n(Planned)" as graphStore
+    component "Async Queue\n(Planned)" as queue
 }
 
-package "Monitoring & Admin" {
-    component "Logging System" as logging
-    component "Error Handling" as errorHandling
-    component "Admin Dashboard" as dashboard
+player --> frontend : uses
+frontend --> auth : authenticate
+frontend --> userProfile : profile actions
+frontend --> game : discover/create/join games
+frontend --> chat : realtime messages
+frontend --> safety : report/block
+
+auth --> postgres : read/write identities
+userProfile --> postgres : read/write users
+game --> postgres : read/write games
+reliability --> postgres : score updates
+safety --> postgres : read/write reports
+notification --> postgres : delivery state
+
+media --> objectStorage : upload/download media
+userProfile --> externalApis : maps/geocoding
+notification --> externalApis : email/push providers
+
+game ..> reliability : update reliability on outcomes
+game ..> notification : trigger reminders/updates
+chat ..> queue : future async fanout
+reliability ..> graphStore : future graph analytics
+
+@enduml
+
+@startuml
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam backgroundColor white
+skinparam component {
+    BorderColor black
+    BackgroundColor white
+    ArrowColor black
 }
 
-' External Actors
-actor "Data Analyst" as analyst
-actor "System Administrator" as admin
+title PlayLocal - Deployment & Delivery Diagram
+
 actor "Developer" as developer
 
-' Connections
-analyst --> parserAPI : "consumes data"
-admin --> dashboard : "monitors"
-developer --> plugins : "extends"
+package "Source & CI/CD" {
+    component "GitHub Repository" as github
+    component "GitHub Actions\n(Test/Build/Deploy)" as actions
+}
 
-' Core System Flows
-scraperTriggers --> scraperManager : "activates"
-scraperManager --> downloader : "requests"
-downloader --> storage : "stores raw docs"
-orchestrator --> strategies : "uses"
-orchestrator --> plugins : "loads"
-orchestrator --> extractor : "utilizes"
-parserAPI --> orchestrator : "delegates requests"
-strategies --> storage : "reads raw docs"
-strategies --> processedDocs : "produces"
-plugins --> muniRepo : "retrieves config"
-orchestrator --> permitRepo : "saves parsed permits"
-docRepo --> storage : "manages"
+package "Hosting" {
+    node "Netlify" as netlify {
+        component "Frontend App\n(Next.js)" as deployedFrontend
+    }
 
-' Monitoring
-parserAPI --> logging : "records activity"
-orchestrator --> errorHandling : "reports issues"
-dashboard --> cloudSQL : "retrieves metrics"
+    node "Render" as render {
+        component "Backend API\n(Spring Boot)" as deployedBackend
+    }
+}
 
-' Database Connections
-docRepo --> cloudSQL : "persists"
-permitRepo --> cloudSQL : "persists"
-muniRepo --> cloudSQL : "persists"
+package "Managed Data Services" {
+    database "Neon PostgreSQL" as neon
+    database "Cloudflare R2" as r2
+}
+
+package "Local Dev" {
+    node "Docker Compose" as compose {
+        component "Frontend Container" as localFrontend
+        component "Backend Container" as localBackend
+        database "Postgres Container" as localPg
+        database "MinIO Container" as localMinio
+    }
+}
+
+developer --> github : push changes
+github --> actions : trigger workflows
+actions --> netlify : deploy frontend
+actions --> render : deploy backend
+
+deployedFrontend --> deployedBackend : API calls
+deployedBackend --> neon : transactional data
+deployedBackend --> r2 : media files
+
+developer --> compose : run local stack
+localFrontend --> localBackend : API calls
+localBackend --> localPg : transactional data
+localBackend --> localMinio : media files
 
 @enduml

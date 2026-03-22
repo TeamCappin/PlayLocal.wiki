@@ -135,7 +135,7 @@ Canonical ID conventions:
 
 Authoritative linked docs:
 - [Project-Requirements](Project-Requirements)
-- [Risks (Top 5) + Mitigation + Links](Risks-(Top-5)---Mitigation---Links)
+- [Risks (Top 5) + Mitigation + Links](Risk-and-Mitigation)
 
 ### 5.1 MVP in-scope requirement IDs
 

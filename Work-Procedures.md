@@ -57,7 +57,7 @@ git push --force-with-lease
 #### Compliance & Audit (Mandatory)
 To ensure we meet course requirements for traceability:
 1.  **Requirements Reference:** You must list the `REQ-ID` (from [Requirements doc](Project-Requirements)) your code addresses using format `REQ-F-number` or `REQ-N-number`.
-2.  **Risk Mitigation:** You must cite the Risk ID from [Risk Ledger](Risks-(Top-5)---Mitigation---Links) using format `RISK-number` and explain how you mitigated it (or why you accepted it).
+2.  **Risk Mitigation:** You must cite the Risk ID from [Risk Ledger](Risk-and-Mitigation) using format `RISK-number` and explain how you mitigated it (or why you accepted it).
 *The PR template will enforce this. Do not delete these sections.*
 
 #### Review

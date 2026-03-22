@@ -8,7 +8,7 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 ## Quick Navigation
 
 - **[Meeting Minutes](https://github.com/TeamCappin/PlayLocal/wiki/Minute-Meeting-Procedure-and-Rotation)**
-- **[Risks](https://github.com/TeamCappin/PlayLocal/wiki/Risks-(Top-5)---Mitigation---Links)**
+- **[Risks](https://github.com/TeamCappin/PlayLocal/wiki/Risk-and-Mitigation)**
 - **[User consent and end-user license agreement](https://github.com/TeamCappin/PlayLocal/wiki/User-Consent-EULA)**
 - **[Legal and Ethical issues](https://github.com/TeamCappin/PlayLocal/wiki/Legal-Ethical)**
 - **[Economic](https://github.com/TeamCappin/PlayLocal/wiki/Economic)**
@@ -41,7 +41,7 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 | [Economic Impact](https://github.com/TeamCappin/PlayLocal/wiki/Economic-Impact) |  TBD |
 | [Budget](https://github.com/TeamCappin/PlayLocal/wiki/Budget) |  TBD |
 | [QA Testing Plan](https://github.com/TeamCappin/PlayLocal/wiki/QA-Testing-Plan) |  OK |
-| [Risks and Mitigation](https://github.com/TeamCappin/PlayLocal/wiki/Risks-(Top-5)---Mitigation---Links) |  OK |
+| [Risks and Mitigation](https://github.com/TeamCappin/PlayLocal/wiki/Risk-and-Mitigation) |  OK |
 | [Diversity Statement](https://github.com/TeamCappin/PlayLocal/wiki/Diversity-Statement) |  OK |
 | [Legal & Ethical Compliance](https://github.com/TeamCappin/PlayLocal/wiki/Legal-Ethical) |  OK |
 | [Acceptance-Tests](https://github.com/TeamCappin/PlayLocal/wiki/Acceptance-Tests) | Needs Update |

@@ -24,12 +24,12 @@ This page is paired with:
 ### 1.1 Traceability mapping (authoritative IDs)
 
 - Primary requirement source: [Project-Requirements](Project-Requirements)
-- Primary risk source: [Risks (Top 5) + Mitigation + Links](Risks-(Top-5)---Mitigation---Links)
+- Primary risk source: [Risks (Top 5) + Mitigation + Links](Risk-and-Mitigation)
 
 Legal-critical risk links:
-- Safety and harassment controls -> [RISK-2](Risks-(Top-5)---Mitigation---Links#risk-2)
-- Privacy, consent, security, email, and UGC controls -> [RISK-3](Risks-(Top-5)---Mitigation---Links#risk-3)
-- Scope and delivery discipline context -> [RISK-4](Risks-(Top-5)---Mitigation---Links#risk-4)
+- Safety and harassment controls -> [RISK-2](Risk-and-Mitigation#risk-2)
+- Privacy, consent, security, email, and UGC controls -> [RISK-3](Risk-and-Mitigation#risk-3)
+- Scope and delivery discipline context -> [RISK-4](Risk-and-Mitigation#risk-4)
 
 Primary engineering requirements linked from this page:
 - [REQ-F-1](Project-Requirements#req-f-1), [REQ-F-7](Project-Requirements#req-f-7), [REQ-F-8](Project-Requirements#req-f-8), [REQ-F-9](Project-Requirements#req-f-9), [REQ-F-10](Project-Requirements#req-f-10), [REQ-F-11](Project-Requirements#req-f-11), [REQ-F-12](Project-Requirements#req-f-12)
@@ -52,7 +52,7 @@ We do not claim full legal compliance without legal counsel; instead, we commit 
 
 ## 3) Safety & liability (real-world meetups)
 
-**Related links:** [RISK-2](Risks-(Top-5)---Mitigation---Links#risk-2); [REQ-F-3](Project-Requirements#req-f-3), [REQ-F-5](Project-Requirements#req-f-5), [REQ-F-8](Project-Requirements#req-f-8), [REQ-F-9](Project-Requirements#req-f-9), [REQ-F-10](Project-Requirements#req-f-10), [REQ-N-1](Project-Requirements#req-n-1)
+**Related links:** [RISK-2](Risk-and-Mitigation#risk-2); [REQ-F-3](Project-Requirements#req-f-3), [REQ-F-5](Project-Requirements#req-f-5), [REQ-F-8](Project-Requirements#req-f-8), [REQ-F-9](Project-Requirements#req-f-9), [REQ-F-10](Project-Requirements#req-f-10), [REQ-N-1](Project-Requirements#req-n-1)
 
 ### 3.1 Core safety risks
 Because PlayLocal coordinates real-world meetups, key risks include:
@@ -74,7 +74,7 @@ We treat safety as a product requirement:
 
 ## 4) Anti-discrimination and harassment (legal + ethical)
 
-**Related links:** [RISK-2](Risks-(Top-5)---Mitigation---Links#risk-2); [REQ-F-8](Project-Requirements#req-f-8), [REQ-F-9](Project-Requirements#req-f-9), [REQ-F-10](Project-Requirements#req-f-10), [REQ-N-1](Project-Requirements#req-n-1), [REQ-N-3](Project-Requirements#req-n-3)
+**Related links:** [RISK-2](Risk-and-Mitigation#risk-2); [REQ-F-8](Project-Requirements#req-f-8), [REQ-F-9](Project-Requirements#req-f-9), [REQ-F-10](Project-Requirements#req-f-10), [REQ-N-1](Project-Requirements#req-n-1), [REQ-N-3](Project-Requirements#req-n-3)
 
 ### 4.1 Baseline principles
 PlayLocal is intended to be welcoming across protected grounds (e.g., race, religion, sex, gender identity/expression, disability, language, etc.). Discriminatory harassment is unacceptable.
@@ -92,7 +92,7 @@ Even without malicious intent, platforms can enable gatekeeping or targeted excl
 
 ## 5) Privacy-by-design (consent, retention, deactivation, incidents)
 
-**Related links:** [RISK-3](Risks-(Top-5)---Mitigation---Links#risk-3); [REQ-F-1](Project-Requirements#req-f-1), [REQ-F-11](Project-Requirements#req-f-11), [REQ-F-12](Project-Requirements#req-f-12), [REQ-N-1](Project-Requirements#req-n-1), [REQ-N-2](Project-Requirements#req-n-2), [REQ-N-3](Project-Requirements#req-n-3)
+**Related links:** [RISK-3](Risk-and-Mitigation#risk-3); [REQ-F-1](Project-Requirements#req-f-1), [REQ-F-11](Project-Requirements#req-f-11), [REQ-F-12](Project-Requirements#req-f-12), [REQ-N-1](Project-Requirements#req-n-1), [REQ-N-2](Project-Requirements#req-n-2), [REQ-N-3](Project-Requirements#req-n-3)
 
 ### 5.1 Data categories (MVP)
 We aim to minimize personal data and avoid collecting sensitive identity traits.
@@ -167,7 +167,7 @@ Privacy/security incidents can happen even with good controls. We will track inc
 
 ## 6) Security controls (ethical requirement to protect users)
 
-**Related links:** [RISK-3](Risks-(Top-5)---Mitigation---Links#risk-3); [REQ-F-10](Project-Requirements#req-f-10), [REQ-N-1](Project-Requirements#req-n-1), [REQ-N-2](Project-Requirements#req-n-2), [REQ-N-3](Project-Requirements#req-n-3)
+**Related links:** [RISK-3](Risk-and-Mitigation#risk-3); [REQ-F-10](Project-Requirements#req-f-10), [REQ-N-1](Project-Requirements#req-n-1), [REQ-N-2](Project-Requirements#req-n-2), [REQ-N-3](Project-Requirements#req-n-3)
 
 **Risk:** unauthorized access to accounts, location-related features, chats, and uploads can cause real harm.  
 **Ethical duty:** secure the system proportional to the sensitivity of the data and real-world risk.
@@ -206,7 +206,7 @@ Uploads are high-risk surfaces.
 
 ## 7) Email notifications (consent, unsubscribe, compliance)
 
-**Related links:** [RISK-3](Risks-(Top-5)---Mitigation---Links#risk-3); [REQ-F-7](Project-Requirements#req-f-7), [REQ-F-12](Project-Requirements#req-f-12), [REQ-N-2](Project-Requirements#req-n-2)
+**Related links:** [RISK-3](Risk-and-Mitigation#risk-3); [REQ-F-7](Project-Requirements#req-f-7), [REQ-F-12](Project-Requirements#req-f-12), [REQ-N-2](Project-Requirements#req-n-2)
 
 PlayLocal may send:
 - transactional emails (verification, password reset),
@@ -257,7 +257,7 @@ PlayLocal may integrate with third-party services (e.g., Maps/Directions, email 
 
 ## 9) Intellectual property (IP), licensing, and user content rights
 
-**Related links:** [RISK-3](Risks-(Top-5)---Mitigation---Links#risk-3); [REQ-F-10](Project-Requirements#req-f-10), [REQ-N-1](Project-Requirements#req-n-1), [REQ-N-2](Project-Requirements#req-n-2)
+**Related links:** [RISK-3](Risk-and-Mitigation#risk-3); [REQ-F-10](Project-Requirements#req-f-10), [REQ-N-1](Project-Requirements#req-n-1), [REQ-N-2](Project-Requirements#req-n-2)
 
 ### 9.1 Repository license (engineering-backed)
 A clear license sets expectations around IP ownership and liability.
