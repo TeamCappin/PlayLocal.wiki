@@ -422,6 +422,7 @@ Lint file: https://github.com/TeamCappin/PlayLocal/blob/dev/.github/workflows/li
 ### US 11.9 — Align SonarCloud and Codecov Checks with Core PR Branches
 - Issue: [#247](https://github.com/TeamCappin/PlayLocal/issues/247)
 - Demo video: _(add later)_
+<img width="719" height="333" alt="image" src="https://github.com/user-attachments/assets/0578fe1c-d15e-4b50-bad6-bf76f9385919" />
 
 ### US 11.10 — Add PR Docker Image Build Check
 - Issue: [#248](https://github.com/TeamCappin/PlayLocal/issues/248)
