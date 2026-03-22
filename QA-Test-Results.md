@@ -5,8 +5,20 @@
   - [2.1 Unit Testing](#11-unit-testing)
   - [2.2 Test Code Coverage](#12-test-code-coverage)
   - [2.3 SonarQube Report](#16-sonarqube-report)
+- [Release 3](#release-3)
+  - [3.1 Unit Testing](#31-unit-testing)
+  - [3.2 Test Code Coverage](#32-test-code-coverage)
+  - [3.3 SonarQube Report](#33-sonarqube-report)
 
 ## Code Quality Metrics Over Time
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=TeamCappin_PlayLocal&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=TeamCappin_PlayLocal)
+[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=TeamCappin_PlayLocal&metric=bugs)](https://sonarcloud.io/summary/new_code?id=TeamCappin_PlayLocal)
+[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=TeamCappin_PlayLocal&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=TeamCappin_PlayLocal)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=TeamCappin_PlayLocal&metric=coverage)](https://sonarcloud.io/summary/new_code?id=TeamCappin_PlayLocal)
+[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=TeamCappin_PlayLocal&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=TeamCappin_PlayLocal)
+
+
+
 
 
 # Release 2
@@ -25,6 +37,55 @@ https://sonarcloud.io/summary/new_code?id=TeamCappin_PlayLocal
 <img width="1094" height="674" alt="image" src="https://github.com/user-attachments/assets/d2af2c1d-ae12-4c7f-967f-92cdbb46db27" />
 
 
+# Release 3
+
+## 3.1 Unit Testing
+
+Release 3 expands unit testing coverage to include newly implemented features such as:
+
+- Authentication flows (Forgot Password, Reset Password, MFA)
+- Email service integration
+- Privacy and profile management features
+- Additional backend validation and service logic
+
+Tests follow the **AAA pattern (Arrange, Act, Assert)** and focus on:
+
+- Service-layer logic validation
+- Controller validation and request handling
+- Edge cases and error handling
+
+_(Add screenshots if needed)_
+
+---
+
+## 3.2 Test Code Coverage
+
+Code coverage continues to be tracked via **Codecov**:  
+https://app.codecov.io/gh/TeamCappin/PlayLocal  
+
+Improvements in Release 3 include:
+
+- Increased coverage on authentication and security-related modules  
+- Better branch coverage for error scenarios  
+- More consistent testing across backend services  
+
+_(Insert updated coverage screenshot if available)_
+
+---
+
+## 3.3 SonarQube Report
+
+https://sonarcloud.io/summary/new_code?id=TeamCappin_PlayLocal  
+
+Release 3 focuses on improving code quality by:
+
+- Reducing **code smells**
+- Fixing **maintainability issues**
+- Addressing **reliability warnings**
+- Improving **security hotspots**
+
+This aligns with the technical debt user story:
+> Reduce SonarQube issues and improve maintainability, reliability, and code quality.
 
 ---
 
