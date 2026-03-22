@@ -58,7 +58,18 @@ Repo: https://github.com/TeamCappin/PlayLocal
   - [US 10.1 — Admin Access Control (Auth + RBAC)](#us-101--admin-access-control-auth--rbac)
   - [US 10.2 — Reports Inbox + Resolution Workflow](#us-102--reports-inbox--resolution-workflow)
   - [US 10.3 — Admin Management Tools (Users + Games)](#us-103--admin-management-tools-users--games)
-
+- [Epic 11 — Security, Performance, and DevOps Hardening](#epic-11--security-performance-and-devops-hardening)
+  - [US 11.1 — Document Complex Service Algorithms for Onboarding](#us-111--document-complex-service-algorithms-for-onboarding)
+  - [US 11.2 — Align Security Documentation with Current JWT Implementation](#us-112--align-security-documentation-with-current-jwt-implementation)
+  - [US 11.3 — Clarify Refresh Token and MFA Status in Security Documentation](#us-113--clarify-refresh-token-and-mfa-status-in-security-documentation)
+  - [US 11.4 — Prevent Production Startup with Default JWT Secret](#us-114--prevent-production-startup-with-default-jwt-secret)
+  - [US 11.5 — Add Request Correlation IDs to Backend Logs](#us-115--add-request-correlation-ids-to-backend-logs)
+  - [US 11.6 — Implement One Concrete Performance Optimization](#us-116--implement-one-concrete-performance-optimization)
+  - [US 11.7 — Add Lightweight Performance Validation and Map Targets to Code Locations](#us-117--add-lightweight-performance-validation-and-map-targets-to-code-locations)
+  - [US 11.8 — Add CI Lint Workflow for Backend and Frontend](#us-118--add-ci-lint-workflow-for-backend-and-frontend)
+  - [US 11.9 — Align SonarCloud and Codecov Checks with Core PR Branches](#us-119--align-sonarcloud-and-codecov-checks-with-core-pr-branches)
+  - [US 11.10 — Add PR Docker Image Build Check](#us-1110--add-pr-docker-image-build-check)
+  - [US 11.11 — Add Production-Specific Docker Compose Configuration for Deploy Parity](#us-1111--add-production-specific-docker-compose-configuration-for-deploy-parity)
 ---
 
 ## Epic 1 — Foundational Systems: Profile, Safety, and Identity
@@ -303,13 +314,24 @@ https://github.com/user-attachments/assets/5b3ee089-67e6-42f1-8010-a9052ccbc133
 https://github.com/user-attachments/assets/77507316-47d7-45b4-998a-cddb7234b369
 
 
-
 ### US 7.13 — Profile Icon (Avatar) Upload/Change
 - Issue: [#186](https://github.com/TeamCappin/PlayLocal/issues/186)
 - Demo video: _(add later)_
 
+### US 7.14 — Monetize Website with Third-Party Display Advertising
+- Issue: [#273](https://github.com/TeamCappin/PlayLocal/issues/273)
+- Demo video: _(add later)_
+
 ### US 7.15 — Action Feedback & Confirmation Messages
 - Issue: [#198](https://github.com/TeamCappin/PlayLocal/issues/198)
+- Demo video: _(add later)_
+
+### US 7.16 — Transactional Email Authentication Flows
+- Issue: [#288](https://github.com/TeamCappin/PlayLocal/issues/288)
+- Demo video: _(add later)_
+
+### US 7.17 — Add CAPTCHA
+- Issue: [#296](https://github.com/TeamCappin/PlayLocal/issues/296)
 - Demo video: _(add later)_
 
 ---
@@ -357,4 +379,52 @@ https://github.com/user-attachments/assets/77507316-47d7-45b4-998a-cddb7234b369
 
 ### US 10.3 — Admin Management Tools (Users + Games)
 - Issue: [#214](https://github.com/TeamCappin/PlayLocal/issues/214)
+- Demo video: _(add later)_
+
+---
+
+## Epic 11 — Security, Performance, and DevOps Hardening
+
+### US 11.1 — Document Complex Service Algorithms for Onboarding
+- Issue: [#239](https://github.com/TeamCappin/PlayLocal/issues/239)
+- Demo video: _(add later)_
+
+### US 11.2 — Align Security Documentation with Current JWT Implementation
+- Issue: [#240](https://github.com/TeamCappin/PlayLocal/issues/240)
+- Demo video: _(add later)_
+
+### US 11.3 — Clarify Refresh Token and MFA Status in Security Documentation
+- Issue: [#241](https://github.com/TeamCappin/PlayLocal/issues/241)
+- Demo video: _(add later)_
+
+### US 11.4 — Prevent Production Startup with Default JWT Secret
+- Issue: [#242](https://github.com/TeamCappin/PlayLocal/issues/242)
+- Demo video: _(add later)_
+
+### US 11.5 — Add Request Correlation IDs to Backend Logs
+- Issue: [#243](https://github.com/TeamCappin/PlayLocal/issues/243)
+- Demo video: _(add later)_
+
+### US 11.6 — Implement One Concrete Performance Optimization
+- Issue: [#244](https://github.com/TeamCappin/PlayLocal/issues/244)
+- Demo video: _(add later)_
+
+### US 11.7 — Add Lightweight Performance Validation and Map Targets to Code Locations
+- Issue: [#245](https://github.com/TeamCappin/PlayLocal/issues/245)
+- Demo video: _(add later)_
+
+### US 11.8 — Add CI Lint Workflow for Backend and Frontend
+- Issue: [#246](https://github.com/TeamCappin/PlayLocal/issues/246)
+- Demo video: _(add later)_
+
+### US 11.9 — Align SonarCloud and Codecov Checks with Core PR Branches
+- Issue: [#247](https://github.com/TeamCappin/PlayLocal/issues/247)
+- Demo video: _(add later)_
+
+### US 11.10 — Add PR Docker Image Build Check
+- Issue: [#248](https://github.com/TeamCappin/PlayLocal/issues/248)
+- Demo video: _(add later)_
+
+### US 11.11 — Add Production-Specific Docker Compose Configuration for Deploy Parity
+- Issue: [#249](https://github.com/TeamCappin/PlayLocal/issues/249)
 - Demo video: _(add later)_
