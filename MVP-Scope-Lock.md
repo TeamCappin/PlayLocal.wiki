@@ -1,6 +1,6 @@
 # PlayLocal — MVP Scope Lock (v1.0)
 
-**Last updated:** 2025-12-28
+**Last updated:** 2026-03-22
 
 ## Purpose
 This document formally defines the scope of the PlayLocal Minimum Viable Product (MVP) for the capstone term. It establishes a clear boundary between **in-scope**, **out-of-scope**, and **stretch** functionality to ensure team alignment, prevent scope creep, and support realistic planning and evaluation.
@@ -123,3 +123,51 @@ Changes to this scope require:
 - Instructor approval if changes affect deliverables
 
 This document serves as the authoritative reference for MVP evaluation, sprint planning, and dispute resolution.
+
+---
+
+## 5. Traceability IDs (Requirements and Risks)
+
+Canonical ID conventions:
+- Functional requirement: `REQ-F-number`
+- Non-functional requirement: `REQ-N-number`
+- Risk: `RISK-number`
+
+Authoritative linked docs:
+- [Project-Requirements](Project-Requirements)
+- [Risks (Top 5) + Mitigation + Links](Risks-(Top-5)---Mitigation---Links)
+
+### 5.1 MVP in-scope requirement IDs
+
+- Identity and profiles: `REQ-F-1`, `REQ-F-2`
+- Game creation/discovery/RSVP: `REQ-F-3`, `REQ-F-4`
+- Reliability loop: `REQ-F-5`, `REQ-F-6`
+- Minimal notifications: `REQ-F-7`
+- Safety/moderation baseline: `REQ-F-8`, `REQ-F-9`, `REQ-F-10`
+- Privacy and user control baseline: `REQ-F-11`, `REQ-F-12`
+- Non-functional MVP baseline: `REQ-N-1`, `REQ-N-2`, `REQ-N-3`, `REQ-N-4`, `REQ-N-5`, `REQ-N-6`, `REQ-N-8`
+
+### 5.2 Out-of-scope features retained as future/stretch requirement IDs
+
+- Social graph/friend system: `REQ-F-14`
+- Direct/group chat: `REQ-F-15`
+- Polyglot persistence for social/chat scale: `REQ-N-7`
+
+These IDs are retained for architecture continuity and planning, but they are explicitly out of MVP term scope unless scope lock is revised.
+
+---
+
+## Authors (Team PlayLocal)
+
+Minh Huynh (@vibqetowi)  
+Omar Elmasaoudi (@Omare04)  
+Asif Ali Khan (@AsifAliKhan2001)  
+Melissa Rahman (@mE3lissa)  
+Younes Bouhaba (@Younesbhb)  
+Alexander El Ghaoui (@Ghawi25)  
+David Onwionoko (@d-realblank)  
+Steven Zrihen (@elshito)  
+Youssef Yacoub (@Pharo-14)  
+Hudson Lu (@HudsonLu)  
+Allaye Dicko (@allaye4)  
+Adib Akkari (@adssib)

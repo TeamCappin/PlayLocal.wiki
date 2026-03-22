@@ -1,5 +1,7 @@
 # QA Testing Plan
 
+**Last updated:** 2026-03-22
+
 This wiki page defines PlayLocal’s testing methodology, tools, and CI/CD quality gates for both backend and frontend, including unit, integration, and end-to-end (E2E) testing. It also defines how we use **CodeCov** and **SonarCloud/SonarQube** to enforce coverage and code quality standards through **GitHub Actions** workflows.
 
 ---
@@ -103,6 +105,8 @@ For each user story that changes real user flows, we add:
 ### Traceability Requirements
 Each E2E test must reference:
 - **User Story ID** (e.g., `US-7`)
+- **Requirement ID** (e.g., `REQ-F-4`, `REQ-N-5`)
+- **Risk ID** (e.g., `RISK-2`, `RISK-5`) when the test validates a risk mitigation path
 - The acceptance criteria it validates
 
 ### Organization Convention
@@ -224,3 +228,18 @@ CodeCov is used to visualize and enforce coverage trends:
 - **Data Refresh:** Weekly updates of test datasets
 
 ---
+
+## Authors (Team PlayLocal)
+
+Minh Huynh (@vibqetowi)
+Omar Elmasaoudi (@Omare04)
+Asif Ali Khan (@AsifAliKhan2001)
+Melissa Rahman (@mE3lissa)
+Younes Bouhaba (@Younesbhb)
+Alexander El Ghaoui (@Ghawi25)
+David Onwionoko (@d-realblank)
+Steven Zrihen (@elshito)
+Youssef Yacoub (@Pharo-14)
+Hudson Lu (@HudsonLu)
+Allaye Dicko (@allaye4)
+Adib Akkari (@adssib)

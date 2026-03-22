@@ -4,357 +4,98 @@ skinparam shadowing false
 skinparam roundcorner 10
 skinparam groupInheritance 2
 
-title PermitParser - Parsing Class Diagram (2025-10-13)
+title PlayLocal Backend Domain Model (Entity Classes)
 
-note as N1
-**Automation Improvements Over Stakeholder's Current System**
+' --- Entity Classes (no attributes or methods) ---
+class User 
+class Role 
+class UserRole 
+class UserPrivacySettings 
+class ContentVisibility 
+class LocationVisibilityRule 
 
-This architecture eliminates manual execution points:
-• Manual1 (Document Chunker): Replaced with CloudStorageTrigger
-• Manual2 (Parser): Replaced with Pub/Sub choreography  
-• Manual3 (dbt): Replaced with DocumentCompleteEvent automation
+class Sport 
+class Location 
+class GameVisibility 
+class Game 
+class GameParticipation 
 
-**Component Improvements:**
-• Better hierarchical document chunking strategy
-• Optimized Langchain parsing with parallel processing
-• Event-driven automation throughout pipeline
-end note
+class Friendship 
+class Block 
+class Endorsement 
+class Report 
 
+class ScoreHistory 
+class OrganizerQualityScore 
+class OrganizerScoreHistory 
 
-' --- Input Models ---
-class SourceDocument <<BigQuery>> {
-    id: INT
-    sourceUrl: String
-    gcsPath: String
-    publishedAt: Date
-    scrapedAt: Timestamp
-    municipality: String
-}
+class GameTag 
+class GameTagAssignment 
+class GameTagConfirmation 
 
+class ChatRoom 
+class ChatMessage 
+class GameRoomMessage
 
+class Notification 
+class MediaAsset 
 
+' --- Relationships from JPA mappings ---
+Block "0..*" --> "1" User : blocker_user_id
+Block "0..*" --> "1" User : blocked_user_id
 
-' --- Cloud Services ---
-class CloudStorageTrigger <<Cloud Function>> {
-    onDocumentUploaded(event: StorageEvent): void
-    enqueueDecompositionTask(documentId: String): void
-}
-note left of CloudStorageTrigger
-**Replaces Manual1**
-Automatically triggers when Scrapy 
-uploads documents to GCS.
-No manual execution needed.
-end note
-class DecompositionService <<Cloud Run>> {
-    processDocument(request: DocumentProcessingTask): void
-}
-note left of DecompositionService
-**Document Processing Orchestrator**
-Stage 1: Orchestrated Fan-Out
+Endorsement "0..*" --> "1" User : endorser_user_id
+Endorsement "0..*" --> "1" User : endorsed_user_id
+Endorsement "0..*" --> "1" Game : game_id
 
-Coordinates the decomposition pipeline:
-1. Delegates to IHierarchicalChunker for structure
-2. Delegates to IMunicipalCaseProcessor for filtering+work units
-3. Persists results to BigQuery
-4. Publishes events to Pub/Sub
+Friendship "0..*" --> "1" User : requester_user_id
+Friendship "0..*" --> "1" User : addressee_user_id
+Friendship "0..*" --> "1" User : user_low_id
+Friendship "0..*" --> "1" User : user_high_id
 
-Does NOT contain business logic - pure orchestration.
-Replaces stakeholder's manual chunker trigger.
+Game "0..*" --> "1" User : created_by_user_id
+Game "0..*" --> "1" Sport : sport_id
+Game "0..*" --> "1" Location : location_id
+Game "0..*" --> "1" GameVisibility : visibility_id
 
-HTTP-triggered by Cloud Tasks for reliability.
-end note
+GameParticipation "0..*" --> "1" Game : game_id
+GameParticipation "0..*" --> "1" User : user_id
+GameParticipation "0..*" --> "1" Sport : sport_id
+GameParticipation "0..*" --> "0..1" User : attendance_confirmed_by_user_id
 
-class ParserService <<Cloud Run>> {
-    processWorkUnit(event: WorkUnitCreatedEvent): void
-    createParsedObject(workUnit: WorkUnit): ParsedObject
-    enqueueCompletionTask(documentId: String, municipalCaseId: String): void
-}
+GameTagAssignment "0..*" --> "1" Game : game_id
+GameTagAssignment "0..*" --> "1" GameTag : tag_id
 
+GameTagConfirmation "0..*" --> "1" User : user_id
+GameTagConfirmation "0..*" --> "1" Game : game_id
+GameTagConfirmation "0..*" --> "1" GameTag : tag_id
 
-class CompletionTrackerService <<Cloud Run>> {
-    trackCompletion(request: CompletionTrackerTask): void
-    atomicIncrementCounter(documentId: String): void
-    checkDocumentComplete(docId: String): void
-}
-note right of CompletionTrackerService
-Stage 3: Orchestrated Sequential Fan-In
+Notification "0..*" --> "1" User : user_id
 
-Triggered by Cloud Tasks queue with 
-max_concurrent_dispatches: 1.
+OrganizerScoreHistory "0..*" --> "1" User : organizer_id
+OrganizerScoreHistory "0..*" --> "0..1" Game : game_id
 
-Performs atomic updates on StructureRoot 
-counter in BigQuery, preventing race conditions.
+Report "0..*" --> "1" User : reporter_user_id
+Report "0..*" --> "0..1" User : reported_user_id
+Report "0..*" --> "0..1" Game : game_id
+Report "0..*" --> "0..1" Endorsement : endorsement_id
+Report "0..*" --> "0..1" User : handled_by_user_id
 
-When complete, publishes DocumentCompleteEvent
-which triggers dbt automation (replaces Manual3).
-end note
+ScoreHistory "0..*" --> "1" User : user_id
+ScoreHistory "0..*" --> "0..1" Game : game_id
+ScoreHistory "0..*" --> "0..1" User : created_by_user_id
 
-' --- Cloud Tasks Infrastructure ---
-class DocumentProcessingQueue <<Cloud Tasks>> {
-    queueName: "document-processing-queue"
-    target: DecompositionService
-    retryConfig: ExponentialBackoff
-}
+UserPrivacySettings "1" --> "1" User : user_id (OneToOne)
+UserPrivacySettings "0..*" --> "1" ContentVisibility : profile_visibility_id
+UserPrivacySettings "0..*" --> "1" ContentVisibility : skills_visibility_id
+UserPrivacySettings "0..*" --> "1" ContentVisibility : history_visibility_id
+UserPrivacySettings "0..*" --> "1" ContentVisibility : media_default_visibility_id
+UserPrivacySettings "0..*" --> "1" LocationVisibilityRule : location_visibility_rule_id
 
-class CompletionTrackerQueue <<Cloud Tasks>> {
-    queueName: "completion-tracker-queue"
-    target: CompletionTrackerService
-    maxConcurrentDispatches: 1
-    retryConfig: ExponentialBackoff
-}
+UserRole "0..*" --> "1" User : user_id
+UserRole "0..*" --> "1" Role : role_id
+UserRole "0..*" --> "0..1" User : granted_by_user_id
 
-' --- Dead Letter Queue / Terminal Failure Handling ---
-class WorkUnitDeadLetterTopic <<Pub/Sub Topic>> {
-    topicName: "workunit-deadletter"
-}
-
-class WorkUnitDeadLetterEvent <<Pub/Sub Message>> {
-    workUnitId: String
-    documentId: String
-    municipalCaseId: String
-    attemptNumber: Integer
-    errorCode: String
-    parserVersion: String
-    failedAt: Timestamp
-    pageStart: Integer
-    pageEnd: Integer
-}
-
-class AdminViewService <<Cloud Run / Firestore Backend>> {
-    listDeadLetters(): List<WorkUnitDeadLetterEvent>
-    requeueWorkUnit(id: String): void
-}
-note right of AdminViewService
-Internal Admin Portal (US 10.3)
-- Segregated backend (Firestore)
-- Consumes DLQ events for manual review
-- Supports targeted requeue preserving lineage
-References DMP-05.2, DMP-08.
-end note
-
-' --- Task Models ---
-class DocumentProcessingTask <<Cloud Tasks Message>> {
-    documentId: String
-    municipalCaseId: String
-    municipality: String
-    taskId: String
-}
-
-class CompletionTrackerTask <<Cloud Tasks Message>> {
-    documentId: String
-    municipalCaseId: String
-    taskId: String
-}
-
-' --- Automation for dbt (replaces Manual3) ---
-class CloudWorkflowTrigger <<Cloud Workflows>> {
-    onDocumentComplete(event: DocumentCompleteEvent): void
-    executeDbtTransformation(): void
-}
-note bottom of CloudWorkflowTrigger
-**Replaces Manual3**
-Automatically triggers dbt when 
-document parsing completes.
-Transforms BQ_Struct → BQ_Mart.
-end note
-
-' --- Content Analysis and Parsing (Implementation Strategies) ---
-
-interface IContentParser {
-    extractData(workUnit: WorkUnit): ParsedObject
-}
-
-class LangchainParser implements IContentParser {
-    chain: Chain
-    llm: BaseLLM
-    documentLoader: BaseLoader
-    extractData(workUnit: WorkUnit): ParsedObject
-}
-
-note top of LangchainParser
-**Improved Langchain Parser**
-Stage 2: Choreographed Parallel Processing
-
-Replaces Manual2 with automatic Pub/Sub triggers.
-Auto-scales based on Pub/Sub messages.
-
-Improvements over stakeholder's current parser:
-• Parallel processing via WorkUnits
-• Better Langchain chain architecture
-• Optimized prompts and error handling
-• Cost optimization strategies
-
-Reads WorkUnit, creates ParsedObject in GCS,
-updates WorkUnit in BigQuery with GCS URI.
-end note
-class ExampleCustomParser implements IContentParser
-
-interface IHierarchicalChunker {
-    createSections(doc: SourceDocument): List<DocumentSection>
-    identifyStructure(doc: SourceDocument): SectionHierarchy
-}
-note bottom of IHierarchicalChunker
-**Step 1: Structure Recognition**
-Identifies document structure:
-sections, subsections, tables, etc.
-Creates the hierarchical StructureNodes.
-Extracts ALL content - no filtering yet.
-end note
-
-interface IMunicipalCaseProcessor {
-    classifySection(node: StructureNode): Boolean
-    createWorkUnits(filteredNodes: List<StructureNode>): List<WorkUnit>
-}
-note top of IMunicipalCaseProcessor
-**Step 2: Filter + Create WorkUnits**
-CRITICAL: Documents contain mixed content.
-1. Filters for construction-related municipal cases
-2. Creates WorkUnits ONLY for relevant sections
-3. Determines optimal chunk sizes per case type
-end note
-
-' --- Firestore Data Models (MODIFIED) ---
-class StructureRoot <<BigQuery>> {
-    ' Primary key serves as document ID
-    municipalCaseId: String
-    rootNodeId: String
-    workUnitCount: Integer
-    completedWorkUnits: Integer
-    municipality: String
-}
-
-class StructureNode <<BigQuery>> {
-    id: INT
-    parentId: String
-    title: String
-    nodeType: NodeType
-}
-
-class WorkUnit <<BigQuery>> {
-    id: INT
-    documentId: String
-    municipalCaseId: String
-    structureNodeId: String
-    contentType: ContentType
-    rawContentGcsUri: String
-    parsedObjectGcsUri: String
-    processingStatus: Status
-    municipality: String
-    parserVersion: String
-    retryAttemptCount: Integer
-    lastErrorCode: String
-    confidenceScore: Float
-    pageStart: Integer
-    pageEnd: Integer
-    createdAt: Timestamp
-    completedAt: Timestamp
-}
-
-' --- Event Models (Pub/Sub Messages) ---
-class WorkUnitCreatedEvent <<Pub/Sub Message>> {
-    documentId: String
-    municipalCaseId: String
-    workUnitId: String
-    contentType: ContentType
-}
-
-class DocumentCompleteEvent <<Pub/Sub Message>> {
-    documentId: String
-    municipalCaseId: String
-    totalObjects: Integer
-    municipality: String
-}
-
-' --- Content Models (Stored in GCS) ---
-abstract class ParsedObject <<GCS Object>> {
-    ' Stored as blob; lineage & scoring kept in WorkUnit for query efficiency
-}
-class ParsedText extends ParsedObject {
-    text: String
-    formatting: Map
-}
-class ParsedTable extends ParsedObject {
-    headers: List[String]
-    data: List<List[String]]
-}
-class ParsedImage extends ParsedObject {
-    imageUrl: String
-    caption: String
-    imageType: ImageType
-}
-
-' --- Hybrid Orchestration-Choreography Relationships ---
-' Stage 0: Automation Trigger (replaces Manual1)
-CloudStorageTrigger ..> DocumentProcessingTask : <<creates>>
-
-' Stage 1: Decomposition
-DocumentProcessingTask ..> DocumentProcessingQueue
-DocumentProcessingQueue ..> DecompositionService : "HTTP invocation"
-DocumentProcessingTask ..> SourceDocument : "associated with"
-
-DecompositionService ..> IHierarchicalChunker : "uses"
-DecompositionService ..> IMunicipalCaseProcessor : "uses"
-
-DecompositionService ..> WorkUnit : "<<creates in BigQuery>>"
-DecompositionService ..> StructureNode : "<<creates in BigQuery>>"
-DecompositionService ..> StructureRoot : "<<creates with count in BigQuery>>"
-DecompositionService ..> WorkUnitCreatedEvent : "publishes N events (fan-out)"
-
-' Stage 2: Parsing (replaces Manual2)
-WorkUnitCreatedEvent ..> ParserService : "triggers N instances"
-ParserService ..> IContentParser : "uses"
-ParserService ..> ParsedObject : "<<creates in GCS>>"
-ParserService ..> WorkUnit : "<<updates in BigQuery with GCS URI>>"
-ParserService ..> CompletionTrackerTask : "<<creates and enqueues>>"
-ParserService ..> WorkUnitDeadLetterTopic : "publishes on terminal failure (DLQ)"
-WorkUnitDeadLetterTopic ..> WorkUnitDeadLetterEvent : "emits"
-WorkUnitDeadLetterEvent ..> AdminViewService : "ingested for review"
-
-' Stage 3: Completion Tracking
-CompletionTrackerTask ..> CompletionTrackerQueue : "sequential processing"
-CompletionTrackerQueue ..> CompletionTrackerService : "HTTP invocation (one at a time)"
-CompletionTrackerService ..> StructureRoot : "atomic updates in BigQuery (fan-in)"
-CompletionTrackerService ..> DocumentCompleteEvent : "publishes when complete"
-
-' Stage 4: dbt Automation (replaces Manual3)
-DocumentCompleteEvent ..> CloudWorkflowTrigger : "triggers"
-CloudWorkflowTrigger ..> "dbt (Cloud Run Job)" : "executes transformation"
-
-' --- Data Model Relationships ---
-StructureRoot --> StructureNode : "root of"
-StructureNode o-- StructureNode : "parent of (by Id)"
-WorkUnit --> StructureNode : "belongs to"
-
-WorkUnit ..> ParsedObject : "links to stored output"
-
-' --- Retry & Lineage History ---
-class WorkUnitExecution <<BigQuery>> {
-    workUnitId: INT
-    attemptNumber: Integer
-    startedAt: Timestamp
-    finishedAt: Timestamp
-    errorCode: String
-    parserVersion: String
-}
-WorkUnitExecution --> WorkUnit : "attempts for"
-WorkUnitDeadLetterEvent --> WorkUnit : "refers to (terminal)"
-
-note bottom of WorkUnit
-Lineage & Reliability (DMP-06, DMP-08)
-- parserVersion identifies parsing logic version
-- retryAttemptCount aggregates executions
-- lastErrorCode preserves real failure reason (DLQ)
-- confidenceScore expresses extraction quality
-- pageStart/pageEnd enable page-level traceability
-- timestamps support audit & quarantine queries
-For historical detail, see WorkUnitExecution attempts.
-end note
-
-note bottom of WorkUnitDeadLetterTopic
-Dead Letter Queue (DMP-08)
-- Captures terminal failures after max retry attempts
-- Stores real error codes (no custom statuses)
-- Enables AdminViewService selective manual requeue
-end note
+hide members
 
 @enduml

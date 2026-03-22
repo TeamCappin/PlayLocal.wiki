@@ -1,12 +1,16 @@
 # Data Management Plan
 
+**Last updated:** 2026-03-22
+
+[LEGACY PAGE from PermitParser. Not applicable to PlayLocal. Needs update.]
+
 ## 1. Purpose and Scope
 
 This document defines finalized governance decisions for data classification, storage architecture, retention, quality, and lineage within the PermitParser project. It operationalizes stakeholder directives from Iteration 4 Debrief (2025-11-19) and closes previously open questions. Remaining open items are explicitly listed.
 
-Key mitigated risks: [R-03 (Data Integrity and Decisioning Failure)](Risks-and-Mitigation#r-03-data-integrity-and-decisioning-failure), [R-06 (Non-Compliance with Data Privacy (PII))](Risks-and-Mitigation#r-06-non-compliance-with-data-privacy-pii), [R-11](Risks-and-Mitigation#r-11-market-distortion)/[R-12 (Facilitation of Speculation)](Risks-and-Mitigation#r-12-facilitation-of-speculation).
+Key mitigated risks: [RISK-5 (Data Integrity and Decisioning Failure)](Risks-(Top-5)---Mitigation---Links), [RISK-3 (Non-Compliance with Data Privacy (PII))](Risks-(Top-5)---Mitigation---Links), [RISK-4](Risks-(Top-5)---Mitigation---Links)/[RISK-4 (Facilitation of Speculation)](Risks-(Top-5)---Mitigation---Links).
 
-Risk Register: [Risks-and-Mitigation](Risks-and-Mitigation).
+Risk Register: [Risks-(Top-5)---Mitigation---Links](Risks-(Top-5)---Mitigation---Links).
 
 ## 2. Data Classification
 
@@ -38,7 +42,7 @@ Rationale: Low cross-municipality query demand; avoids premature complexity; acc
 ### 4.1 Raw Documents
 Policy: **Infinite retention for all ingested documents.** Stakeholder directive: "storage is not the expensive part" No deletion or archival is planned for any raw document at this time. Out-of-scope/irrelevant artifacts (failed type detection, unsupported formats) are not to be discarded, maybe quarantined or tagged for clarity.
 
-Risk Considerations: Public municipal documents → low privacy exposure; infinite retention aids reproducibility & lineage (mitigates [R-03](Risks-and-Mitigation#r-03-data-integrity-and-decisioning-failure)).
+Risk Considerations: Public municipal documents → low privacy exposure; infinite retention aids reproducibility & lineage (mitigates [RISK-5](Risks-(Top-5)---Mitigation---Links)).
 
 ### 4.2 Processed / Parsed Data
 Policy: **Infinite retention in BigQuery for all processed/parsed data.** No archival or deletion schedule is planned. Historical records support longitudinal analysis and reprocessing verification. Storage is considered cheap compared to the cost of re-running any processing.
@@ -59,7 +63,7 @@ Current State: Stakeholder performs manual spot checks externally. Internal Admi
 ### 5.3 Data Lineage (Resolved)
 Mandatory: End-to-end lineage is REQUIRED. Each `ParsedObject` must reference: raw document identifier, page index range (nice-to-have: per-page trace), parser version, extraction timestamp, municipality code, work-unit ID, retry attempt count, and originating error code if from a retry/DLQ.
 
-Supports: dbt metadata modeling, auditability, efficient reprocessing after parser upgrades (mitigates [R-03](Risks-and-Mitigation#r-03-data-integrity-and-decisioning-failure)) and transparency ([R-11](Risks-and-Mitigation#r-11-market-distortion)).
+Supports: dbt metadata modeling, auditability, efficient reprocessing after parser upgrades (mitigates [RISK-5](Risks-(Top-5)---Mitigation---Links)) and transparency ([RISK-4](Risks-(Top-5)---Mitigation---Links)).
 
 Enhancement (Nice-to-Have): Precise mapping from parsed entities back to original page number(s) for cheap dossier-level queries vs legacy AI semantic search.
 
@@ -79,14 +83,14 @@ Success Criterion: Eliminates manual batch reruns; ensures isolated recovery; su
 
 | ID | Decision Area | Status | Final Decision / Notes | Primary Risk(s) Mitigated |
 | :--- | :--- | :--- | :--- | :--- |
-| DMP-01 | Raw Storage Segregation | Resolved | Separate buckets per municipality | [R-11](Risks-and-Mitigation#r-11-market-distortion), [R-12](Risks-and-Mitigation#r-12-facilitation-of-speculation) |
-| DMP-02 | Multi-Tenancy Model | Resolved | No global tenant table; duplicate per municipality | [R-12](Risks-and-Mitigation#r-12-facilitation-of-speculation) |
-| DMP-03 | Raw Data Retention | Resolved | Infinite retention; discard irrelevant at ingestion | [R-06](Risks-and-Mitigation#r-06-non-compliance-with-data-privacy-pii), [R-03](Risks-and-Mitigation#r-03-data-integrity-and-decisioning-failure) |
-| DMP-04 | Processed Data Retention | Resolved | Infinite retention (partition + cluster for cost) | [R-06](Risks-and-Mitigation#r-06-non-compliance-with-data-privacy-pii), [R-03](Risks-and-Mitigation#r-03-data-integrity-and-decisioning-failure) |
-| DMP-05 | Data Quality Rules | Open (Partial) | Validation + confidence scoring spec TBD | [R-03](Risks-and-Mitigation#r-03-data-integrity-and-decisioning-failure), [R-03](Risks-and-Mitigation#r-03-data-integrity-and-decisioning-failure) |
-| DMP-06 | Data Lineage Requirement | Resolved | Mandatory full lineage + page index (nice-to-have) | [R-03](Risks-and-Mitigation#r-03-data-integrity-and-decisioning-failure), [R-03](Risks-and-Mitigation#r-03-data-integrity-and-decisioning-failure), [R-11](Risks-and-Mitigation#r-11-market-distortion) |
-| DMP-07 | Unified Presentation Schema | Open | Await stakeholder schema (Clement) | [R-11](Risks-and-Mitigation#r-11-market-distortion), [R-03](Risks-and-Mitigation#r-03-data-integrity-and-decisioning-failure) |
-| DMP-08 | Retry / DLQ Strategy | Resolved | Granular work-unit retries + DLQ real error codes | [R-03](Risks-and-Mitigation#r-03-data-integrity-and-decisioning-failure), [R-03](Risks-and-Mitigation#r-03-data-integrity-and-decisioning-failure) |
+| DMP-01 | Raw Storage Segregation | Resolved | Separate buckets per municipality | [RISK-4](Risks-(Top-5)---Mitigation---Links), [RISK-4](Risks-(Top-5)---Mitigation---Links) |
+| DMP-02 | Multi-Tenancy Model | Resolved | No global tenant table; duplicate per municipality | [RISK-4](Risks-(Top-5)---Mitigation---Links) |
+| DMP-03 | Raw Data Retention | Resolved | Infinite retention; discard irrelevant at ingestion | [RISK-3](Risks-(Top-5)---Mitigation---Links), [RISK-5](Risks-(Top-5)---Mitigation---Links) |
+| DMP-04 | Processed Data Retention | Resolved | Infinite retention (partition + cluster for cost) | [RISK-3](Risks-(Top-5)---Mitigation---Links), [RISK-5](Risks-(Top-5)---Mitigation---Links) |
+| DMP-05 | Data Quality Rules | Open (Partial) | Validation + confidence scoring spec TBD | [RISK-5](Risks-(Top-5)---Mitigation---Links), [RISK-5](Risks-(Top-5)---Mitigation---Links) |
+| DMP-06 | Data Lineage Requirement | Resolved | Mandatory full lineage + page index (nice-to-have) | [RISK-5](Risks-(Top-5)---Mitigation---Links), [RISK-5](Risks-(Top-5)---Mitigation---Links), [RISK-4](Risks-(Top-5)---Mitigation---Links) |
+| DMP-07 | Unified Presentation Schema | Open | Await stakeholder schema (Clement) | [RISK-4](Risks-(Top-5)---Mitigation---Links), [RISK-5](Risks-(Top-5)---Mitigation---Links) |
+| DMP-08 | Retry / DLQ Strategy | Resolved | Granular work-unit retries + DLQ real error codes | [RISK-5](Risks-(Top-5)---Mitigation---Links), [RISK-5](Risks-(Top-5)---Mitigation---Links) |
 
 ## 8. Outstanding Follow-Ups
 1. Formal validation rule catalog (DMP-05).
@@ -97,4 +101,18 @@ Success Criterion: Eliminates manual batch reruns; ensures isolated recovery; su
 All future modifications require stakeholder acknowledgment and versioning in the wiki. Each change references decision IDs updated.
 
 ---
-Document last updated: 2025-11-20
+
+## Authors (Team PlayLocal)
+
+Minh Huynh (@vibqetowi)
+Omar Elmasaoudi (@Omare04)
+Asif Ali Khan (@AsifAliKhan2001)
+Melissa Rahman (@mE3lissa)
+Younes Bouhaba (@Younesbhb)
+Alexander El Ghaoui (@Ghawi25)
+David Onwionoko (@d-realblank)
+Steven Zrihen (@elshito)
+Youssef Yacoub (@Pharo-14)
+Hudson Lu (@HudsonLu)
+Allaye Dicko (@allaye4)
+Adib Akkari (@adssib)

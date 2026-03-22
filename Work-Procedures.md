@@ -1,5 +1,7 @@
 # Team Work Procedures (Updated 2025-11-23)
 
+**Last updated:** 2026-03-22
+
 ## Quick Start for Developers
 
 1.  **Check your Assignments:** [here](https://github.com/TeamCappin/PlayLocal/issues?q=is%3Aissue%20state%3Aopen%20assignee%3A%40me)
@@ -54,8 +56,8 @@ git push --force-with-lease
 
 #### Compliance & Audit (Mandatory)
 To ensure we meet course requirements for traceability:
-1.  **Requirements Reference:** You must list the `REQ-ID` (from [Requirements doc](Project-Requirements)) your code addresses.
-2.  **Risk Mitigation:** You must cite the Risk ID from [Risk Ledger](Risks-and-Mitigation) and explain how you mitigated it (or why you accepted it).
+1.  **Requirements Reference:** You must list the `REQ-ID` (from [Requirements doc](Project-Requirements)) your code addresses using format `REQ-F-number` or `REQ-N-number`.
+2.  **Risk Mitigation:** You must cite the Risk ID from [Risk Ledger](Risks-(Top-5)---Mitigation---Links) using format `RISK-number` and explain how you mitigated it (or why you accepted it).
 *The PR template will enforce this. Do not delete these sections.*
 
 #### Review
@@ -74,3 +76,18 @@ To ensure we meet course requirements for traceability:
 - **2025-11-23:** Added Requirements and Risk Management procedures to ensure traceability.
 - **2025-11-10:** Merged `Git-Rules.md`.
 - **2025-09-23:** Initial version.
+
+## Authors (Team PlayLocal)
+
+Minh Huynh (@vibqetowi)
+Omar Elmasaoudi (@Omare04)
+Asif Ali Khan (@AsifAliKhan2001)
+Melissa Rahman (@mE3lissa)
+Younes Bouhaba (@Younesbhb)
+Alexander El Ghaoui (@Ghawi25)
+David Onwionoko (@d-realblank)
+Steven Zrihen (@elshito)
+Youssef Yacoub (@Pharo-14)
+Hudson Lu (@HudsonLu)
+Allaye Dicko (@allaye4)
+Adib Akkari (@adssib)

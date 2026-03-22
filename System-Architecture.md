@@ -1,16 +1,20 @@
 
 ### **System Architecture: PlayLocal Backend Services**
-**Last Updated:** 2025-12-23
+**Last Updated:** 2026-03-22
 
 Quick Links:
 - [Coding Standards](https://github.com/TeamCappin/PlayLocal/wiki/Code-Standards)
 - [Full ERD](PlayLocal-Database-ERD-%E2%80%94-Documentation)
-- [Class Diagrams (very useful for this iteration)](https://github.com/TeamCappin/PlayLocal/wiki/Class-Diagrams--And-Sequence-Diagrams--And--State-Machines-For-User-Stories)
+- [Sequence Diagrams and State Machines](Other-Diagrams)
 
 
 ## 1. Architectural Patterns
 
 The system employs a **Polyglot Persistence** model to leverage the optimal data storage technology for each distinct feature set. Core transactional features are isolated from scalable, real-time social features to ensure system integrity and performance.
+
+Scope note:
+- MVP implementation priority is the reliability loop and moderation baseline defined in [MVP-Scope-Lock](MVP-Scope-Lock).
+- Social graph and direct chat components are documented for future/stretch architecture planning and are not MVP term deliverables.
 
 *   **Relational Database (PostgreSQL):** Manages core business logic requiring strict ACID compliance, such as user identity, game state, and the reputation system.
 *   **Graph Database (Neo4j/Neptune):** Manages the social graph to provide efficient, low-latency traversal of complex user relationships (friends, mutuals).
@@ -24,20 +28,43 @@ The system employs a **Polyglot Persistence** model to leverage the optimal data
 
 ## 2. System Design
 
-### 2.1. Component Architecture
-![Component Diagram](./diagrams/img/component-diagram.png)
-
+### 2.1. High Level Domain Model
+![High-Level Domain Model](./plantuml/img/domain-model.png)
 The backend is composed of modular services communicating via a central API Gateway. Each service is responsible for its own domain and manages its own database schema.
 - **User & Game Service:** The monolithic core managing profiles, game creation/discovery, and attendance. Uses the relational DB.
 - **Reputation Service:** Handles the logic for calculating and updating Reliability and Organizer Quality Scores. Uses the relational DB with strict transaction scopes.
-- **Social Graph Service:** Manages friend connections and calculates mutuals. Uses the graph DB.
-- **Chat Service:** Manages real-time messaging for games. Uses the document DB.
+- **Social Graph Service:** Manages friend connections and calculates mutuals. Uses the graph DB. *(Future/Stretch)*
+- **Chat Service:** Manages real-time messaging for games. Uses the document DB. *(Future/Stretch)*
 
 ### 2.2. Data Architecture
 The data model is split across multiple databases to align with the polyglot persistence strategy.
 
-**Database**
-- [PlayLocal Database ERD — Documentation](PlayLocal-Database-ERD-%E2%80%94-Documentation) — Full ERD breakdown by domain, with table relationships and schema notes.
+See the [full ERD](PlayLocal-Database-ERD-%E2%80%94-Documentation) for detailed entity relationships and schema design.
+
+
+### 2.3. Domain Models (Class Diagrams)
+
+#### 2.3.1 Domain: Auth & Identity
+Covers: US 1.1, US 1.2, US 1.3, Growth A, Legal Stories.
+
+<img width="892" height="592" alt="Auth and Identity class diagram" src="https://github.com/user-attachments/assets/68ed1639-f772-4b90-bab0-02b7ad92dba0" />
+
+#### 2.3.2 Domain: Games & Participation (Core)
+Covers: Epic 2 (all), US 4.1, US 4.2.
+
+<img width="707" height="617" alt="Games and Participation class diagram" src="https://github.com/user-attachments/assets/1694dbdf-d14a-4153-b8c5-5eb28c0c2402" />
+
+#### 2.3.3 Domain: Social & Safety
+Covers: Epic 3, Epic 5, Epic 6.
+
+<img width="476" height="678" alt="Social and Safety class diagram 1" src="https://github.com/user-attachments/assets/48160943-81d1-4d7d-8925-850598d721b8" />
+
+<img width="693" height="646" alt="Social and Safety class diagram 2" src="https://github.com/user-attachments/assets/5158ffb8-ec5c-4959-8220-7c60435bc999" />
+
+#### 2.3.4 Domain: Organizer Endorsements
+Covers: US 3.3.
+
+<img width="888" height="889" alt="Organizer Endorsements class diagram" src="https://github.com/user-attachments/assets/e319c765-7825-422c-99f9-dddc490d3aa4" />
 
 
 
@@ -46,45 +73,34 @@ The data model is split across multiple databases to align with the polyglot per
 
 This section describes the most critical transactional workflow: the post-game reliability score update.
 
-### 3.1. Game Completion & Reliability Score Update Flow
-
-#### Stage 1: Game Completion Trigger
-*   A time-based scheduler (e.g., Cron job) identifies games whose `event_time` has recently passed.
-*   The system changes the game's `status` from `Scheduled` to `Pending_Attendance_Confirmation`.
-*   A task is enqueued to notify the game organizer to confirm the attendance roster.
-
-#### Stage 2: Organizer Attendance Confirmation
-*   The organizer submits the final attendance list via the API (e.g., `POST /api/v1/games/{id}/attendance`).
-*   The payload contains a list of `user_id`s and their `attended` status (e.g., `true` or `false`).
-*   The API gateway routes this request to the Reputation Service.
-
-#### Stage 3: Atomic Reliability Score Update
-*   The Reputation Service initiates a database transaction.
-*   It iterates through the submitted list. For each user marked as a no-show (`attended: false`), it calculates the score penalty.
-*   It performs an atomic `UPDATE` on the `user_profiles` table for all no-shows within the single transaction.
-*   The `game_participants` table is updated with the final attendance status for all players.
-*   The transaction is committed. If any part fails, the entire operation is rolled back, ensuring no partial updates.
+TODO
 
 ### 3.2. Sequence Diagram
-![Sequence Diagram: Reliability Score Update](./diagrams/img/sequence-diagram-reliability-update.png)
+![Sequence Diagram: Reliability Score Update](https://github.com/user-attachments/assets/7330dd80-ca53-4d10-84b9-dfb717b12f37)
 
-**Detailed Flow:**
-1.  **Scheduler:** Triggers the Game Service to update a game's status.
-2.  **Notification Service:** (TODO) Sends a prompt to the organizer.
-3.  **Organizer Client:** Submits the final attendance roster to the API Gateway.
-4.  **API Gateway:** Routes the request to the Reputation Service.
-5.  **Reputation Service:** Opens a transaction with the PostgreSQL database.
-6.  **DB Transaction:** Atomically updates `user_profiles` and `game_participants` tables.
-7.  **Commit/Rollback:** The transaction is either committed on success or rolled back on failure.
-8.  **Reputation Service:** Returns a success/failure response to the client.
 
 ## 4. Design Rationale
 
-| Decision | Linked Requirement | Justification |
-| :--- | :--- | :--- |
-| **Relational Core (PostgreSQL)** | `REQ-F-001` (Reliability Score) | Ensures transactional integrity (ACID) for the critical reputation system, preventing data corruption. |
-| **Polyglot Persistence** | `REQ-N-001` (Scalability) | Allows using specialized, highly-scalable databases (Graph, Document) for features that would otherwise bottleneck a relational system. |
-| **Dedicated Social Graph DB** | `REQ-F-005` (Social Features) | Provides high-performance traversal for complex social queries (e.g., mutual friends) that are inefficient in SQL. |
-| **Dedicated Chat Service/DB**| `REQ-F-008` (In-Game Chat) | Isolates high-volume, low-latency chat writes to prevent performance degradation of the core transactional database. |
-| **Service-Oriented Architecture**| `REQ-N-002` (Maintainability) | Decouples components, allowing teams to develop, deploy, and scale services independently. |
-| **Asynchronous Notifications** | `REQ-N-003` (Responsiveness) | Offloads slow operations (e.g., sending emails) from the main request/response cycle, improving user experience. |
+| Decision | Linked Requirement(s) | Linked Risk(s) | Scope | Justification |
+| :--- | :--- | :--- | :--- | :--- |
+| **Relational Core (PostgreSQL)** | [REQ-F-6](Project-Requirements#req-f-6), [REQ-N-5](Project-Requirements#req-n-5) | [RISK-5](Risks-(Top-5)---Mitigation---Links#risk-5) | MVP | Core attendance confirmation and reliability updates must be transactionally atomic; relational ACID guarantees prevent partial writes during commit/rollback in the reliability loop. |
+| **Polyglot Persistence** | [REQ-N-7](Project-Requirements#req-n-7) | [RISK-4](Risks-(Top-5)---Mitigation---Links#risk-4), [RISK-5](Risks-(Top-5)---Mitigation---Links#risk-5) | Future/Stretch | Separating storage by domain reduces cross-feature coupling and preserves reliability-loop stability while allowing future social/chat scale-out without reworking MVP transactional paths. |
+| **Dedicated Social Graph DB** | [REQ-F-14](Project-Requirements#req-f-14) | [RISK-4](Risks-(Top-5)---Mitigation---Links#risk-4) | Future/Stretch | Friend/mutual traversal workloads are graph-centric and can be isolated from transactional game operations to reduce architectural risk when social features enter scope. |
+| **Dedicated Chat Service/DB**| [REQ-F-15](Project-Requirements#req-f-15) | [RISK-3](Risks-(Top-5)---Mitigation---Links#risk-3), [RISK-4](Risks-(Top-5)---Mitigation---Links#risk-4) | Future/Stretch | Chat produces high write volume and moderation-sensitive content; isolating it protects core game/reliability data paths and supports independent scaling and controls. |
+| **Service-Oriented Architecture**| [REQ-N-6](Project-Requirements#req-n-6) | [RISK-4](Risks-(Top-5)---Mitigation---Links#risk-4) | MVP | Bounded services keep MVP implementation maintainable, reduce blast radius of changes, and preserve clear ownership of core reliability functionality. |
+| **Asynchronous Notifications** | [REQ-F-7](Project-Requirements#req-f-7), [REQ-N-8](Project-Requirements#req-n-8) | [RISK-1](Risks-(Top-5)---Mitigation---Links#risk-1), [RISK-5](Risks-(Top-5)---Mitigation---Links#risk-5) | MVP | Attendance prompts are non-critical side effects; async delivery prevents notification latency/failure from blocking core transactional update flows. |
+
+## Authors (Team PlayLocal)
+
+Minh Huynh (@vibqetowi)
+Omar Elmasaoudi (@Omare04)
+Asif Ali Khan (@AsifAliKhan2001)
+Melissa Rahman (@mE3lissa)
+Younes Bouhaba (@Younesbhb)
+Alexander El Ghaoui (@Ghawi25)
+David Onwionoko (@d-realblank)
+Steven Zrihen (@elshito)
+Youssef Yacoub (@Pharo-14)
+Hudson Lu (@HudsonLu)
+Allaye Dicko (@allaye4)
+Adib Akkari (@adssib)

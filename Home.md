@@ -1,5 +1,7 @@
 # Welcome to the PlayLocal Project Wiki
 
+**Last updated:** 2026-03-22
+
 Welcome to the PlayLocal project documentation hub. This wiki contains comprehensive information about our project architecture, processes, and standards.
 
 
@@ -48,9 +50,9 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 | [Release-&-Demo-Plan](https://github.com/TeamCappin/PlayLocal/wiki/Release-&-Demo-Plan) | OK |
 | [Risks-(Top-5)---Mitigation---Links](https://github.com/TeamCappin/PlayLocal/wiki/Risks-(Top-5)---Mitigation---Links) | OK |
 | [Deployment-Plan-(PlayLocal)](https://github.com/TeamCappin/PlayLocal/wiki/Deployment-Plan-(PlayLocal)) | OK |
-| [User-Consent-EULA](https://github.com/TeamCappin/PlayLocal/wiki/User-Consent-EULA) | OK |
+| [User-Consent-EULA](https://github.com/TeamCappin/PlayLocal/wiki/User-Consent-EULA) | REVIEW |
 | [Missing-Knowledge-and-Learning](https://github.com/TeamCappin/PlayLocal/wiki/Missing-Knowledge-and-Learning) | TBD |
-| [Project Requirements](https://github.com/TeamCappin/PlayLocal/wiki/Project-Requirements) | TBD |
+| [Project Requirements](https://github.com/TeamCappin/PlayLocal/wiki/Project-Requirements) | REVIEW |
 
 
 ---
@@ -62,3 +64,18 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 4. Familiarize yourself with [Work Procedures](https://github.com/TeamCappin/PlayLocal/wiki/Work-Procedures)
 
 ---
+
+## Authors (Team PlayLocal)
+
+Minh Huynh (@vibqetowi)  
+Omar Elmasaoudi (@Omare04)  
+Asif Ali Khan (@AsifAliKhan2001)  
+Melissa Rahman (@mE3lissa)  
+Younes Bouhaba (@Younesbhb)  
+Alexander El Ghaoui (@Ghawi25)  
+David Onwionoko (@d-realblank)  
+Steven Zrihen (@elshito)  
+Youssef Yacoub (@Pharo-14)  
+Hudson Lu (@HudsonLu)  
+Allaye Dicko (@allaye4)  
+Adib Akkari (@adssib)

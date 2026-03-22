@@ -1,6 +1,6 @@
 # PlayLocal — Risks (Top 5) + Mitigation + Links
 
-**Last updated:** 2025-12-24  
+**Last updated:** 2026-03-22  
 ----
 
 ## 0) Risk scoring (how we rank)
@@ -19,17 +19,18 @@ We rank risks using:
 
 ## 1) Top 5 risks (overview table)
 
-|  # | Risk                                                                              | Impact   | Likelihood | Why it matters                                                                       | Primary mitigation                                                                                                  |
+| ID | Risk                                                                              | Impact   | Likelihood | Why it matters                                                                       | Primary mitigation                                                                                                  |
 | -: | --------------------------------------------------------------------------------- | -------- | ---------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-|  1 | **Critical mass / cold-start adoption**                                           | Critical | High       | A pickup platform with no games/users feels “dead” and fails instantly               | **Invite-code gated rollout + seeded games + critical-mass metrics**                                                |
-|  2 | **User safety & real-world liability**                                            | Critical | Medium     | In-person meetups can lead to injury/harassment/disputes                             | **Code of Conduct + report/block + moderation queue + enforcement actions + audit logs**                            |
-|  3 | **Privacy/security incident (location + UGC + chat)**                             | Critical | Medium     | Leaks of personal/location/media create real harm + legal exposure                   | **Consent + retention limits + secure uploads + rate limiting + RBAC + incident register (admin-only)**             |
-|  4 | **Scope creep / not shipping substantial engineering**                            | High     | High       | Too many features → unfinished MVP → weak demos → course failure risk                | **MVP scope lock (versioned) + strict iteration “Definition of Done” + kill list**                                   |
-|  5 | **Concurrency & data integrity (overbooking / waitlist drift / race conditions)** | High     | Medium     | If joins aren’t concurrency-safe, the platform becomes unreliable and disputes spike | **DB-backed join/waitlist correctness + atomic transactions + constraints + CI concurrency regression test suite**  |
+| [RISK-1](#risk-1) | **Critical mass / cold-start adoption**                                           | Critical | High       | A pickup platform with no games/users feels “dead” and fails instantly               | **Invite-code gated rollout + seeded games + critical-mass metrics**                                                |
+| [RISK-2](#risk-2) | **User safety & real-world liability**                                            | Critical | Medium     | In-person meetups can lead to injury/harassment/disputes                             | **Code of Conduct + report/block + moderation queue + enforcement actions + audit logs**                            |
+| [RISK-3](#risk-3) | **Privacy/security incident (location + UGC + chat)**                             | Critical | Medium     | Leaks of personal/location/media create real harm + legal exposure                   | **Consent + retention limits + secure uploads + rate limiting + RBAC + incident register (admin-only)**             |
+| [RISK-4](#risk-4) | **Scope creep / not shipping substantial engineering**                            | High     | High       | Too many features → unfinished MVP → weak demos → course failure risk                | **MVP scope lock (versioned) + strict iteration “Definition of Done” + kill list**                                   |
+| [RISK-5](#risk-5) | **Concurrency & data integrity (overbooking / waitlist drift / race conditions)** | High     | Medium     | If joins aren’t concurrency-safe, the platform becomes unreliable and disputes spike | **DB-backed join/waitlist correctness + atomic transactions + constraints + CI concurrency regression test suite**  |
 
 ---
 
-## 2) Risk #1 — Critical mass / cold-start adoption (and controlled scaling)
+<a id="risk-1"></a>
+## RISK-1: Critical mass / cold-start adoption (and controlled scaling)
 
 ### What could go wrong
 - Users open the app and see **no games** (or games too far away).
@@ -73,18 +74,32 @@ We rank risks using:
 - Analytics: Critical-mass dashboard metrics (basic) — **P1**
 
 **Wiki cross-links:**
-- [Project Overview](Project-Overview)
-- [Iteration & Release Notes](Iteration-&-Release-Notes)
-- [Legal & Ethical Issues](Legal-&-Ethical-Issues)
+- [Home](Home)
+- [Release-&-Demo-Plan](Release-&-Demo-Plan)
+- [Legal-Ethical](Legal-Ethical)
 
 **PR links (add when merged):**
 - `PR: <link> Invite-code gated signup`
 - `PR: <link> Seeded games script/tool`
 - `PR: <link> Critical-mass metrics endpoint/export`
 
+**Related requirements:**
+- [REQ-F-4](Project-Requirements#req-f-4)
+- [REQ-F-7](Project-Requirements#req-f-7)
+- [REQ-F-13](Project-Requirements#req-f-13)
+- [REQ-N-8](Project-Requirements#req-n-8)
+
+**Related legal/policy:**
+- [Legal-Ethical](Legal-Ethical)
+- [User-Consent-EULA](User-Consent-EULA)
+
+**Related architecture:**
+- [System-Architecture](System-Architecture)
+
 ---
 
-## 3) Risk #2 — User safety & real-world liability (meetups)
+<a id="risk-2"></a>
+## RISK-2: User safety & real-world liability (meetups)
 
 ### What could go wrong
 - Harassment, stalking, or unsafe meetups occur.
@@ -113,18 +128,37 @@ We rank risks using:
 
 **Wiki cross-links:**
 - [Diversity & Inclusion Statement](Diversity-&-Inclusion-Statement)
-- [Legal & Ethical Issues](Legal-&-Ethical-Issues)
-- [User Consent & EULA](User-Consent-&-EULA)
-- [Code of Conduct](Code-of-Conduct)
+- [Legal-Ethical](Legal-Ethical)
+- [User-Consent-EULA](User-Consent-EULA)
+- [Work-Procedures](Work-Procedures)
+- [Diversity-Statement](Diversity-Statement)
 
 **PR links (add when merged):**
 - `PR: <link> Reporting flow`
 - `PR: <link> Moderation queue`
 - `PR: <link> Enforcement actions + audit logs`
 
+**Related requirements:**
+- [REQ-F-2](Project-Requirements#req-f-2)
+- [REQ-F-3](Project-Requirements#req-f-3)
+- [REQ-F-5](Project-Requirements#req-f-5)
+- [REQ-F-8](Project-Requirements#req-f-8)
+- [REQ-F-9](Project-Requirements#req-f-9)
+- [REQ-F-10](Project-Requirements#req-f-10)
+- [REQ-N-1](Project-Requirements#req-n-1)
+- [REQ-N-3](Project-Requirements#req-n-3)
+
+**Related legal/policy:**
+- [Legal-Ethical](Legal-Ethical)
+- [User-Consent-EULA](User-Consent-EULA)
+
+**Related architecture:**
+- [System-Architecture](System-Architecture)
+
 ---
 
-## 4) Risk #3 — Privacy/security incident (location + UGC + chat)
+<a id="risk-3"></a>
+## RISK-3: Privacy/security incident (location + UGC + chat)
 
 ### What could go wrong
 - Unauthorized access to accounts, chats, or uploads.
@@ -171,10 +205,10 @@ We rank risks using:
 - UGC: Upload attestation (rights + consent checkbox)
 
 **Wiki cross-links:**
-- [Legal & Ethical Issues](Legal-&-Ethical-Issues)
-- [User Consent & EULA](User-Consent-&-EULA)
-- [Security](Security)
-- [Testing Plan & CI](Testing-Plan-&-Continuous-Integration)
+- [Legal-Ethical](Legal-Ethical)
+- [User-Consent-EULA](User-Consent-EULA)
+- [Security-Plan](Security-Plan)
+- [QA-Testing-Plan](QA-Testing-Plan)
 
 **PR links (add when merged):**
 - `PR: <link> Location consent + preference enforcement`
@@ -182,9 +216,32 @@ We rank risks using:
 - `PR: <link> RBAC + rate limiting + secure uploads`
 - `PR: <link> Incident register`
 
+**Related requirements:**
+- [REQ-F-1](Project-Requirements#req-f-1)
+- [REQ-F-2](Project-Requirements#req-f-2)
+- [REQ-F-7](Project-Requirements#req-f-7)
+- [REQ-F-8](Project-Requirements#req-f-8)
+- [REQ-F-9](Project-Requirements#req-f-9)
+- [REQ-F-10](Project-Requirements#req-f-10)
+- [REQ-F-11](Project-Requirements#req-f-11)
+- [REQ-F-12](Project-Requirements#req-f-12)
+- [REQ-F-15](Project-Requirements#req-f-15)
+- [REQ-N-1](Project-Requirements#req-n-1)
+- [REQ-N-2](Project-Requirements#req-n-2)
+- [REQ-N-3](Project-Requirements#req-n-3)
+
+**Related legal/policy:**
+- [Legal-Ethical](Legal-Ethical)
+- [User-Consent-EULA](User-Consent-EULA)
+- [Security-Plan](Security-Plan)
+
+**Related architecture:**
+- [System-Architecture](System-Architecture)
+
 ---
 
-## 5) Risk #4 — Scope creep / not shipping substantial engineering
+<a id="risk-4"></a>
+## RISK-4: Scope creep / not shipping substantial engineering
 
 ### What could go wrong
 - Too many features (maps, weather, real-time rooms, AI recaps, highlights, ratings, ELO, tournaments) → nothing finished.
@@ -213,16 +270,32 @@ We rank risks using:
 - Process: MVP scope lock + out-of-scope list (versioned) — **P1**
 
 **Wiki cross-links:**
-- [Iteration & Release Notes](Iteration-&-Release-Notes)
-- [Architecture](Overall-Architecture-and-Class-Diagrams)
-- [Testing Plan & CI](Testing-Plan-&-Continuous-Integration)
+- [Release-&-Demo-Plan](Release-&-Demo-Plan)
+- [System-Architecture](System-Architecture)
+- [QA-Testing-Plan](QA-Testing-Plan)
 
 **PR links (add when merged):**
 - `PR: <link> Add scope lock page + PR template checkbox`
 
+**Related requirements:**
+- [REQ-F-3](Project-Requirements#req-f-3)
+- [REQ-F-13](Project-Requirements#req-f-13)
+- [REQ-F-14](Project-Requirements#req-f-14)
+- [REQ-F-15](Project-Requirements#req-f-15)
+- [REQ-N-4](Project-Requirements#req-n-4)
+- [REQ-N-6](Project-Requirements#req-n-6)
+- [REQ-N-7](Project-Requirements#req-n-7)
+
+**Related legal/policy:**
+- [MVP-Scope-Lock](MVP-Scope-Lock)
+
+**Related architecture:**
+- [System-Architecture](System-Architecture)
+
 ---
 
-## 6) Risk #5 — Concurrency & data integrity (overbooking / waitlist drift / race conditions)
+<a id="risk-5"></a>
+## RISK-5: Concurrency & data integrity (overbooking / waitlist drift / race conditions)
 
 ### What could go wrong
 - Two users join at the same time → game becomes **over capacity**.
@@ -262,12 +335,27 @@ We rank risks using:
 - Testing: CI concurrency regression suite — **P1**
 
 **Wiki cross-links:**
-- [Architecture](Overall-Architecture-and-Class-Diagrams)
-- [Testing Plan & CI](Testing-Plan-&-Continuous-Integration)
+- [System-Architecture](System-Architecture)
+- [QA-Testing-Plan](QA-Testing-Plan)
 
 **PR links (add when merged):**
 - `PR: <link> Concurrency-safe join/leave + DB constraints`
 - `PR: <link> CI concurrency regression suite`
+
+**Related requirements:**
+- [REQ-F-4](Project-Requirements#req-f-4)
+- [REQ-F-5](Project-Requirements#req-f-5)
+- [REQ-F-6](Project-Requirements#req-f-6)
+- [REQ-N-5](Project-Requirements#req-n-5)
+- [REQ-N-6](Project-Requirements#req-n-6)
+- [REQ-N-8](Project-Requirements#req-n-8)
+
+**Related legal/policy:**
+- [Security-Plan](Security-Plan)
+- [QA-Testing-Plan](QA-Testing-Plan)
+
+**Related architecture:**
+- [System-Architecture](System-Architecture)
 
 ---
 
@@ -278,7 +366,7 @@ We rank risks using:
 
 ---
 
-### A) Critical mass / cold-start (Risk #1)
+### A) Critical mass / cold-start ([RISK-1](#risk-1))
 
 #### 1) Invite-code gated signup (Closed beta) — P0
 
@@ -325,7 +413,7 @@ We rank risks using:
 
 ---
 
-### B) Concurrency & data integrity (Risk #5)
+### B) Concurrency & data integrity ([RISK-5](#risk-5))
 
 #### 4) Concurrency-safe join/leave + waitlist correctness — P0
 
@@ -358,7 +446,7 @@ We rank risks using:
 
 ---
 
-### C) Scope creep / “not shipping substantial engineering” (Risk #4)
+### C) Scope creep / “not shipping substantial engineering” ([RISK-4](#risk-4))
 
 #### 6) “MVP Scope Lock” config + README/Wiki — P1
 

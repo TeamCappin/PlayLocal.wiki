@@ -1,31 +1,35 @@
+## PlayLocal — Recommended Technology Stack and Libraries
+
+**Last updated:** 2026-03-22
+
 ## 1. Backend (Spring Boot)
 
 The backend requires support for multiple database types, transaction management, asynchronous messaging, and media storage for album photos.
 
 ### A. Data Access Layers (Polyglot Persistence)
 
-| Category | Requirement | Recommended Library | Justification |
-| :--- | :--- | :--- | :--- |
-| **Relational** | ACID compliance, User/Game data | **Spring Data JPA (Hibernate)** | Standard for Spring Boot. Provides repository abstraction and transaction management (`@Transactional`) required for the *Reputation Service*. |
-| **Graph** | Social Graph (Friends, Mutuals) | **Spring Data Neo4j** | Support for Neo4j. Allows mapping nodes/relationships to Java objects, essential for the *Social Graph Service*. |
-| **Document** | Chat Messages (High volume) | **Spring Data MongoDB** | Efficient for storing chat logs. Flexible schema allows for evolving message formats in the *Chat Service*. |
-| **Object Storage** | Album photos / media assets (binary files) | **AWS SDK v2 (S3 Client)** *(S3-compatible)* | **Do not store images in the DB.** Store photos in object storage and only persist metadata (URL/key, owner, gameId, timestamps) in PostgreSQL. Supports **presigned PUT/GET URLs** for secure direct uploads, scales well, and works with **MinIO locally** + **Cloudflare R2 in deployment**. |
-| **Migrations** | Schema Versioning | **Flyway** | Allows the Relational DB (PostgreSQL) to manage schema changes (tables, foreign keys) reliably across environments. |
+| Category | Requirement | Recommended Library | Related REQ | Related RISK | Justification |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Relational** | ACID compliance, User/Game data | **Spring Data JPA (Hibernate)** | `REQ-F-6`, `REQ-N-5` | `RISK-5` | Standard for Spring Boot. Provides repository abstraction and transaction management (`@Transactional`) required for the reliability workflow. |
+| **Graph** | Social Graph (Friends, Mutuals) | **Spring Data Neo4j** | `REQ-F-14` | `RISK-4` | Support for Neo4j. Allows mapping nodes/relationships to Java objects for future social graph features. |
+| **Document** | Chat Messages (High volume) | **Spring Data MongoDB** | `REQ-F-15` | `RISK-3`, `RISK-4` | Efficient for storing chat logs with flexible schema for future chat features. |
+| **Object Storage** | Album photos / media assets (binary files) | **AWS SDK v2 (S3 Client)** *(S3-compatible)* | `REQ-F-10`, `REQ-N-2` | `RISK-3` | **Do not store images in the DB.** Store photos in object storage and only persist metadata (URL/key, owner, gameId, timestamps) in PostgreSQL. Supports **presigned PUT/GET URLs** for secure direct uploads, scales well, and works with **MinIO locally** + **Cloudflare R2 in deployment**. |
+| **Migrations** | Schema Versioning | **Flyway** | `REQ-N-4`, `REQ-N-5` | `RISK-4`, `RISK-5` | Allows the relational DB to manage schema changes reliably across environments. |
 
 ### B. Service Communication & Architecture
 
-| Category | Requirement | Recommended Library | Justification |
-| :--- | :--- | :--- | :--- |
-| **API Gateway** | Routing, Single Entry Point | **Spring Cloud Gateway** | Built on Spring WebFlux. Native integration with Spring Boot ecosystem for routing requests to User, Game, or Chat services. |
-| **Messaging** | Async Notifications | **Spring AMQP (RabbitMQ)** | Provides abstraction for RabbitMQ. Ideal for decoupling the *Game Completion Trigger* from the *Notification Service*. |
-| **Real-time** | In-game Chat | **Spring WebSocket (STOMP)** | Provides WebSocket support with STOMP protocol, allowing for pub/sub messaging needed for chat rooms. |
+| Category | Requirement | Recommended Library | Related REQ | Related RISK | Justification |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **API Gateway** | Routing, Single Entry Point | **Spring Cloud Gateway** | `REQ-N-6` | `RISK-4` | Built on Spring WebFlux with native Spring routing for modular service boundaries. |
+| **Messaging** | Async Notifications | **Spring AMQP (RabbitMQ)** | `REQ-F-7`, `REQ-N-8` | `RISK-1`, `RISK-5` | Decouples notification dispatch from transactional flows. |
+| **Real-time** | In-game Chat | **Spring WebSocket (STOMP)** | `REQ-F-15` | `RISK-3`, `RISK-4` | Supports pub/sub chat architecture for future/stretch chat rooms. |
 
 ### C. Testing & Quality
 
-| Category | Recommended Library | Justification |
-| :--- | :--- | :--- |
-| **Integration Testing** | **Testcontainers** | **Critical for Polyglot Persistence.** Allows spinning up real Docker containers for PostgreSQL, Neo4j, and MongoDB during tests to ensure queries work against actual databases, not just mocks. |
-| **Unit Testing** | **JUnit 5 + Mockito** | Standard Java testing stack (already included in `spring-boot-starter-test`). |
+| Category | Recommended Library | Related REQ | Related RISK | Justification |
+| :--- | :--- | :--- | :--- | :--- |
+| **Integration Testing** | **Testcontainers** | `REQ-N-4`, `REQ-N-5` | `RISK-5` | **Critical for data integrity verification.** Allows spinning up real containers during tests to ensure behavior under real DB engines. |
+| **Unit Testing** | **JUnit 5 + Mockito** | `REQ-N-3` | `RISK-4`, `RISK-5` | Standard Java testing stack for fast feedback and regression protection. |
 
 ---
 
@@ -35,25 +39,25 @@ The frontend needs to handle complex state (social graph data), real-time update
 
 ### A. Core Application Logic
 
-| Category | Requirement | Recommended Library | Justification |
-| :--- | :--- | :--- | :--- |
-| **Data Fetching** | API Interaction | **TanStack Query (React Query)** | Manages server state (caching, loading states, re-fetching). Essential for keeping the UI in sync with the backend services without manual `useEffect` spaghetti. |
-| **State Management** | Client-side State | **Zustand** | Lightweight and simpler than Redux. Good for managing global client state like "Current User Session" or "Active Chat Room" without boilerplate. |
-| **Forms** | User Input | **React Hook Form + Zod** | Performant form validation. Zod allows defining schemas that can be shared or synced with backend DTOs. |
+| Category | Requirement | Recommended Library | Related REQ | Related RISK | Justification |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Data Fetching** | API Interaction | **TanStack Query (React Query)** | `REQ-F-4`, `REQ-F-5` | `RISK-1`, `RISK-5` | Manages server state (caching, loading states, re-fetching) and supports consistent UI behavior. |
+| **State Management** | Client-side State | **Zustand** | `REQ-F-2`, `REQ-F-12` | `RISK-3` | Lightweight global state management for session and preference data. |
+| **Forms** | User Input | **React Hook Form + Zod** | `REQ-F-1`, `REQ-F-3` | `RISK-3`, `RISK-4` | Performant form validation with schema-backed constraints. |
 
 ### B. UI & UX
 
-| Category | Requirement | Recommended Library | Justification |
-| :--- | :--- | :--- | :--- |
-| **Component Library** | UI Consistency | **shadcn/ui** | Built on top of Tailwind CSS (which is already installed). Provides accessible, customizable components that copy directly into the project, avoiding "fighting the framework." |
-| **Icons** | Visuals | **Lucide React** | Clean, consistent icon set that pairs well with shadcn/ui. |
-| **Dates** | Scheduling Games | **date-fns** | Lightweight date manipulation library. Essential for formatting game times and countdowns. |
+| Category | Requirement | Recommended Library | Related REQ | Related RISK | Justification |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Component Library** | UI Consistency | **shadcn/ui** | `REQ-N-3` | `RISK-4` | Accessible component baseline that reduces implementation overhead and improves consistency. |
+| **Icons** | Visuals | **Lucide React** | `REQ-N-3` | `RISK-4` | Clean and consistent iconography for usability with low maintenance cost. |
+| **Dates** | Scheduling Games | **date-fns** | `REQ-F-3`, `REQ-F-4` | `RISK-5` | Lightweight date manipulation for game-time formatting and validation. |
 
 ### C. Real-time Client
 
-| Category | Requirement | Recommended Library | Justification |
-| :--- | :--- | :--- | :--- |
-| **WebSocket Client** | Chat Connection | **@stomp/stompjs** | The standard JavaScript client for connecting to Spring Boot's STOMP-over-WebSocket endpoints. |
+| Category | Requirement | Recommended Library | Related REQ | Related RISK | Justification |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **WebSocket Client** | Chat Connection | **@stomp/stompjs** | `REQ-F-15` | `RISK-3`, `RISK-4` | Standard JavaScript client for STOMP-over-WebSocket endpoints in future/stretch chat delivery. |
 
 ---
 
@@ -77,4 +81,19 @@ This ensures everyone (`mvn spring-boot:run`) connects to the same infrastructur
   - **Local:** MinIO
   - **Prod:** Cloudflare R2
 - This minimizes environment-specific code and keeps the upload flow consistent (backend issues presigned URLs → frontend uploads directly → backend stores metadata).
+
+## Authors (Team PlayLocal)
+
+Minh Huynh (@vibqetowi)
+Omar Elmasaoudi (@Omare04)
+Asif Ali Khan (@AsifAliKhan2001)
+Melissa Rahman (@mE3lissa)
+Younes Bouhaba (@Younesbhb)
+Alexander El Ghaoui (@Ghawi25)
+David Onwionoko (@d-realblank)
+Steven Zrihen (@elshito)
+Youssef Yacoub (@Pharo-14)
+Hudson Lu (@HudsonLu)
+Allaye Dicko (@allaye4)
+Adib Akkari (@adssib)
 
