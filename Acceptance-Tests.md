@@ -345,7 +345,11 @@ https://github.com/user-attachments/assets/77507316-47d7-45b4-998a-cddb7234b369
 
 ### US 8.1 — Assistant Chat UI + Basic AI Integration
 - Issue: [#210](https://github.com/TeamCappin/PlayLocal/issues/210)
-- Demo video: _(add later)_
+- Demo video: 
+
+https://github.com/user-attachments/assets/4bd05b42-5c03-485a-b75a-ba7fe9280f38
+
+
 
 ### US 8.2 — AI Assistant Knowledge Grounding + User-Aware Answers
 - Issue: [#211](https://github.com/TeamCappin/PlayLocal/issues/211)
