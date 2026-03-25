@@ -366,7 +366,10 @@ https://github.com/user-attachments/assets/4bd05b42-5c03-485a-b75a-ba7fe9280f38
 
 ### US 9.2 — Frontend Mobile Responsive Implementation
 - Issue: [#208](https://github.com/TeamCappin/PlayLocal/issues/208)
-- Demo video: _(add later)_
+- Demo video issue [#304](https://github.com/TeamCappin/PlayLocal/issues/304) [#309](https://github.com/TeamCappin/PlayLocal/issues/208): 
+
+https://github.com/user-attachments/assets/57ef3d28-d09a-4035-aba3-e7e0df3b192e
+
 
 ---
 
