@@ -106,13 +106,7 @@
 
 14) Organizer Quality + Verification
 
-<a href="https://github.com/user-attachments/assets/ce6ef994-6259-4949-8bfe-af765c554b4d">
-  <img width="900" alt="Untitled diagram-2026-01-05-062021"
-       src="https://github.com/user-attachments/assets/ce6ef994-6259-4949-8bfe-af765c554b4d" />
-</a>
-
-
-
+![Organizer Domain](../PlayLocal.wiki/plantuml/img/erd_001.png)
 
 
 

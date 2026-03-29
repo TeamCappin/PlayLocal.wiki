@@ -31,7 +31,7 @@ You agree not to use the Service to:
 3.5. Transmit or upload material that infringes upon the intellectual property or privacy rights of any third party.
 
 ### 4. DISCRETIONARY ENFORCEMENT AND ACCOUNT ADMINISTRATION
-4.1. **No Obligation to Monitor or Act:** While we may provide features to report content or users, our decision to utilize any moderation tool or address any user report is strictly at our sole and absolute discretion.
+4.1. **No Obligation to Monitor or Act:** While we may provide features to report content or users, our decision to utilize any moderation tool or address any user report is strictly at our sole and absolute discretion in compliance with mandatory law.
 4.2. **Right to Terminate:** We reserve the right to modify, suspend, or terminate the Service, or your specific access to it, at any time, for any reason, with or without notice.
 4.3. **Finality of Decisions:** All our administrative and moderation decisions are final and not subject to appeal or review.
 

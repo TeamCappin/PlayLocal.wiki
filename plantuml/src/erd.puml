@@ -100,6 +100,69 @@ games .. community_filter_type
 
 @enduml
 
+=============================================
+@startuml
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 10
+title Organizer Relationship Model (2026-03-29)
+
+' --- Entities ---
+entity "user" as user {
+  * user_id: UUID <<PK>>
+  --
+  username: VARCHAR
+  email: VARCHAR
+}
+
+entity "organizer" as organizer {
+  * organizer_id: UUID <<PK>>
+  --
+  user_id: UUID <<FK>>
+  status: ENUM('NONE','PROVISIONAL','FULL')
+  onboarding_completed_at: TIMESTAMP
+  organizer_addendum_accepted_at: TIMESTAMP
+  phone_verified: BOOLEAN
+  profile_picture_verified: BOOLEAN
+  provisional_games_completed: INT
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "organizer_verification" as organizer_verification {
+  * organizer_verification_id: UUID <<PK>>
+  --
+  organizer_id: UUID <<FK>>
+  id_verification_status: ENUM
+  id_verification_verified_at: TIMESTAMP
+  id_verification_notes: TEXT
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+entity "organizer_quality_score" as oqs {
+  * organizer_id: UUID <<PK, FK>>
+  --
+  oqs_score: FLOAT
+  game_completion_rate: FLOAT
+  repeat_player_rate: FLOAT
+  total_games_hosted: INT
+  completed_games: INT
+  cancelled_games: INT
+  total_unique_players: INT
+  repeat_players: INT
+  last_calculated_at: TIMESTAMP
+  created_at: TIMESTAMP
+  updated_at: TIMESTAMP
+}
+
+' --- Relationships ---
+user ||--|| organizer : "is (1:0)"
+organizer ||--|| organizer_verification : "has (1:1)"
+organizer ||--|| oqs : "has quality score (1:1)"
+
+@enduml
+
 
 
 ============================================
