@@ -1,0 +1,55 @@
+@startuml
+title US-6.2.2 Organizer Provisional to Full Status Tracking 
+
+actor "Organizer User" as Organizer
+control "GameController" as GameController
+control "GameService" as GameService
+entity "OrganizerRepository" as OrganizerRepository
+database "GameRepository" as GameRepository
+database "GameParticipationRepository" as GameParticipationRepository
+control "PlayerHistoryService" as PlayerHistoryService
+
+== Game Completion and Promotion Evaluation ==
+
+alt Organizer.status == FULL
+    GameService -> GameRepository: save(Game status=COMPLETED)
+    GameRepository --> GameService: Game(COMPLETED)
+    GameService --> GameController: GameResponse
+    GameController --> Organizer: 200 OK
+else Organizer.status == PROVISIONAL
+
+Organizer -> GameController: POST /api/v1/games/{gameId}/complete
+GameController -> GameService: completeGame(gameId, userId)
+GameService -> GameRepository: findById(gameId)
+GameRepository --> GameService: Game
+
+GameService -> PlayerHistoryService: getNonFirstTimePlayers(gameId, organizerUserId)
+PlayerHistoryService -> GameParticipationRepository: getConfirmedAttendees(gameId)
+PlayerHistoryService -> GameParticipationRepository: getAttendanceHistoryForPlayers(players)
+PlayerHistoryService --> GameService: List<Player> (attended other games, not by this organizer)
+
+alt eligiblePlayers.size >= 2
+    GameService -> OrganizerRepository: findByUser_UserId(game.createdBy.userId)
+    OrganizerRepository --> GameService: Organizer
+
+    GameService -> GameService: organizer.provisionalGamesCompleted += 1
+
+    alt organizer.provisionalGamesCompleted >= 2
+        GameService -> GameService: organizer.status = FULL
+        GameService -> OrganizerRepository: save(Organizer)
+        OrganizerRepository --> GameService: Organizer(updated)
+    else
+        GameService -> OrganizerRepository: save(Organizer)
+        OrganizerRepository --> GameService: Organizer(updated)
+    end
+end
+
+GameService -> GameRepository: save(Game status=COMPLETED)
+GameRepository --> GameService: Game(COMPLETED)
+
+GameService --> GameController: GameResponse (include organizer status & provisionalGamesCompleted)
+GameController --> Organizer: 200 OK (with updated status & count)
+
+end
+
+@enduml

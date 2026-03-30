@@ -84,3 +84,9 @@ Covers: US 2.5
 
 #### Legal C: Soft Delete Account
 <img width="610" height="297" alt="Legal C soft delete sequence diagram" src="https://github.com/user-attachments/assets/f382c2bc-7208-4794-8637-9584b84f104b" />
+
+
+### 2.7 Organiser Verification Flow 
+
+#### US 6.2.2 Organiser Provisional to Full Status Tracking
+![Organiser Provisional to Full Status Tracking](./plantuml/img/sequence-diagram.png)
