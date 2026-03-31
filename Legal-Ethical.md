@@ -3,15 +3,18 @@
 **Last updated:** 2026-03-22  
 ---
 
+> Note: authoritative legal agreements (Terms of Service, Privacy Policy, Organizer Agreement) are locked and remain the definitive legal stance for PlayLocal. Those agreements state PlayLocal is an academic, non-commercial student project and include explicit disclaimers and limits of liability. This page provides operational and ethical guidance for the team and community and is not intended to contradict the locked legal agreements; it is intended to be practical and aspirational rather than creating new legal obligations.
+
+
 ## 1) Executive summary (what could go wrong + how we prevent it)
 
 PlayLocal is a location-based platform for organizing local pickup sports and events. Because it involves **real-world meetups**, **location features**, **email notifications**, and **user-generated content (UGC)**, our highest-risk legal/ethical areas are:
 
 - **Safety & liability:** in-person meetups can lead to injury, unsafe interactions, and disputes.
-- **Privacy & consent:** location and account data must be collected/used with meaningful user consent and clear purpose.
+- **Privacy & consent:** location and account data should be handled with meaningful user consent and clear purpose.
 - **Security:** unauthorized access to accounts, chats, and uploads can cause real harm.
-- **Harassment/discrimination:** the platform must not enable targeting or exclusion; we must support reporting and consistent moderation.
-- **Email compliance:** notification emails must respect user preferences and unsubscribe requirements.
+- **Harassment/discrimination:** the platform should not enable targeting or exclusion; we should provide reporting channels and reasonable moderation guidance.
+- **Email compliance:** notification emails should respect user preferences and unsubscribe requirements where applicable.
 - **IP & copyright:** we need a clear repository license and controls to reduce non-consensual or infringing media uploads.
 - **Environmental & economic impacts:** storage/compute footprint and any disruption to existing coordination practices.
 
@@ -79,7 +82,7 @@ We treat safety as a product requirement:
 ### 4.1 Baseline principles
 PlayLocal is intended to be welcoming across protected grounds (e.g., race, religion, sex, gender identity/expression, disability, language, etc.). Discriminatory harassment is unacceptable.
 
-### 4.2 Platform rules we will enforce
+### 4.2 Platform rules we aim to enforce (operational intent)
 - No discriminatory or exclusionary event descriptions based on protected grounds.
 - No harassment/hate speech in chat, profiles, comments, media captions, or feedback.
 - No retaliation against reporters.
@@ -114,16 +117,16 @@ We aim to minimize personal data and avoid collecting sensitive identity traits.
 - game room chat messages, organizer announcements
 
 **UGC uploads**
-- photos/videos and minimal metadata required to attach them to a game context
+- photos/videos and the minimal metadata typically needed to attach them to a game context
 
 **Operational & security**
 - moderation/audit logs
 - incident register entries (see below)
 
-### 5.2 Consent: location usage must be meaningful (engineering-backed)
-We will provide an in-app explanation before using location features and store user preferences, so consent is not a hidden assumption.
+### 5.2 Consent: location usage should be meaningful (engineering-backed)
+We aim to provide an in-app explanation before using location features and store user preferences, so consent is not a hidden assumption.
 
-**Committed engineering control (story):**
+**Aspirational engineering control (goal; non-contractual):**
 - **Consent: Location permission disclosure + preference storage**
   - explain location use before enabling location features,
   - allow a discovery radius / approximate-only mode (if applicable),
@@ -133,7 +136,7 @@ We will provide an in-app explanation before using location features and store u
 ### 5.3 Account deactivation & PII minimization (engineering-backed)
 Ethically, users must be able to leave the platform without their account continuing to expose them.
 
-**Committed engineering control (story):**
+**Aspirational engineering control (goal; non-contractual):**
 - **Privacy: Account deactivation (soft delete) + PII minimization**
   - provide a deactivate endpoint,
   - block deactivated users from login and interactions,
@@ -144,7 +147,7 @@ Ethically, users must be able to leave the platform without their account contin
 ### 5.4 Retention limits and scheduled deletion (engineering-backed)
 We limit retention to reduce privacy risk, storage cost, and environmental footprint.
 
-**Committed engineering control (story):**
+**Aspirational engineering control (goal; non-contractual):**
 - **Retention: Scheduled purge job for expired media/chat/logs**
   - configurable retention durations (env/config),
   - scheduled job deletes or archives eligible records,
@@ -154,9 +157,9 @@ We limit retention to reduce privacy risk, storage cost, and environmental footp
 > Exact retention windows will be defined in the future **User Consent & EULA** page and implemented via configuration.
 
 ### 5.5 Confidentiality incident handling (engineering-backed)
-Privacy/security incidents can happen even with good controls. We will track incidents consistently.
+Privacy/security incidents can happen even with good controls. We aim to track incidents consistently.
 
-**Committed engineering control (story):**
+**Aspirational engineering control (goal; non-contractual):**
 - **Security/Privacy: Confidentiality incident register (admin-only)**
   - incident entity/table exists (date, description, affected systems, severity, actions taken),
   - admin-only UI/API to create/update incidents,
@@ -173,9 +176,9 @@ Privacy/security incidents can happen even with good controls. We will track inc
 **Ethical duty:** secure the system proportional to the sensitivity of the data and real-world risk.
 
 ### 6.1 Role-based access control (engineering-backed)
-Moderation/admin capabilities must be protected.
+Moderation/admin capabilities should be appropriately protected.
 
-**Committed engineering control (story):**
+**Aspirational engineering control (goal; non-contractual):**
 - **Security: Role-based access control for moderator/admin endpoints**
   - roles defined (user/moderator/admin),
   - privileged endpoints require correct role,
@@ -185,7 +188,7 @@ Moderation/admin capabilities must be protected.
 ### 6.2 Rate limiting (engineering-backed)
 We reduce abuse risk (brute force, report spam, chat spam).
 
-**Committed engineering control (story):**
+**Aspirational engineering control (goal; non-contractual):**
 - **Security: Rate limiting on abuse-prone endpoints**
   - rate limits for login attempts, reporting, chat posting (thresholds configurable),
   - clear error response when limited,
@@ -194,7 +197,7 @@ We reduce abuse risk (brute force, report spam, chat spam).
 ### 6.3 Secure file upload validation (engineering-backed)
 Uploads are high-risk surfaces.
 
-**Committed engineering control (story):**
+**Aspirational engineering control (goal; non-contractual):**
 - **Security: Secure file upload validation (type/size)**
   - enforce max file size and allowed MIME types/extensions,
   - reject mismatched MIME/header files,
@@ -213,9 +216,9 @@ PlayLocal may send:
 - optional operational emails (game reminders, updates) based on user preferences.
 
 ### 7.1 Preferences and consent capture (engineering-backed)
-Users must control what they receive.
+Users should be able to control what they receive.
 
-**Committed engineering control (story):**
+**Aspirational engineering control (goal; non-contractual):**
 - **Email: Notification preferences and consent capture**
   - preference center exists (at least reminders on/off),
   - preferences stored and enforced (no reminder emails when off),
@@ -223,9 +226,9 @@ Users must control what they receive.
   - audit record of preference changes exists (timestamp).
 
 ### 7.2 Unsubscribe mechanism (engineering-backed)
-Users must be able to stop non-essential emails.
+Users should be able to stop non-essential emails.
 
-**Committed engineering control (story):**
+**Aspirational engineering control (goal; non-contractual):**
 - **Email: Unsubscribe mechanism for optional emails**
   - unsubscribe link included in optional emails,
   - clicking unsubscribe updates preferences immediately,
@@ -251,7 +254,7 @@ PlayLocal may integrate with third-party services (e.g., Maps/Directions, email 
 - secure keys/secrets (never in the repo),
 - document third-party processors and data flows (expanded later in User Consent & EULA).
 
-> We will keep third-party compliance documented as we finalize providers and implementation details.
+> We aim to keep third-party compliance documented as we finalize providers and implementation details.
 
 ---
 
@@ -268,24 +271,24 @@ A clear license sets expectations around IP ownership and liability.
   - README references the license,
   - (optional) copyright header policy.
 
-### 9.2 Upload attestation: reduce accidental harm (engineering-backed)
-Users must be reminded not to upload infringing or non-consensual content.
+-### 9.2 Upload attestation: reduce accidental harm (engineering-backed)
+Users should be reminded not to upload infringing or non-consensual content.
 
-**Committed engineering control (story):**
+**Aspirational engineering control (goal; non-contractual):**
 - **UGC: Upload attestation (rights + consent checkbox)**
   - before upload (or first time), user sees short attestation checkbox,
   - upload blocked unless acknowledged (or recorded once per user),
   - acceptance is logged.
 
 ### 9.3 Handling harmful/infringing content
-We will support reporting and moderation-based takedown decisions via our safety/moderation workflow (tracked in the DEI/Safety backlog).
+We aim to support reporting and moderation-based takedown decisions via our safety/moderation workflow (tracked in the DEI/Safety backlog).
 
 ---
 
 ## 10) Research ethics (MVP user testing)
 
 When we conduct interviews, surveys, or usability testing:
-- we will obtain informed consent,
+- we aim to obtain informed consent,
 - collect only necessary data,
 - avoid collecting sensitive personal attributes unless strictly needed (and only with clear consent),
 - anonymize notes where feasible,

@@ -4,6 +4,8 @@
 
 > **Purpose:** PlayLocal exists to help people connect through sports. That only works if the platform is **safe, accessible, and welcoming** for users across different identities, backgrounds, languages, abilities, and skill levels.
 
+> **Legal stance (locked):** The definitive legal agreements (Terms of Service, Privacy Policy, and Organizer Agreement) are locked and represent the project's official legal position. Those documents make clear PlayLocal is an academic, non-commercial project and include strong disclaimers and limits of liability. This DEI statement describes our operational and ethical commitments in support of inclusion; it is aspirational and is not intended to contradict the locked legal agreements.
+
 ---
 
 ## 1) Our DEI commitment 
@@ -14,10 +16,10 @@
 * Design the product to reduce exclusion caused by **harassment, inaccessible UI, unclear rules/expectations, and “gatekeeping” culture**.
 * Maintain an enforceable **Code of Conduct**, plus reporting, blocking, and moderation workflows so users can participate without fear of discrimination or harassment.
 
-### What we will not do
+### What we do not plan to do (policy intent)
 
-* We will not require users to disclose sensitive identity traits to use PlayLocal.
-* We will not use protected characteristics (e.g., race, religion, gender identity) as factors for matchmaking, team creation, discovery visibility, or any rating/reputation features.
+* We do not plan to require users to disclose sensitive identity traits to use PlayLocal.
+* We do not plan to use protected characteristics (e.g., race, religion, gender identity) as factors for matchmaking, team creation, discovery visibility, or any rating/reputation features.
 
 ---
 
@@ -56,9 +58,10 @@ Organizers can tag games with:
 * **Skill band** (e.g., “New / Intermediate / Advanced”)
 * **Roles/positions needed** (so newcomers aren’t blamed for role confusion)
 
+
 ### Discovery avoids “elite-only by default”
 
-Game discovery will highlight:
+Game discovery should highlight:
 
 * Beginner-friendly games
 * Games with clear expectations and respectful rules
@@ -66,7 +69,7 @@ Game discovery will highlight:
 
 ### Team formation supports inclusion (without identity-based filtering)
 
-If team balancing or organizer-assigned teams are used, we will keep participation inclusive by:
+If team balancing or organizer-assigned teams are used, we aim to keep participation inclusive by:
 
 * Relying on **sports-relevant inputs** (roles/positions, self-rated skill bands, game constraints) and **not** on protected attributes.
 * Ensuring users can still find appropriate games through clear tags and filters (beginner-friendly, casual/competitive, intensity/contact level).
@@ -75,7 +78,7 @@ If team balancing or organizer-assigned teams are used, we will keep participati
 
 ## 4) Accessibility: our minimum standard is “usable by everyone”
 
-PlayLocal is a web-first experience and will be designed around recognized accessibility standards. WCAG 2.2 is the W3C web accessibility standard. ([W3C WCAG 2.2][2])
+PlayLocal is a web-first experience and aims to be designed around recognized accessibility standards. WCAG 2.2 is the W3C web accessibility standard. ([W3C WCAG 2.2][2])
 
 ### Our target
 
@@ -105,7 +108,7 @@ PlayLocal is a web-first experience and will be designed around recognized acces
 
 ### Accessibility for maps and location
 
-Maps can be a barrier if the user cannot rely on visuals. We will ensure location features also work with:
+Maps can be a barrier if the user cannot rely on visuals. We aim to ensure location features also work with:
 
 * A readable text address/description
 * A non-map list view of nearby games
@@ -117,15 +120,15 @@ Maps can be a barrier if the user cannot rely on visuals. We will ensure locatio
 
 ### Language inclusion
 
-Montréal is multilingual. We will:
+Montréal is multilingual. We aim to:
 
 * Keep UI copy **simple and translatable**
 * Avoid slang in critical flows (safety, reporting, consent, privacy)
-* Plan for **English/French** UI support as the product matures (even if MVP starts in English, we will structure the UI for clean localization later)
+* Plan for **English/French** UI support as the product matures (even if MVP starts in English, we aim to structure the UI for clean localization later)
 
 ### Cultural inclusion
 
-Sports culture differs widely. We will design for respectful norms by:
+Sports culture differs widely. We aim to design for respectful norms by:
 
 * Encouraging organizers to describe expectations clearly (competitive intensity, contact level, equipment rules).
 * Providing tools for communities to host safer spaces (invite-only events, approval gates, participant-only chats).
@@ -136,7 +139,7 @@ Sports culture differs widely. We will design for respectful norms by:
 
 The biggest barrier to inclusion in meetup platforms is **fear of harassment or unsafe situations**. Our inclusion plan depends on enforcing safety.
 
-### Required platform features
+### Suggested platform features
 
 * **Block:** instantly prevent contact/visibility between users (as defined by product design).
 * **Report:** quick reporting flows from chat, profiles, games, and media.
@@ -151,7 +154,7 @@ The biggest barrier to inclusion in meetup platforms is **fear of harassment or 
 ### Systemic discrimination awareness
 
 Discrimination can occur even without intent; organizations can create biased outcomes through policies and design choices. ([CDPDJ][4])
-We will treat DEI as a **product quality issue** (not just a policy statement), and we will improve flows that lead to exclusion.
+We treat DEI as a **product quality issue** (not just a policy statement), and we aim to improve flows that lead to exclusion.
 
 ---
 
@@ -165,13 +168,13 @@ Feedback features can improve quality but also enable exclusion (e.g., unfair ra
 * “No-show” or reliability flags may disproportionately affect people with unstable schedules or transit barriers.
 * Public reputation systems can create shame and discourage participation.
 
-### Controls we will implement
+### Controls we aim to implement (operational goals)
 
 * **Context-only feedback:** ratings/comments are tied to a specific game context (not general public reviews).
 * **Anti-pile-on rules:** rate limiting and one-rating-per-game constraints.
 * **Abuse reporting** on ratings/comments with moderation action.
 * **No public shaming:** avoid displaying harsh reputation labels publicly; focus on private signals and organizer tools.
-* **Transparency for reliability signals:** if we compute reliability signals, we will show users what inputs contributed (e.g., confirmed → checked-in → attended vs late-cancel/no-show).
+* **Transparency for reliability signals:** if we compute reliability signals, we aim to show users what inputs contributed (e.g., confirmed → checked-in → attended vs late-cancel/no-show).
 
 ---
 
@@ -189,7 +192,7 @@ Not all users want (or can) participate in the same physical intensity.
 
 ## 9) Measurement, feedback loops, and continuous improvement
 
-Because we avoid collecting sensitive identity fields inside the product, we will evaluate inclusion using:
+Because we avoid collecting sensitive identity fields inside the product, we aim to evaluate inclusion using (aspirational):
 
 * **User experience signals** (drop-off after joining first game, repeat participation, churn after negative experiences)
 * **Safety signals** (report volume, repeat offenders, time-to-action on reports)
