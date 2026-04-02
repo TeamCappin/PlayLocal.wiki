@@ -8,7 +8,25 @@ Quick Links:
 - [Sequence Diagrams and State Machines](Other-Diagrams)
 
 
-## 1. Architectural Patterns
+## 1. Architectural Diagram & Patterns
+
+<img width="892" height="772" alt="image" src="https://github.com/user-attachments/assets/01d46299-a521-4d62-a0f3-5ffb76bece0f" />
+
+* PlayLocal is our full-stack web platform with a Next.js frontend and a Spring Boot backend.
+* Users interact with us through the browser, and our frontend handles the main product surfaces: authentication, game discovery, game rooms, profiles, settings, notifications, and the assistant UI.
+* Our frontend talks to our backend primarily through REST under `/api/v1/**`.
+* Real-time chat is separated from REST and goes through our WebSocket/STOMP endpoint at `/ws`.
+* On the backend, we group responsibilities into clear subsystems: identity and access, game lifecycle, social and engagement, trust and safety, and assistant and knowledge.
+* Our scheduler is important because it automates background platform behavior such as game completion, reminders, and notification processing.
+* We store core application data in Neon PostgreSQL.
+* We store media such as uploaded photos separately in Cloudflare R2, which is S3-compatible object storage.
+* We use external services to support specific capabilities rather than core business logic.
+* We use Google Maps to support discovery and location-based browsing.
+* We use Google reCAPTCHA to protect authentication-related flows.
+* We use Brevo for transactional email such as welcome emails, MFA codes, password reset flows, and notification emails.
+* Our assistant is partly internal and partly external: we control the knowledge base and scoped user-data tools, while an external AI model service generates assistant responses.
+* In deployment terms, we run the frontend on Netlify and the backend on Render.
+* In local development, we reproduce the same architecture with Docker using local Postgres and MinIO.
 
 The system employs a **Polyglot Persistence** model to leverage the optimal data storage technology for each distinct feature set. Core transactional features are isolated from scalable, real-time social features to ensure system integrity and performance.
 
@@ -30,6 +48,50 @@ Scope note:
 
 ### 2.1. High Level Domain Model
 ![High-Level Domain Model](./plantuml/img/domain-model.png)
+
+
+<img width="892" height="390" alt="image" src="https://github.com/user-attachments/assets/0e4ca76d-c86a-4275-80c2-1b4d91f2892f" />
+<img width="892" height="390" alt="image" src="https://github.com/user-attachments/assets/0ce9cda7-1b64-4a02-870c-9f3690acaea7" />
+
+2. Domain Model 2A: Core Domain Model
+
+* At the center of our product is the relationship between `User` and `Game`.
+* A `User` can create a `Game`, which makes game hosting a first-class concept in our platform.
+* Every `Game` is structured by a `Sport`, a `Location`, and a `GameVisibility`, which together define what the game is, where it happens, and who can discover it.
+* `GameParticipation` is one of the most important entities in our system because it connects users to games operationally.
+* `GameParticipation` does more than just link records: it carries role, join outcome, waitlist state, and attendance state.
+* That means our roster logic, organizer logic, and attendance logic all depend on this entity.
+* On the identity side, `UserPrivacySettings` controls what profile data is visible and searchable.
+* `UserRole` and `Role` support authorization and system-level permissions.
+* `Friendship` models social connection between users.
+* `Block` models safety and user-level protection between users.
+* `GameTagAssignment` connects tags to games, so tags help us describe community fit or special requirements.
+* `GameTagConfirmation` captures cases where a joining user must explicitly confirm a restricted tag before participating.
+* Our engagement features also orbit around the game.
+* `Notification` is user-facing, but many notifications are triggered by events related to games or social activity.
+* Each `Game` owns a `ChatRoom`, and that room contains `ChatMessage` records.
+* Each `Game` can also have `MediaAsset` records, which represent shared photos and game memories.
+* The big message in this diagram is that PlayLocal is not just CRUD around users and games; it is a coordinated participation system built around trust, joining, attendance, and in-game engagement.
+
+3. Domain Model 2B: Trust And Moderation Model
+
+* In this view, we isolate the trust layer so we can explain how PlayLocal builds safety and reliability on top of the core game model.
+* `ScoreHistory` explains changes to a player’s reliability score over time.
+* It can be tied to a specific `Game`, which makes the score explainable rather than opaque.
+* `OrganizerQualityScore` is separate from player reliability because hosting quality is a different signal from attendance reliability.
+* `OrganizerScoreHistory` provides the audit trail for how an organizer’s quality changes over time.
+* `Endorsement` captures positive trust signals between users in the context of a game.
+* It matters that endorsements are tied to actual shared play, not random profile activity.
+* `PlayerRating` adds a more explicit evaluation mechanism from one user to another after a game.
+* This supports skill and experience feedback grounded in participation.
+* `Report` is the moderation anchor of the model.
+* A report always has a reporting user, and it may reference another user, a game, or an endorsement depending on what is being flagged.
+* A report can also be handled by a moderator, which closes the moderation loop.
+* Together, these entities show that trust in PlayLocal is multi-layered.
+* We do not rely on just one metric; we combine reliability history, organizer quality, endorsements, ratings, and moderation reports.
+* The key takeaway here is that trust and safety are designed as core product mechanics, not as an afterthought added around the edges.
+
+
 The backend is composed of modular services communicating via a central API Gateway. Each service is responsible for its own domain and manages its own database schema.
 - **User & Game Service:** The monolithic core managing profiles, game creation/discovery, and attendance. Uses the relational DB.
 - **Reputation Service:** Handles the logic for calculating and updating Reliability and Organizer Quality Scores. Uses the relational DB with strict transaction scopes.
@@ -43,7 +105,6 @@ See the [full ERD](PlayLocal-Database-ERD-%E2%80%94-Documentation) for detailed 
 
 
 ### 2.3. Domain Models (Class Diagrams)
-
 #### 2.3.1 Domain: Auth & Identity
 Covers: US 1.1, US 1.2, US 1.3, Growth A, Legal Stories.
 
