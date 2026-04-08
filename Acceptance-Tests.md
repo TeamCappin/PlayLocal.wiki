@@ -269,7 +269,11 @@ https://github.com/user-attachments/assets/7f65b485-d511-410a-ad91-124fd71aaf06
 
 ### US 7.4 — Calendar: Enhanced Calendar + Upcoming Panel + Conflict Detection
 - Issue: [#157](https://github.com/TeamCappin/PlayLocal/issues/157)
-- Demo video: _(add later)_
+- Demo video: 
+
+https://github.com/user-attachments/assets/c1c19bea-f61d-4c7f-8e2a-a15cc00848c1
+
+
 
 ### US 7.5 — Match History with Filters + Sort
 - Issue: [#158](https://github.com/TeamCappin/PlayLocal/issues/158)
