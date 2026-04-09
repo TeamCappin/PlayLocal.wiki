@@ -39,6 +39,8 @@ https://sonarcloud.io/summary/new_code?id=TeamCappin_PlayLocal
 
 # Release 3
 
+<img width="712" height="619" alt="image" src="https://github.com/user-attachments/assets/02d1d4aa-604a-4612-9e78-ecfd46f24ea5" />
+
 ## 3.1 Unit Testing
 
 Release 3 expands unit testing coverage to include newly implemented features such as:
@@ -54,8 +56,6 @@ Tests follow the **AAA pattern (Arrange, Act, Assert)** and focus on:
 - Controller validation and request handling
 - Edge cases and error handling
 
-_(Add screenshots if needed)_
-
 ---
 
 ## 3.2 Test Code Coverage
@@ -68,8 +68,6 @@ Improvements in Release 3 include:
 - Increased coverage on authentication and security-related modules  
 - Better branch coverage for error scenarios  
 - More consistent testing across backend services  
-
-_(Insert updated coverage screenshot if available)_
 
 ---
 
@@ -86,6 +84,9 @@ Release 3 focuses on improving code quality by:
 
 This aligns with the technical debt user story:
 > Reduce SonarQube issues and improve maintainability, reliability, and code quality.
+
+Through different bugs and user stories to handle maintainability issues and code smells.
+
 
 ---
 
