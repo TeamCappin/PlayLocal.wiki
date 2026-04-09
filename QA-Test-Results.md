@@ -39,12 +39,12 @@ Code coverage is monitored through **Codecov**: https://app.codecov.io/gh/TeamCa
 
 ## 2.3 SonarQube Report
 https://sonarcloud.io/summary/new_code?id=TeamCappin_PlayLocal
-<img width="1094" height="674" alt="image" src="https://github.com/user-attachments/assets/d2af2c1d-ae12-4c7f-967f-92cdbb46db27" />
+<img width="1094" height="474" alt="image" src="https://github.com/user-attachments/assets/d2af2c1d-ae12-4c7f-967f-92cdbb46db27" />
 
 
 # Release 3
 
-<img width="712" height="619" alt="image" src="https://github.com/user-attachments/assets/02d1d4aa-604a-4612-9e78-ecfd46f24ea5" />
+<img width="712" height="419" alt="image" src="https://github.com/user-attachments/assets/02d1d4aa-604a-4612-9e78-ecfd46f24ea5" />
 
 ## 3.1 Unit Testing
 
