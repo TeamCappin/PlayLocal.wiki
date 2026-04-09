@@ -24,7 +24,7 @@
 <img width="380" height="219" alt="image" src="https://github.com/user-attachments/assets/ad75d3ed-c76c-498f-a148-2f87f39e1443" />
 <img width="372" height="248" alt="image" src="https://github.com/user-attachments/assets/27e75bab-4118-4c4f-bbd3-f311d5804a37" />
 
-We can see from those graphs that since the beginning of release 3, we have significantly reduce the rate of bugs and duplications while improving significantly the coverage (tests) as the KLOC increased. This has been achieved by reinforcing CI/CD workflows for each PR and quality gate as well as patch coverage with Lint checks. 
+We can see from those graphs that since the beginning of release 3 (Feb 09), we have significantly reduce the rate of bugs and duplications while improving significantly the coverage (tests) as the KLOC increased. This has been achieved by reinforcing CI/CD workflows for each PR and quality gate as well as patch coverage with Lint checks. 
 
 # Release 2
 
