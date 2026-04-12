@@ -54,10 +54,6 @@ Repo: https://github.com/TeamCappin/PlayLocal
 - [Epic 9 — Mobile Web Responsiveness & App-Like Experience](#epic-9--mobile-web-responsiveness--app-like-experience)
   - [US 9.1 — Mobile UI Mockups for Core Pages](#us-91--mobile-ui-mockups-for-core-pages)
   - [US 9.2 — Frontend Mobile Responsive Implementation](#us-92--frontend-mobile-responsive-implementation)
-- [Epic 10 — Admin Dashboard: Moderation, Monitoring & Platform Management](#epic-10--admin-dashboard-moderation-monitoring--platform-management)
-  - [US 10.1 — Admin Access Control (Auth + RBAC)](#us-101--admin-access-control-auth--rbac)
-  - [US 10.2 — Reports Inbox + Resolution Workflow](#us-102--reports-inbox--resolution-workflow)
-  - [US 10.3 — Admin Management Tools (Users + Games)](#us-103--admin-management-tools-users--games)
 - [Epic 11 — Security, Performance, and DevOps Hardening](#epic-11--security-performance-and-devops-hardening)
   - [US 11.1 — Document Complex Service Algorithms for Onboarding](#us-111--document-complex-service-algorithms-for-onboarding)
   - [US 11.2 — Align Security Documentation with Current JWT Implementation](#us-112--align-security-documentation-with-current-jwt-implementation)
@@ -373,24 +369,6 @@ https://github.com/user-attachments/assets/4bd05b42-5c03-485a-b75a-ba7fe9280f38
 - Demo video issue [#304](https://github.com/TeamCappin/PlayLocal/issues/304) [#309](https://github.com/TeamCappin/PlayLocal/issues/208): 
 
 https://github.com/user-attachments/assets/57ef3d28-d09a-4035-aba3-e7e0df3b192e
-
-
----
-
-## Epic 10 — Admin Dashboard: Moderation, Monitoring & Platform Management
-- Epic Issue: [#153](https://github.com/TeamCappin/PlayLocal/issues/153)
-
-### US 10.1 — Admin Access Control (Auth + RBAC)
-- Issue: [#212](https://github.com/TeamCappin/PlayLocal/issues/212)
-- Demo video: _(add later)_
-
-### US 10.2 — Reports Inbox + Resolution Workflow
-- Issue: [#213](https://github.com/TeamCappin/PlayLocal/issues/213)
-- Demo video: _(add later)_
-
-### US 10.3 — Admin Management Tools (Users + Games)
-- Issue: [#214](https://github.com/TeamCappin/PlayLocal/issues/214)
-- Demo video: _(add later)_
 
 ---
 
