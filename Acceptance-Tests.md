@@ -43,10 +43,14 @@ Repo: https://github.com/TeamCappin/PlayLocal
   - [US 7.7 — Post-Game Feedback + Player Ratings (Feeds Stats & Analytics)](#us-77--post-game-feedback--player-ratings-feeds-stats--analytics)
   - [US 7.8 — Settings Hub (Overall Settings Page + Basic Functionalities)](#us-78--settings-hub-overall-settings-page--basic-functionalities)
   - [US 7.9 — Forgot Password (Request Reset Email) & Auth Improvements](#us-79--forgot-password-request-reset-email--auth-improvements)
+  - [US 7.10 — Multi-Factor Authentication (Standard MFA)](#us-710--multi-factor-authentication-standard-mfa)
   - [US 7.11 — Change Password (While Logged In)](#us-711--change-password-while-logged-in)
   - [US 7.12 — Privacy/Visibility Toggles + Enforcement Across App](#us-712--privacyvisibility-toggles--enforcement-across-app)
-  - [US 7.13 — Profile Icon (Avatar) Upload/Change](#us-713--profile-icon-avatar-uploadchange)
+  - [US 7.14 — Monetize Website with Third-Party Display Advertising](#us-714--monetize-website-with-third-party-display-advertising)
   - [US 7.15 — Action Feedback & Confirmation Messages](#us-715--action-feedback--confirmation-messages)
+  - [US 7.16 — Transactional Email Authentication Flows](#us-716--transactional-email-authentication-flows)
+  - [US 7.17 — Add CAPTCHA](#us-717--add-captcha)
+
 - [Epic 8 — AI Assistant & Virtual Coordinator (Information + Safe Action Automation)](#epic-8--ai-assistant--virtual-coordinator-information--safe-action-automation)
   - [US 8.0 — User Guide Documentation Pages](#us-80--user-guide-documentation-pages)
   - [US 8.1 — Assistant Chat UI + Basic AI Integration](#us-81--assistant-chat-ui--basic-ai-integration)
@@ -313,10 +317,6 @@ https://github.com/user-attachments/assets/5b3ee089-67e6-42f1-8010-a9052ccbc133
 
 https://github.com/user-attachments/assets/77507316-47d7-45b4-998a-cddb7234b369
 
-
-### US 7.13 — Profile Icon (Avatar) Upload/Change
-- Issue: [#186](https://github.com/TeamCappin/PlayLocal/issues/186)
-- Demo video: _(add later)_
 
 ### US 7.14 — Monetize Website with Third-Party Display Advertising
 - Issue: [#273](https://github.com/TeamCappin/PlayLocal/issues/273)
