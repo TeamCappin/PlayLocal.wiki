@@ -169,7 +169,11 @@ https://github.com/user-attachments/assets/3d56b8dd-2865-4cee-be87-c70b6700c55a
 
 ### US 2.8 — In-App Notifications (Bell/Inbox)
 - Issue: [#13](https://github.com/TeamCappin/PlayLocal/issues/13)
-- Demo video: _(add later)_
+- Demo video: 
+
+
+https://github.com/user-attachments/assets/d5b79c36-6faf-40f1-8f9f-af038e870ea4
+
 
 ---
 
