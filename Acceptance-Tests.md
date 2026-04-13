@@ -297,7 +297,9 @@ https://github.com/user-attachments/assets/54adda17-b086-4040-995e-79043a8577eb
 
 ### US 7.8 — Settings Hub (Overall Settings Page + Basic Functionalities)
 - Issue: [#181](https://github.com/TeamCappin/PlayLocal/issues/181)
-- Demo video: _(add later)_
+- Demo video: 
+
+[https://drive.google.com/file/d/12kd5bKq3tPsWQAjVSPNn6WpgTRw84PO7/view?usp=sharing)\](https://drive.google.com/file/d/12kd5bKq3tPsWQAjVSPNn6WpgTRw84PO7/view?usp=sharing)%5C)
 
 ### US 7.9 — Forgot Password (Request Reset Email) & Auth Improvements
 - Issue: [#182](https://github.com/TeamCappin/PlayLocal/issues/182)
