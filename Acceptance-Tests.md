@@ -281,7 +281,9 @@ https://github.com/user-attachments/assets/c1c19bea-f61d-4c7f-8e2a-a15cc00848c1
 
 ### US 7.5 — Match History with Filters + Sort
 - Issue: [#158](https://github.com/TeamCappin/PlayLocal/issues/158)
-- Demo video: _(add later)_
+- Demo video: 
+
+https://drive.google.com/file/d/1D7Lk63jehmZlbCS-xYuNHC-SQs_b8_Jf/view
 
 ### US 7.6 — Stats & Analytics: Dashboard + Metrics
 - Issue: [#159](https://github.com/TeamCappin/PlayLocal/issues/159)
