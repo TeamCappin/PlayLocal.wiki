@@ -102,7 +102,7 @@ This document defines the security approach for the PlayLocal project, aligned w
 
 To strengthen account security and address current gaps in credential management, the following authentication enhancements will be implemented in the current iteration:
 
-- **Password Recovery (Email-Based):**
+- **Password Recovery (Email-Based: Brevo API):**
 Introduce a secure reset flow using short-lived, single-use tokens. Tokens will be randomly generated, stored as hashes, and validated before allowing password updates. Responses will be generic to prevent account enumeration, and requests will be rate-limited.
 
 - **Password Change (Authenticated Users):**
