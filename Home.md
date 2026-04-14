@@ -8,7 +8,7 @@ Welcome to the PlayLocal project documentation hub. This wiki contains comprehen
 ## Quick Navigation
 
 - **[Meeting Minutes](https://github.com/TeamCappin/PlayLocal/wiki/Minute-Meeting-Procedure-and-Rotation)**
-- **[Risks](https://github.com/TeamCappin/PlayLocal/wiki/Risk-and-Mitigation)**
+- **[Risks](https://github.com/TeamCappin/PlayLocal/wiki/Risks-and-Mitigation)**
 - **[User consent and end-user license agreement](https://github.com/TeamCappin/PlayLocal/wiki/User-Consent-EULA)**
 - **[Legal and Ethical issues](https://github.com/TeamCappin/PlayLocal/wiki/Legal-Ethical)**
 - **[Economic](https://github.com/TeamCappin/PlayLocal/wiki/Economic)**
