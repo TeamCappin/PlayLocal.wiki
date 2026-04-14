@@ -109,7 +109,7 @@ Introduce a secure reset flow using short-lived, single-use tokens. Tokens will 
 Add a protected endpoint requiring the current password before allowing updates. New passwords must meet policy requirements and will be hashed using BCrypt. Optional improvements include session invalidation and notification emails.
 
 - **Multi-Factor Authentication (TOTP):**
-Implement Time-Based One-Time Password (TOTP) MFA using authenticator apps. Users will enable MFA via QR code setup and verify with a 6-digit code. Login flow will be extended to require MFA verification before issuing JWTs when enabled.
+Implement Time-Based One-Time Password (TOTP) MFA using email authentication Brevo API. Users will enable MFA via QR code setup and verify with a 6-digit code. Login flow will be extended to require MFA verification before issuing JWTs when enabled.
 
 - **API & Security Adjustments:**
-New endpoints will be added for password reset, password change, and MFA. Rate limiting will be applied to sensitive endpoints (login, reset, MFA verification). Input validation will follow existing Bean Validation standards.
+New endpoints will be added for password reset, password change, and MFA. Rate limiting will be applied to sensitive endpoints (login, reset, MFA verification). Input validation will follow existing Bean Validation standards. We also added Swagger UI and and ReCaptcha to prevent bots to attack our system
