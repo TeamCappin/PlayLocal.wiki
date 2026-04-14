@@ -331,22 +331,19 @@ https://github.com/user-attachments/assets/5b3ee089-67e6-42f1-8010-a9052ccbc133
 
 https://github.com/user-attachments/assets/77507316-47d7-45b4-998a-cddb7234b369
 
-
 ### US 7.14 — Monetize Website with Third-Party Display Advertising
 - Issue: [#273](https://github.com/TeamCappin/PlayLocal/issues/273)
-- Demo video: _(add later)_
 
 ### US 7.15 — Action Feedback & Confirmation Messages
 - Issue: [#198](https://github.com/TeamCappin/PlayLocal/issues/198)
-- Demo video: _(add later)_
+
 
 ### US 7.16 — Transactional Email Authentication Flows
 - Issue: [#288](https://github.com/TeamCappin/PlayLocal/issues/288)
-- Demo video: _(add later)_
 
 ### US 7.17 — Add CAPTCHA
 - Issue: [#296](https://github.com/TeamCappin/PlayLocal/issues/296)
-- Demo video: _(add later)_
+
 
 ---
 
@@ -355,7 +352,6 @@ https://github.com/user-attachments/assets/77507316-47d7-45b4-998a-cddb7234b369
 
 ### US 8.0 — User Guide Documentation Pages
 - Issue: [#209](https://github.com/TeamCappin/PlayLocal/issues/209)
-- Demo video: _(add later)_
 
 ### US 8.1 — Assistant Chat UI + Basic AI Integration
 - Issue: [#210](https://github.com/TeamCappin/PlayLocal/issues/210)
@@ -364,10 +360,8 @@ https://github.com/user-attachments/assets/77507316-47d7-45b4-998a-cddb7234b369
 https://github.com/user-attachments/assets/4bd05b42-5c03-485a-b75a-ba7fe9280f38
 
 
-
 ### US 8.2 — AI Assistant Knowledge Grounding + User-Aware Answers
 - Issue: [#211](https://github.com/TeamCappin/PlayLocal/issues/211)
-- Demo video: _(add later)_
 
 ---
 
@@ -376,7 +370,6 @@ https://github.com/user-attachments/assets/4bd05b42-5c03-485a-b75a-ba7fe9280f38
 
 ### US 9.1 — Mobile UI Mockups for Core Pages
 - Issue: [#207](https://github.com/TeamCappin/PlayLocal/issues/207)
-- Demo video: _(add later)_
 
 ### US 9.2 — Frontend Mobile Responsive Implementation
 - Issue: [#208](https://github.com/TeamCappin/PlayLocal/issues/208)
@@ -390,7 +383,6 @@ https://github.com/user-attachments/assets/57ef3d28-d09a-4035-aba3-e7e0df3b192e
 
 ### US 11.1 — Document Complex Service Algorithms for Onboarding
 - Issue: [#239](https://github.com/TeamCappin/PlayLocal/issues/239)
-- Demo video: _(add later)_
 
 ### US 11.2 — Align Security Documentation with Current JWT Implementation
 - Issue: [#240](https://github.com/TeamCappin/PlayLocal/issues/240)
@@ -398,39 +390,27 @@ https://github.com/user-attachments/assets/57ef3d28-d09a-4035-aba3-e7e0df3b192e
 
 ### US 11.3 — Clarify Refresh Token and MFA Status in Security Documentation
 - Issue: [#241](https://github.com/TeamCappin/PlayLocal/issues/241)
-- Demo video: _(add later)_
 
 ### US 11.4 — Prevent Production Startup with Default JWT Secret
 - Issue: [#242](https://github.com/TeamCappin/PlayLocal/issues/242)
-- Demo video: _(add later)_
 
 ### US 11.5 — Add Request Correlation IDs to Backend Logs
 - Issue: [#243](https://github.com/TeamCappin/PlayLocal/issues/243)
-- Demo video: _(add later)_
 
 ### US 11.6 — Implement One Concrete Performance Optimization
 - Issue: [#244](https://github.com/TeamCappin/PlayLocal/issues/244)
-- Demo video: _(add later)_
 
 ### US 11.7 — Add Lightweight Performance Validation and Map Targets to Code Locations
 - Issue: [#245](https://github.com/TeamCappin/PlayLocal/issues/245)
-- Demo video: _(add later)_
 
 ### US 11.8 — Add CI Lint Workflow for Backend and Frontend
 - Issue: [#246](https://github.com/TeamCappin/PlayLocal/issues/246)
-- Demo video: 
-<img width="1685" height="690" alt="image" src="https://github.com/user-attachments/assets/ca76d3a7-4e15-4e60-b05a-f86a0607f7ea" />
-Lint file: https://github.com/TeamCappin/PlayLocal/blob/dev/.github/workflows/lint.yml
 
 ### US 11.9 — Align SonarCloud and Codecov Checks with Core PR Branches
 - Issue: [#247](https://github.com/TeamCappin/PlayLocal/issues/247)
-- Demo video: _(add later)_
-<img width="719" height="333" alt="image" src="https://github.com/user-attachments/assets/0578fe1c-d15e-4b50-bad6-bf76f9385919" />
 
 ### US 11.10 — Add PR Docker Image Build Check
 - Issue: [#248](https://github.com/TeamCappin/PlayLocal/issues/248)
-- Demo video: _(add later)_
 
 ### US 11.11 — Add Production-Specific Docker Compose Configuration for Deploy Parity
 - Issue: [#249](https://github.com/TeamCappin/PlayLocal/issues/249)
-- Demo video: _(add later)_
