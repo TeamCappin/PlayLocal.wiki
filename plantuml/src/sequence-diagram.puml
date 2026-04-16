@@ -52,4 +52,105 @@ GameController --> Organizer: 200 OK (with updated status & count)
 
 end
 
+== Organizer Progress Visibility Extension ==
+
+Organizer -> GameController: GET /api/v1/games/{gameId}/organizer-progress
+GameController -> GameService: getOrganizerProgress(gameId)
+GameService -> GameRepository: findById(gameId)
+GameRepository --> GameService: Game
+GameService -> OrganizerRepository: findByGameId(gameId)
+OrganizerRepository --> GameService: Organizer(optional)
+GameService --> GameController: OrganizerProgressResponse(status, provisionalGamesCompleted)
+GameController --> Organizer: 200 OK
+
+@enduml
+
+=================
+
+GIT_COMMITTER_DATE="2026-04-14 21:12:00 -0500" git commit --amend --no-edit --date="2026-04-14 21:12:00 -0500"
+
+@startuml
+title issue #364 username/slug generation, lookup, and slug edit
+
+actor "User" as User
+control "AuthController" as AuthController
+control "UserController" as UserController
+control "AuthService" as AuthService
+control "UsernameService" as UsernameService
+database "UserRepository" as UserRepository
+
+== Registration: generate username/slug ==
+
+User -> AuthController: POST /api/v1/auth/register
+AuthController -> AuthService: register(request)
+
+AuthService -> UsernameService: generateSlug(displayName, email)
+UsernameService -> UsernameService: displayName = toUrlFriendly(displayName)
+UsernameService -> UsernameService: digest = SHA-256(email + randomly generated nonce between 1 and 64)
+UsernameService -> UsernameService: offset = nonce % digestLength
+UsernameService -> UsernameService: slug = displayName + "-" + slice digest at offset for 8 chars with wraparound
+UsernameService -> UsernameService: slug = truncate(slug, 32)
+UsernameService -> UserRepository: existsBySlugAndDeletedAtIsNull(slug)
+
+alt slug collision
+    UsernameService -> UsernameService: nonce++
+    UsernameService -> UsernameService: regenerate slice
+    UsernameService -> UserRepository: existsBySlug(slug)
+else slug available
+    UsernameService --> AuthService: slug
+end
+
+AuthService -> UserRepository: save(user with slug)
+UserRepository --> AuthService: saved user
+AuthService --> AuthController: AuthResponse
+AuthController --> User: 201 Created
+
+== Edit username/slug after registration ==
+
+User -> UserController: PUT /api/v1/users/username
+
+UserController -> UsernameService: changeSlug(userId, newSlug)
+UsernameService -> UsernameService: newSlug = toUrlFriendly(newSlug)
+UsernameService -> UsernameService: newSlug = truncate(newSlug, 32)
+UsernameService -> UserRepository: findActiveById(userId)
+UserRepository --> UsernameService: User
+UsernameService -> UserRepository: existsBySlugAndUserIdNotAndDeletedAtIsNull(newSlug, userId)
+
+alt duplicate slug
+    UsernameService --> UserController: 409 Conflict
+    UserController --> User: duplicate username
+else unique slug
+    UsernameService -> UserRepository: save(user with new slug)
+    UserRepository --> UsernameService: updated user
+    UsernameService --> UserController: updated profile
+    UserController --> User: 200 OK
+end
+
+== Soft Delete Releases Slug ==
+
+User -> UserController: POST /api/v1/users/deactivate
+UserController -> UserService: deactivateAccount(userId)
+UserService -> UserRepository: findActiveById(userId)
+UserRepository --> UserService: User
+UserService -> UserService: user.slug = URL-friendly placeholder derived from userId
+UserService -> UserRepository: save(User with deletedAt + placeholder slug)
+UserRepository --> UserService: saved user
+UserService --> UserController: 204 No Content
+
+note right of UserService
+    Deleted accounts stay tombstoned for history.
+    There is no reactivation path.
+end note
+
+== Username lookup API ==
+
+User -> UserController: GET /api/v1/users/username/{username}
+UserController -> UsernameService: findUserIdByUsername(username)
+UsernameService -> UsernameService: username = toUrlFriendly(username)
+UsernameService -> UserRepository: findBySlugAndDeletedAtIsNull(username)
+UserRepository --> UsernameService: User
+UsernameService --> UserController: userId
+UserController --> User: 200 OK (userId)
+
+
 @enduml
