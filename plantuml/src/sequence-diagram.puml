@@ -67,8 +67,6 @@ GameController --> Organizer: 200 OK
 
 =================
 
-GIT_COMMITTER_DATE="2026-04-14 21:12:00 -0500" git commit --amend --no-edit --date="2026-04-14 21:12:00 -0500"
-
 @startuml
 title issue #364 username/slug generation, lookup, and slug edit
 

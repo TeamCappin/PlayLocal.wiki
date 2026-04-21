@@ -23,6 +23,10 @@ Covers: US 2.5
 #### US 1.1: Register / Login (with Legal/Growth)
 <img width="677" height="517" alt="US 1.1 sequence diagram" src="https://github.com/user-attachments/assets/803ce47c-f888-47d8-b1b8-c1d92defd158" />
 
+#### Addendum: generating unique usernames during registration and editing them in profile settings
+
+![PR #364](./plantuml/img/sequence-diagram_001.png)
+
 #### US 1.2: Player Profile (Intensity & Reliability)
 <img width="681" height="534" alt="US 1.2 sequence diagram" src="https://github.com/user-attachments/assets/fe2c52c8-d6bb-454c-8134-ffc8c9b145a0" />
 
