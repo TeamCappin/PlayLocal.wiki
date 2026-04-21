@@ -1,0 +1,160 @@
+@startuml
+title Privacy Policy Update Flow (D+30 Fair Notice)
+
+actor "Admin" as Admin
+boundary "PrivacyPolicy.tsx" as PrivacyPolicyUI
+control "privacyPolicyApi" as PrivacyPolicyApi
+control "PrivacyPolicyController" as PrivacyPolicyController
+control "PrivacyPolicyService" as PrivacyPolicyService
+database "UserRepository" as UserRepository
+control "EmailService" as EmailService
+boundary "PrivacyPolicyBanner.tsx" as PrivacyPolicyBanner
+
+Admin -> PrivacyPolicyUI: Click "Trigger privacy policy update"
+PrivacyPolicyUI -> PrivacyPolicyApi: POST /api/v1|v2/privacy-policy/update
+PrivacyPolicyApi -> PrivacyPolicyController: updatePolicy(authentication, request)
+PrivacyPolicyController -> PrivacyPolicyService: triggerUpdate(userId, triggeredByEmail)
+PrivacyPolicyService -> UserRepository: findActiveById(userId)
+UserRepository --> PrivacyPolicyService: actor
+PrivacyPolicyService -> UserRepository: findAllActiveUsers()
+UserRepository --> PrivacyPolicyService: recipients
+PrivacyPolicyService -> EmailService: sendPrivacyPolicyUpdateEmail(...)
+EmailService --> PrivacyPolicyService: sent/failed counts
+PrivacyPolicyService --> PrivacyPolicyController: UpdateResponse(lastUpdated, notice, bannerVisible)
+PrivacyPolicyController --> PrivacyPolicyApi: 200 OK
+PrivacyPolicyApi --> PrivacyPolicyUI: updated status
+PrivacyPolicyUI -> PrivacyPolicyBanner: dispatch playlocal-privacy-policy-updated event
+PrivacyPolicyBanner -> PrivacyPolicyApi: GET /api/v1|v2/privacy-policy/status
+PrivacyPolicyApi --> PrivacyPolicyBanner: StatusResponse
+PrivacyPolicyBanner --> Admin: Show "Policy Updated" banner
+
+@enduml
+
+@startuml
+title Login-Time Policy Banner (D+30 Fair Notice)
+
+actor "Any Authenticated User" as User
+boundary "RootLayout" as RootLayout
+boundary "PrivacyPolicyBanner.tsx" as PrivacyPolicyBanner
+control "privacyPolicyApi" as PrivacyPolicyApi
+control "PrivacyPolicyController" as PrivacyPolicyController
+control "PrivacyPolicyService" as PrivacyPolicyService
+
+User -> RootLayout: Enter app after login
+RootLayout -> PrivacyPolicyBanner: mount()
+PrivacyPolicyBanner -> PrivacyPolicyApi: GET /api/v1|v2/privacy-policy/status
+PrivacyPolicyApi -> PrivacyPolicyController: getStatus()
+PrivacyPolicyController -> PrivacyPolicyService: getStatus()
+PrivacyPolicyService --> PrivacyPolicyController: StatusResponse(lastUpdated, notice, bannerVisible)
+PrivacyPolicyController --> PrivacyPolicyApi: 200 OK
+PrivacyPolicyApi --> PrivacyPolicyBanner: status
+
+alt bannerVisible == true
+    PrivacyPolicyBanner --> User: Render expanded banner
+    PrivacyPolicyBanner -> PrivacyPolicyBanner: keep expanded for 20 seconds
+    PrivacyPolicyBanner -> PrivacyPolicyBanner: collapse banner
+    PrivacyPolicyBanner --> User: Render collapsed reminder
+else bannerVisible == false
+    PrivacyPolicyBanner --> User: Do not render banner
+end
+
+@enduml
+
+@startuml
+title Ad Serving Decision (Config + Preference + Fallback)
+
+actor "User" as User
+boundary "RootLayout" as RootLayout
+control "GoogleAdsenseClient" as GoogleAdsenseClient
+control "adsConfig" as AdsConfig
+control "privacyApi" as PrivacyApi
+control "UserController" as UserController
+control "PrivacySettingsService" as PrivacySettingsService
+database "UserPrivacySettingsRepository" as UserPrivacySettingsRepository
+boundary "AdSense" as AdSense
+
+User -> RootLayout: Load page
+RootLayout -> AdsConfig: read NEXT_PUBLIC_ADS_ENABLED + pubId
+RootLayout -> AdsConfig: read NEXT_PUBLIC_GOOGLE_ADS_DEV
+
+alt ads disabled OR pubId missing
+    RootLayout --> User: Do not inject script
+    RootLayout -> GoogleAdsenseClient: mount()
+    GoogleAdsenseClient -> AdsConfig: getAdsRuntimeConfig()
+    GoogleAdsenseClient --> User: return null (no ads)
+else ads enabled and pubId present
+    RootLayout --> User: Inject AdSense script
+    RootLayout -> GoogleAdsenseClient: mount()
+    GoogleAdsenseClient -> AdsConfig: getAdsRuntimeConfig()
+
+    alt NEXT_PUBLIC_GOOGLE_ADS_DEV == true
+        alt authenticated user
+            GoogleAdsenseClient -> PrivacyApi: GET /users/privacy-settings
+            PrivacyApi --> GoogleAdsenseClient: adPersonalizationEnabled from API
+        else not authenticated
+            GoogleAdsenseClient -> GoogleAdsenseClient: adPersonalizationEnabled=false
+        end
+        GoogleAdsenseClient --> User: Render purple fake ad
+    else NEXT_PUBLIC_GOOGLE_ADS_DEV != true
+
+        alt authenticated user
+            GoogleAdsenseClient -> PrivacyApi: GET /users/privacy-settings
+            PrivacyApi -> UserController: getPrivacySettings()
+            UserController -> PrivacySettingsService: getPrivacySettings(userId)
+            PrivacySettingsService -> UserPrivacySettingsRepository: findById or createDefaultSettings
+            UserPrivacySettingsRepository --> PrivacySettingsService: settings(adPersonalizationEnabled)
+            PrivacySettingsService --> UserController: settings
+            UserController --> PrivacyApi: settings
+
+            alt settings fetch fails
+                PrivacyApi --> GoogleAdsenseClient: error
+                GoogleAdsenseClient -> GoogleAdsenseClient: adPersonalizationEnabled=false (fallback)
+            else settings fetch succeeds
+                PrivacyApi --> GoogleAdsenseClient: adPersonalizationEnabled from API
+            end
+        else not authenticated
+            GoogleAdsenseClient -> GoogleAdsenseClient: adPersonalizationEnabled=false
+        end
+
+        alt adPersonalizationEnabled == true
+            GoogleAdsenseClient -> AdSense: requestNonPersonalizedAds = 0 (personalized-eligible)
+        else adPersonalizationEnabled == false OR unavailable
+            GoogleAdsenseClient -> AdSense: requestNonPersonalizedAds = 1 (non-personalized)
+        end
+
+        GoogleAdsenseClient -> AdSense: push ad request (slot or page-level)
+        AdSense --> User: Render ad
+    end
+end
+
+@enduml
+
+@startuml
+title Disable Ad Personalization Toggle (Settings -> Runtime)
+
+actor "User" as User
+boundary "SettingsPage.tsx" as SettingsPage
+control "privacyApi" as PrivacyApi
+control "UserController" as UserController
+control "PrivacySettingsService" as PrivacySettingsService
+database "UserPrivacySettingsRepository" as UserPrivacySettingsRepository
+control "GoogleAdsenseClient" as GoogleAdsenseClient
+boundary "AdSense" as AdSense
+
+User -> SettingsPage: Toggle "Disable Ad Personalization" ON
+SettingsPage -> PrivacyApi: PUT /users/privacy-settings { adPersonalizationEnabled: false }
+PrivacyApi -> UserController: updatePrivacySettings(authentication, request)
+UserController -> PrivacySettingsService: updatePrivacySettings(userId, request)
+PrivacySettingsService -> UserPrivacySettingsRepository: save(adPersonalizationEnabled=false)
+UserPrivacySettingsRepository --> PrivacySettingsService: persisted
+PrivacySettingsService --> UserController: updated settings
+UserController --> PrivacyApi: 200 OK
+PrivacyApi --> SettingsPage: success
+
+User -> GoogleAdsenseClient: Visit next eligible route
+GoogleAdsenseClient -> PrivacyApi: GET /users/privacy-settings
+PrivacyApi --> GoogleAdsenseClient: adPersonalizationEnabled=false
+GoogleAdsenseClient -> AdSense: requestNonPersonalizedAds = 1
+AdSense --> User: Non-personalized ad served
+
+@enduml

@@ -90,3 +90,11 @@ Covers: US 2.5
 
 #### US 6.2.2 Organiser Provisional to Full Status Tracking
 ![Organiser Provisional to Full Status Tracking](./plantuml/img/sequence-diagram.png)
+
+
+### 2.8: US 7.0 PIPEDA
+![](./plantuml/img/privacy-sequence-diagram.png)
+![](./plantuml/img/privacy-sequence-diagram_001.png)
+![](./plantuml/img/privacy-sequence-diagram_002.png)
+![](./plantuml/img/privacy-sequence-diagram_003.png)
+![](./plantuml/img/privacy-sequence-diagram_004.png)
